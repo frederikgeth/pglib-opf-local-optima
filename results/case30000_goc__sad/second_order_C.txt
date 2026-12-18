@@ -1,0 +1,40 @@
+
+
+case30000_goc__sad, point C: 30000 buses, 3526 generators, 35393 branches
+  polish: LOCALLY_SOLVED, objective 1317280.1817 (published 1317280.1817, -2.2e-13 rel.), 18 iterations, 24 s
+  derivatives: 208624 variables, 307592 rows (6 s)
+  stationarity |grad f - J'y - z|_inf = 7.92e-08   (|grad f|_inf = 8.33e+03)
+  max violation: rows 1.0e-08, bounds 1.4e-07
+  activity tolerance ACT = 1e-06, strong-multiplier threshold 1e-03
+  rows: 201573 equalities, 106019 inequalities: 10 strongly active, 0 weakly active
+  bounds: 6746 strongly active (incl. 577 fixed), 0 weakly active
+    null-space residual max|A Z| / max|A| = 6.6e-17
+    2 dependent active rows, e.g.:
+      0_q[(27505, 25651, 25645)] = 0
+      0_q[(27506, 25652, 25645)] = 0
+
+  [strongly active only (sufficient if positive definite)]
+    active rows 60011 (after flow elimination), free non-flow variables 60306, rank 60009 (LICQ FAILS), tangent dimension 297  (QR 1 s)
+    reduced Hessian eigenvalues: min -4.8565e-13, 2nd -3.4388e-13, 3rd -6.1655e-14, max 6.4550e+02   (max |H1_ij| 5.08e+08)
+    |eigenvalue| < 1e-6·max: 57; negative (< -1e-6·max): 0
+    first positive eigenvalue 2.2274e-01 (3.45e-04 of max)
+    near-flat subspace (dim 57): largest singular value of its pg block 1.27e-11
+    near-flat subspace (dim 57): largest singular value of its qg block 1.00e+00
+    near-flat subspace (dim 57): largest singular value of its vm block 4.01e-12
+    near-flat subspace (dim 57): largest singular value of its va block 7.57e-12
+    λ=-4.856e-13  direction: 0_qg[827] -0.574, 0_qg[826] +0.574, 0_qg[829] -0.240, 0_qg[828] +0.240
+    λ=-3.439e-13  direction: 0_qg[2933] +0.383, 0_qg[3453] +0.364, 0_qg[3452] -0.364, 0_qg[2937] -0.343
+    λ=-6.166e-14  direction: 0_qg[2935] +0.523, 0_qg[2936] -0.314, 0_qg[1647] +0.217, 0_qg[2596] -0.176
+    λ=-4.101e-14  direction: 0_qg[2700] -0.379, 0_qg[2934] +0.277, 0_qg[2702] +0.236, 0_qg[2933] -0.206
+    λ=-3.810e-14  direction: 0_qg[1400] +0.249, 0_qg[1401] -0.249, 0_qg[2054] +0.203, 0_qg[2053] -0.203
+    null-space residual max|A Z| / max|A| = 2.2e-10
+    with all interior generator Q fixed and same-bus pg swaps removed: rank 60294 of 60377 (LICQ FAILS), tangent dimension 12, eigenvalues 3.045e+02, 3.162e+02, 3.167e+02, 3.329e+02, 3.645e+02 ... max 4.8758e+02; negative 0
+    null-space residual max|A Z| / max|A| = 6.6e-17
+    2 dependent active rows, e.g.:
+      0_q[(27505, 25651, 25645)] = 0
+      0_q[(27506, 25652, 25645)] = 0
+
+  [strongly + weakly active]
+    active rows 60011 (after flow elimination), free non-flow variables 60306, rank 60009 (LICQ FAILS), tangent dimension 297  (QR 1 s)
+    reduced Hessian eigenvalues: min -4.8565e-13, 2nd -3.4388e-13, 3rd -6.1655e-14, max 6.4550e+02   (max |H1_ij| 5.08e+08)
+    |eigenvalue| < 1e-6·max: 57; negative (< -1e-6·max): 0
