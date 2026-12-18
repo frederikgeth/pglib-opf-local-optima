@@ -1,0 +1,30 @@
+downloading https://raw.githubusercontent.com/power-grid-lib/pglib-opf/v23.07/pglib_opf_case30000_goc.m
+case30000_goc: PGLib-OPF v23.07 file verified by SHA-256; 30000 buses, 3526 generators, 35393 branches
+== case30000_goc, point A
+  1. data: network in A.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); A.json.gz vs A.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 1142331.5680 (published 1142331.5680); 664840 constraints; max violation 1.40e-07 pu
+     largest: 1.40e-07  0_pg[2411] ≤ 14.032
+  3. warm start, default options: LOCALLY_SOLVED   165 s  objective 1142331.5692 (+1.1e-09 rel.)  max|Δpg| 0.5 MW  max|Δvm| 5.9e-04  → stays
+  3. warm start, polish options : LOCALLY_SOLVED    43 s  objective 1142331.5680 (-1.2e-15 rel.)  max|Δpg| 6e-05 MW  max|Δvm| 1.1e-10  → stays
+  summary case30000_goc A: data ok, max violation 1.4e-07 pu, stays under defaults: yes, under polish: yes → PASS
+== case30000_goc, point B
+  1. data: network in B.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); B.json.gz vs B.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 1487045.1252 (published 1487045.1252); 664840 constraints; max violation 1.40e-07 pu
+     largest: 1.40e-07  0_pg[2411] ≤ 14.032
+  3. warm start, default options: LOCALLY_SOLVED   255 s  objective 1487014.0928 (-2.1e-05 rel.)  max|Δpg| 73 MW  max|Δvm| 4.3e-03  → MOVES
+  3. warm start, polish options : LOCALLY_SOLVED    20 s  objective 1487045.1252 (-3.0e-15 rel.)  max|Δpg| 1.8e-08 MW  max|Δvm| 3.0e-08  → stays
+  summary case30000_goc B: data ok, max violation 1.4e-07 pu, stays under defaults: no, under polish: yes → PASS
+== case30000_goc, point C
+  1. data: network in C.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); C.json.gz vs C.m.gz: max difference 8.9e-16
+  2. feasibility: objective at the point 1487020.9231 (published 1487020.9231); 664840 constraints; max violation 1.40e-07 pu
+     largest: 1.40e-07  0_pg[2411] ≤ 14.032
+  3. warm start, default options: LOCALLY_SOLVED   233 s  objective 1487014.0928 (-4.6e-06 rel.)  max|Δpg| 39 MW  max|Δvm| 2.7e-03  → stays
+  3. warm start, polish options : LOCALLY_SOLVED    16 s  objective 1487020.9231 (-4.9e-15 rel.)  max|Δpg| 2.2e-05 MW  max|Δvm| 1.6e-09  → stays
+  summary case30000_goc C: data ok, max violation 1.4e-07 pu, stays under defaults: yes, under polish: yes → PASS
+== case30000_goc, point D
+  1. data: network in D.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); D.json.gz vs D.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 1487014.0773 (published 1487014.0773); 664840 constraints; max violation 1.40e-07 pu
+     largest: 1.40e-07  0_pg[2411] ≤ 14.032
+  3. warm start, default options: LOCALLY_SOLVED   249 s  objective 1487014.0993 (+1.5e-08 rel.)  max|Δpg| 1.8 MW  max|Δvm| 4.2e-04  → stays
+  3. warm start, polish options : LOCALLY_SOLVED    17 s  objective 1487014.0773 (-2.1e-14 rel.)  max|Δpg| 1.6e-08 MW  max|Δvm| 2.1e-08  → stays
+  summary case30000_goc D: data ok, max violation 1.4e-07 pu, stays under defaults: yes, under polish: yes → PASS
