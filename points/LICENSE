@@ -1,0 +1,9 @@
+The solution points in this directory, and the check outputs in results/, are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026, Frederik Geth, François Pacaud, Sleiman Mhanna
+
+The network data in the .m.gz files is taken unchanged from PGLib-OPF v23.07
+(https://github.com/power-grid-lib/pglib-opf), which carries its own licence; only the solution values
+(bus VM, VA and generator PG, QG) are ours.
