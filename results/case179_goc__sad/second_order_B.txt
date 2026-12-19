@@ -1,5 +1,4 @@
-
-
+PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
 case179_goc__sad, point B: 179 buses, 29 generators, 263 branches
   polish: LOCALLY_SOLVED, objective 788698.5097 (published 788698.5097, -3.3e-16 rel.), 6 iterations, 3 s
   derivatives: 1468 variables, 2159 rows (1 s)
@@ -8,10 +7,12 @@ case179_goc__sad, point B: 179 buses, 29 generators, 263 branches
   activity tolerance ACT = 1e-06, strong-multiplier threshold 1e-03
   rows: 1411 equalities, 748 inequalities: 11 strongly active, 0 weakly active
   bounds: 43 strongly active (incl. 0 fixed), 0 weakly active
-    null-space residual max|A Z| / max|A| = 2.7e-17
-
-  [strongly active only (sufficient if positive definite)]
-    active rows 370 (after flow elimination), free non-flow variables 373, rank 370 (LICQ holds), tangent dimension 3  (QR 0 s)
+  slack and |multiplier| of inequality rows and (non-fixed) bounds:
+    rows   slack in ( -Inf, 1e-08]:     11   |multiplier| min 3.0e+01, median 2.7e+04, max 1.3e+05
+    bounds slack in ( -Inf, 1e-08]:     43   |multiplier| min 4.5e-01, median 1.7e+03, max 6.0e+05
+    0 constraints with slack in (ACT, 1e-3] are treated as inactive in a-c
+  [a. strongly active at ACT]
+    active rows 370 (after flow elimination), free non-flow variables 373, rank 370 (LICQ holds), tangent dimension 3  (QR 0 s, null-space residual 2.7e-17)
     reduced Hessian eigenvalues: min 1.2207e-10, 2nd 1.2635e+01, 3rd 7.8660e+01, max 7.8660e+01   (max |H1_ij| 1.10e+07)
     |eigenvalue| < 1e-6·max: 1; negative (< -1e-6·max): 0
     first positive eigenvalue 1.2635e+01 (1.61e-01 of max)
@@ -20,11 +21,26 @@ case179_goc__sad, point B: 179 buses, 29 generators, 263 branches
     near-flat subspace (dim 1): largest singular value of its vm block 1.27e-02
     near-flat subspace (dim 1): largest singular value of its va block 1.41e-03
     λ=1.221e-10  direction: 0_qg[2] +0.717, 0_qg[4] -0.697, 0_vm[11] -0.010, 0_vm[6] +0.008
-    null-space residual max|A Z| / max|A| = 0.0e+00
-    with all interior generator Q fixed: tangent space is {0}
-    null-space residual max|A Z| / max|A| = 2.7e-17
-
-  [strongly + weakly active]
-    active rows 370 (after flow elimination), free non-flow variables 373, rank 370 (LICQ holds), tangent dimension 3  (QR 0 s)
+  [b. as a, exact symmetries removed (0 same-bus Q moves, 0 same-bus equal-linear-cost P moves)]
+    active rows 370 (after flow elimination), free non-flow variables 373, rank 370 (LICQ holds), tangent dimension 3  (QR 0 s, null-space residual 2.7e-17)
     reduced Hessian eigenvalues: min 1.2207e-10, 2nd 1.2635e+01, 3rd 7.8660e+01, max 7.8660e+01   (max |H1_ij| 1.10e+07)
     |eigenvalue| < 1e-6·max: 1; negative (< -1e-6·max): 0
+    first positive eigenvalue 1.2635e+01 (1.61e-01 of max)
+    near-flat subspace (dim 1): largest singular value of its pg block 1.11e-13
+    near-flat subspace (dim 1): largest singular value of its qg block 1.00e+00
+    near-flat subspace (dim 1): largest singular value of its vm block 1.27e-02
+    near-flat subspace (dim 1): largest singular value of its va block 1.41e-03
+    λ=1.221e-10  direction: 0_qg[2] +0.717, 0_qg[4] -0.697, 0_vm[11] -0.010, 0_vm[6] +0.008
+  [c. strongly + weakly active at ACT]
+    active rows 370 (after flow elimination), free non-flow variables 373, rank 370 (LICQ holds), tangent dimension 3  (QR 0 s, null-space residual 2.7e-17)
+    reduced Hessian eigenvalues: min 1.2207e-10, 2nd 1.2635e+01, 3rd 7.8660e+01, max 7.8660e+01   (max |H1_ij| 1.10e+07)
+    |eigenvalue| < 1e-6·max: 1; negative (< -1e-6·max): 0
+    first positive eigenvalue 1.2635e+01 (1.61e-01 of max)
+  [d. every constraint with slack <= tolerance treated as active]
+    slack <= 1e-05: tangent dimension    3, eigenvalues min 1.2207e-10, max 7.8660e+01; |eigenvalue| < 1e-6·max: 1; negative: 0
+    slack <= 1e-04: tangent dimension    3, eigenvalues min 1.2207e-10, max 7.8660e+01; |eigenvalue| < 1e-6·max: 1; negative: 0
+    slack <= 1e-03: tangent dimension    3, eigenvalues min 1.2207e-10, max 7.8660e+01; |eigenvalue| < 1e-6·max: 1; negative: 0
+  verdict (floating point, ACT = 1e-06):
+    first order: stationarity 1.8e-09; LICQ holds on the strongly active set
+    second-order necessary condition: HOLDS to rounding (no eigenvalue below -1e-6·max)
+    second-order sufficient condition: NOT ESTABLISHED (1 near-zero eigenvalue(s) remain after removing the exact symmetries)

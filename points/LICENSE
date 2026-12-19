@@ -4,6 +4,8 @@ https://creativecommons.org/licenses/by/4.0/
 
 Copyright (c) 2026, Frederik Geth, François Pacaud, Sleiman Mhanna
 
-The network data in the .m.gz files is taken unchanged from PGLib-OPF v23.07
-(https://github.com/power-grid-lib/pglib-opf), which carries its own licence; only the solution values
-(bus VM, VA and generator PG, QG) are ours.
+The network data in the .m.gz files is that of PGLib-OPF v23.07
+(https://github.com/power-grid-lib/pglib-opf), as parsed and re-exported by PowerModels.jl (PGLib's header
+comments are not kept, numbers can differ in the last digit, and PowerModels may move the reference bus). It
+carries PGLib-OPF's own licence (CC BY 4.0); only the solution values (bus VM, VA and generator PG, QG) are
+ours.

@@ -8,14 +8,25 @@
 #     point and polish with Ipopt (tol 1e-9, mu_init 1e-6, bound_push/frac 1e-8). The objective must stay
 #     within 1e-6 (relative) of the published one.
 #  2. Stationarity with JuMP's sign convention: |grad f - J'y - z|_inf.
-#  3. Classify rows and bounds as inactive, weakly active or strongly active (slack <= ACT; strong if
-#     |multiplier| >= 1e-3).
-#  4. Reduced Hessian of the Lagrangian on the tangent space of the strongly active constraints. The branch
-#     flow variables are eliminated first: each Ohm's-law row defines exactly one flow variable, so
+#  3. Classify inequality rows and bounds as inactive (slack > ACT), strongly active (slack <= ACT and
+#     |multiplier| >= 1e-3) or weakly active. Ipopt returns a barrier solution with slack x multiplier of about
+#     1e-8, so a slack below 1e-6 implies a multiplier above 1e-2: "0 weakly active" is expected and is not
+#     evidence of strict complementarity. The table of slacks and multipliers printed next shows how many
+#     constraints sit in the band (slack 1e-6 to 1e-3) that the barrier solution cannot classify.
+#  4. Reduced Hessian of the Lagrangian on the tangent space of the active constraints. The branch flow
+#     variables are eliminated first: each Ohm's-law row defines exactly one flow variable, so
 #     Z1 = [I; -P^{-1} J_def,X] is sparse and exact. Then Z2 = null(A Z1) by sparse QR, and the eigenvalues of
 #     Z2'(Z1' H Z1)Z2 are computed densely. LICQ holds if the active rows (after elimination) have full rank.
-#     Repeated with weakly active constraints included, and with all interior generator Q fixed and output
-#     swaps between same-bus generators removed (the directions that are exactly flat by construction).
+#     Computed for:
+#       a. the strongly active set at ACT (the test for the second-order conditions if the classification is right);
+#       b. as a, with the exact symmetries of the model removed: reactive power moved between interior
+#          generators on the same bus, and active power moved between interior same-bus generators with
+#          identical linear cost. Near-zero eigenvalues that remain are flat directions that are not symmetries;
+#       c. the strongly and weakly active set at ACT;
+#       d. every constraint with slack <= 1e-5, 1e-4, 1e-3 treated as active, whatever its multiplier. The true
+#          critical cone lies between the subspaces of a and d when constraints in the band are weakly active.
+#  5. Verdict. Necessary condition: no eigenvalue below -1e-6 x the largest in a; "inconclusive" if negative
+#     eigenvalues in a vanish in d. Sufficient condition: LICQ in a, and b positive definite.
 # Everything is in floating point; nothing here is interval-certified.
 include(joinpath(@__DIR__, "src", "common.jl"))
 using LinearAlgebra, SparseArrays
@@ -123,49 +134,80 @@ hmax = maximum(abs, nonzeros(H1))
 rest = [r for r in 1:mr if !(r in defs)]
 pgvar = PM.var(pm, :pg)
 
-function reduced(withweak; fixQ = false)
-    rsel = [r for r in rest if iseq[r] || strong_r[r] || (withweak && weak_r[r])]
-    bsel = strong_b .| (withweak ? weak_b : falses(n))
-    A = J[rsel, :] * Z1
-    fb = [f for f in Fc if bsel[f]]                         # active flow bounds become rows in X space
-    isempty(fb) || (A = [A; Z1[fb, :]])
-    if fixQ
-        qx = [posX[c] for c in Xc if grp(names[c]) == "qg" && !bsel[c]]
-        A = [A; sparse(1:length(qx), qx, ones(length(qx)), length(qx), length(Xc))]
-        for (i, gs) in PM.ref(pm, :bus_gens)
-            px = [posX[col[pgvar[k]]] for k in gs if !bsel[col[pgvar[k]]]]
-            for a2 in 2:length(px); A = [A; sparse([1, 1], [px[1], px[a2]], [1.0, -1.0], 1, length(Xc))]; end
-        end
+qgvar = PM.var(pm, :qg)
+
+# ---- slack / multiplier table for inequality rows and bounds
+println("  slack and |multiplier| of inequality rows and (non-fixed) bounds:")
+for (nm, sl, mu, msk) in (("rows", slack_r, abs.(y), .!iseq), ("bounds", slack_b, abs.(z), isfinite.(slack_b) .& .!fixedv))
+    for (a, b) in ((-Inf, 1e-8), (1e-8, 1e-6), (1e-6, 1e-5), (1e-5, 1e-4), (1e-4, 1e-3))
+        I = findall(msk .& (sl .> a) .& (sl .<= b)); isempty(I) && continue
+        @printf("    %-6s slack in (%5.0e, %5.0e]: %6d   |multiplier| min %.1e, median %.1e, max %.1e\n", nm, a, b, length(I), minimum(mu[I]), sort(mu[I])[cld(end, 2)], maximum(mu[I]))
     end
-    free = [posX[c] for c in Xc if !bsel[c]]
+end
+nband = count(.!iseq .& (slack_r .> ACT) .& (slack_r .<= 1e-3)) + count(.!fixedv .& (slack_b .> ACT) .& (slack_b .<= 1e-3))
+@printf("    %d constraints with slack in (ACT, 1e-3] are treated as inactive in a-c\n", nband)
+
+"""
+Reduced Hessian on the null space of the constraints active at tolerance `act`. `weak`: include weakly active
+constraints; `all_active`: include every constraint with slack <= act whatever its multiplier; `quotient`:
+also remove the exact symmetries (same-bus Q moves; same-bus P moves between generators of identical linear cost).
+"""
+function reduced(; act = ACT, weak = false, all_active = false, quotient = false)
+    ar = .!iseq .& (slack_r .<= act); ab = slack_b .<= act
+    sr = ar .& (abs.(y) .>= STRONG); sb = ab .& ((abs.(z) .>= STRONG) .| fixedv)
+    (weak || all_active) && (sr = ar; sb = ab)
+    weak && !all_active && (sr = strong_r .| weak_r; sb = strong_b .| weak_b)
+    rsel = [r for r in rest if iseq[r] || sr[r]]
+    A = J[rsel, :] * Z1
+    fb = [f for f in Fc if sb[f]]                           # active flow bounds become rows in X space
+    isempty(fb) || (A = [A; Z1[fb, :]])
+    nq = np = 0
+    if quotient
+        I2 = Int[]; J2 = Int[]; V2 = Float64[]; k2 = 0
+        pair(a, b) = (k2 += 1; push!(I2, k2, k2); push!(J2, a, b); push!(V2, 1.0, -1.0))
+        for (i, gs) in PM.ref(pm, :bus_gens)
+            qx = [posX[col[qgvar[k]]] for k in gs if !sb[col[qgvar[k]]]]
+            for a2 in 2:length(qx); pair(qx[1], qx[a2]); nq += 1; end
+            groups = Dict{Vector{Float64},Vector{Int}}()
+            for k in gs
+                sb[col[pgvar[k]]] && continue
+                c = Float64.(PM.ref(pm, :gen, k)["cost"]); (length(c) >= 3 && any(!=(0), c[1:end-2])) && continue   # linear cost only
+                push!(get!(groups, c, Int[]), posX[col[pgvar[k]]])
+            end
+            for px in values(groups), a2 in 2:length(px); pair(px[1], px[a2]); np += 1; end
+        end
+        k2 > 0 && (A = [A; sparse(I2, J2, V2, k2, length(Xc))])
+    end
+    free = [posX[c] for c in Xc if !sb[c]]
     A = A[:, free]
     t = @elapsed (Z, r) = nullspace_sparse(A)
     res = isempty(Z) ? 0.0 : maximum(abs, A * Z) / maximum(abs, nonzeros(A))
-    @printf("    null-space residual max|A Z| / max|A| = %.1e\n", res)
-    if r < size(A, 1) && !fixQ              # with Q fixed, reactive balance rows are dependent by construction
-        Fq = qr(sparse(A')); dep = Fq.pcol[r+1:end]; nr = length(rsel)
-        @printf("    %d dependent active rows, e.g.:\n", length(dep))
-        for dd in dep[1:min(end, 6)]
-            dd <= nr ? @printf("      %s\n", first(string(rows[rsel[dd]]), 90)) : @printf("      bound row #%d (flow bound or fixed Q)\n", dd - nr)
-        end
+    dep = String[]
+    if r < size(A, 1) && !quotient && !all_active
+        Fq = qr(sparse(A')); nr = length(rsel)
+        dep = [dd <= nr ? first(string(rows[rsel[dd]]), 90) : "bound row #$(dd - nr) (flow bound)" for dd in Fq.pcol[r+1:end]]
     end
     k = size(Z, 2)
     k > 12000 && error("tangent dimension $k too large for a dense eigen-decomposition")
     e = eigen(Symmetric(Z' * (H1[free, free] * Z)))
-    return (; free, Z, r, m = size(A, 1), e, t)
+    λ = e.values; thr = isempty(λ) ? 0.0 : 1e-6 * λ[end]
+    return (; free, Z, r, m = size(A, 1), e, t, res, dep, nq, np, nneg = count(λ .< -thr), nzero = count(abs.(λ) .< thr), thr)
 end
 
-for (tag, ww) in (("strongly active only (sufficient if positive definite)", false), ("strongly + weakly active", true))
-    R = reduced(ww); λ = R.e.values
-    @printf("\n  [%s]\n    active rows %d (after flow elimination), free non-flow variables %d, rank %d (LICQ %s), tangent dimension %d  (QR %.0f s)\n",
-            tag, R.m, length(R.free), R.r, R.r == R.m ? "holds" : "FAILS", size(R.Z, 2), R.t)
-    isempty(λ) && (println("    tangent space is {0}"); continue)
+function report(tag, R; directions = false)
+    λ = R.e.values
+    @printf("\n  [%s]\n    active rows %d (after flow elimination), free non-flow variables %d, rank %d (LICQ %s), tangent dimension %d  (QR %.0f s, null-space residual %.1e)\n",
+            tag, R.m, length(R.free), R.r, R.r == R.m ? "holds" : "FAILS", size(R.Z, 2), R.t, R.res)
+    if !isempty(R.dep)
+        @printf("    %d dependent active rows, e.g.:\n", length(R.dep)); foreach(d -> println("      ", d), R.dep[1:min(end, 6)])
+    end
+    isempty(λ) && (println("    tangent space is {0}"); return)
     @printf("    reduced Hessian eigenvalues: min %.4e, 2nd %.4e, 3rd %.4e, max %.4e   (max |H1_ij| %.2e)\n", λ[1], λ[min(2, end)], λ[min(3, end)], λ[end], hmax)
-    thr = 1e-6 * λ[end]
-    @printf("    |eigenvalue| < 1e-6·max: %d; negative (< -1e-6·max): %d\n", count(abs.(λ) .< thr), count(λ .< -thr))
-    ww && continue
-    N = findall(abs.(λ) .< thr); kpos = findfirst(>(thr), λ)
+    @printf("    |eigenvalue| < 1e-6·max: %d; negative (< -1e-6·max): %d\n", R.nzero, R.nneg)
+    kpos = findfirst(>(R.thr), λ)
     kpos === nothing || @printf("    first positive eigenvalue %.4e (%.2e of max)\n", λ[kpos], λ[kpos] / λ[end])
+    directions || return
+    N = findall(abs.(λ) .< R.thr)
     if !isempty(N)
         V = R.Z * R.e.vectors[:, N]; gidx = Dict{String,Vector{Int}}(); xn = names[Xc]
         for (jj, p) in enumerate(R.free); push!(get!(gidx, grp(xn[p]), Int[]), jj); end
@@ -178,8 +220,34 @@ for (tag, ww) in (("strongly active only (sufficient if positive definite)", fal
         dv = R.Z * R.e.vectors[:, q]; top = sortperm(abs.(dv); rev = true)[1:min(4, end)]
         @printf("    λ=%.3e  direction: %s\n", λ[q], join([@sprintf("%s %+.3f", names[Xc[R.free[j]]], dv[j]) for j in top], ", "))
     end
-    R3 = reduced(false; fixQ = true); λ3 = R3.e.values
-    isempty(λ3) ? println("    with all interior generator Q fixed: tangent space is {0}") :
-        @printf("    with all interior generator Q fixed and same-bus pg swaps removed: rank %d of %d (LICQ %s), tangent dimension %d, eigenvalues %s ... max %.4e; negative %d\n",
-                R3.r, R3.m, R3.r == R3.m ? "holds" : "FAILS", size(R3.Z, 2), join([@sprintf("%.3e", v) for v in λ3[1:min(5, end)]], ", "), λ3[end], count(λ3 .< -1e-6 * λ3[end]))
+end
+
+Ra = reduced(); report("a. strongly active at ACT", Ra; directions = true)
+Rb = reduced(; quotient = true)
+report(@sprintf("b. as a, exact symmetries removed (%d same-bus Q moves, %d same-bus equal-linear-cost P moves)", Rb.nq, Rb.np), Rb; directions = true)
+Rc = reduced(; weak = true); report("c. strongly + weakly active at ACT", Rc)
+println("\n  [d. every constraint with slack <= tolerance treated as active]")
+sens = Tuple{Float64,Int}[]
+for a in (1e-5, 1e-4, 1e-3)
+    a <= ACT && continue
+    R = reduced(; act = a, all_active = true); λ = R.e.values; push!(sens, (a, R.nneg))
+    isempty(λ) ? @printf("    slack <= %.0e: tangent space is {0}\n", a) :
+        @printf("    slack <= %.0e: tangent dimension %4d, eigenvalues min %.4e, max %.4e; |eigenvalue| < 1e-6·max: %d; negative: %d\n", a, size(R.Z, 2), λ[1], λ[end], R.nzero, R.nneg)
+end
+
+println("\n  verdict (floating point, ACT = $(@sprintf("%.0e", ACT))):")
+@printf("    first order: stationarity %.1e; LICQ %s on the strongly active set\n", norm(gf - J' * y - z, Inf), Ra.r == Ra.m ? "holds" : "FAILS (multipliers not unique; the tests below use Ipopt's)")
+fix = findfirst(s -> s[2] == 0, sens)
+if Ra.nneg == 0
+    println("    second-order necessary condition: HOLDS to rounding (no eigenvalue below -1e-6·max)")
+elseif fix !== nothing
+    @printf("    second-order necessary condition: INCONCLUSIVE (%d negative eigenvalue(s), min %.3e; none once constraints with slack <= %.0e are treated as active)\n", Ra.nneg, Ra.e.values[1], sens[fix][1])
+else
+    @printf("    second-order necessary condition: FAILS (%d negative eigenvalue(s), min %.3e, at every tolerance tried)\n", Ra.nneg, Ra.e.values[1])
+end
+if Ra.nneg == 0 && Ra.r == Ra.m && Rb.nneg == 0 && Rb.nzero == 0
+    println("    second-order sufficient condition: HOLDS up to the exact symmetries (strict local minimum of the quotient)")
+else
+    @printf("    second-order sufficient condition: NOT ESTABLISHED (%d near-zero eigenvalue(s) remain after removing the exact symmetries%s)\n",
+            Rb.nzero, Ra.r == Ra.m ? "" : "; LICQ fails")
 end

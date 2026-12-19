@@ -1,16 +1,16 @@
-downloading https://raw.githubusercontent.com/power-grid-lib/pglib-opf/v23.07/pglib_opf_case20758_epigrids.m
 case20758_epigrids: PGLib-OPF v23.07 file verified by SHA-256; 20758 buses, 2250 generators, 33368 branches
+PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
 == case20758_epigrids, point A
   1. data: network in A.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1993 cost); A.json.gz vs A.m.gz: max difference 8.9e-16
-  2. feasibility: objective at the point 2618635.6805 (published 2618635.6805); 587427 constraints; max violation 1.40e-07 pu
-     largest: 1.40e-07  0_pg[676] ≤ 14.032
-  3. warm start, default options: ALMOST_LOCALLY_SOLVED  128 s  objective 2618635.6808 (+1.1e-10 rel.)  max|Δpg| 0.0041 MW  max|Δvm| 2.3e-07  → stays
-  3. warm start, polish options : ALMOST_LOCALLY_SOLVED   52 s  objective 2618635.6805 (+4.1e-15 rel.)  max|Δpg| 8.7e-06 MW  max|Δvm| 1.7e-07  → stays
-  summary case20758_epigrids A: data ok, max violation 1.4e-07 pu, stays under defaults: yes, under polish: yes → PASS
+  2. feasibility: objective at the point 2618635.6805 (published 2618635.6805); 587427 constraints; max violation 1.40e-07 (pu; pu² for thermal limits)
+     largest: 1.40e-07  0_pg[677] ≤ 14.032
+  3. restart, polish options : ALMOST_LOCALLY_SOLVED  108 s  objective 2618635.6805 (+4.1e-15 rel.)  max|Δpg| 8.7e-06 MW  max|Δvm| 1.7e-07  → stays
+  3. restart, default options: ALMOST_LOCALLY_SOLVED  224 s  objective 2618635.6808 (+1.1e-10 rel.)  max|Δpg| 0.0041 MW  max|Δvm| 2.3e-07  → stays
+  summary case20758_epigrids A: data ok, max violation 1.4e-07, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS
 == case20758_epigrids, point B
   1. data: network in B.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1993 cost); B.json.gz vs B.m.gz: max difference 1.8e-15
-  2. feasibility: objective at the point 2640136.0280 (published 2640136.0280); 587427 constraints; max violation 1.40e-07 pu
-     largest: 1.40e-07  0_pg[676] ≤ 14.032
-  3. warm start, default options: LOCALLY_SOLVED    75 s  objective 2640136.0283 (+1.2e-10 rel.)  max|Δpg| 0.0039 MW  max|Δvm| 3.9e-07  → stays
-  3. warm start, polish options : LOCALLY_SOLVED    49 s  objective 2640136.0280 (+5.5e-15 rel.)  max|Δpg| 0.00018 MW  max|Δvm| 2.5e-12  → stays
-  summary case20758_epigrids B: data ok, max violation 1.4e-07 pu, stays under defaults: yes, under polish: yes → PASS
+  2. feasibility: objective at the point 2640136.0280 (published 2640136.0280); 587427 constraints; max violation 1.40e-07 (pu; pu² for thermal limits)
+     largest: 1.40e-07  0_pg[677] ≤ 14.032
+  3. restart, polish options : LOCALLY_SOLVED          98 s  objective 2640136.0280 (+5.5e-15 rel.)  max|Δpg| 0.00018 MW  max|Δvm| 2.5e-12  → stays
+  3. restart, default options: LOCALLY_SOLVED         127 s  objective 2640136.0283 (+1.2e-10 rel.)  max|Δpg| 0.0039 MW  max|Δvm| 3.9e-07  → stays
+  summary case20758_epigrids B: data ok, max violation 1.4e-07, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS

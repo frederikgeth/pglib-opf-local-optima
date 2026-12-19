@@ -1,14 +1,26 @@
-
-
+PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
 case30000_goc, point A: 30000 buses, 3526 generators, 35393 branches
-  polish: LOCALLY_SOLVED, objective 1142331.5680 (published 1142331.5680, -1.2e-15 rel.), 31 iterations, 44 s
+  polish: LOCALLY_SOLVED, objective 1142331.5680 (published 1142331.5680, -1.2e-15 rel.), 31 iterations, 51 s
   derivatives: 208624 variables, 307592 rows (6 s)
   stationarity |grad f - J'y - z|_inf = 1.16e-08   (|grad f|_inf = 8.33e+03)
   max violation: rows 7.9e-08, bounds 1.4e-07
   activity tolerance ACT = 1e-06, strong-multiplier threshold 1e-03
   rows: 201573 equalities, 106019 inequalities: 8 strongly active, 0 weakly active
   bounds: 6564 strongly active (incl. 577 fixed), 0 weakly active
-    null-space residual max|A Z| / max|A| = 6.0e-17
+  slack and |multiplier| of inequality rows and (non-fixed) bounds:
+    rows   slack in ( -Inf, 1e-08]:      7   |multiplier| min 1.8e+00, median 2.8e+02, max 8.5e+03
+    rows   slack in (1e-08, 1e-06]:      1   |multiplier| min 1.1e-02, median 1.1e-02, max 1.1e-02
+    rows   slack in (1e-06, 1e-05]:     18   |multiplier| min 7.7e-04, median 1.1e-03, max 3.3e-03
+    rows   slack in (1e-05, 1e-04]:     15   |multiplier| min 1.2e-04, median 2.8e-04, max 7.5e-04
+    rows   slack in (1e-04, 1e-03]:      6   |multiplier| min 9.4e-06, median 1.1e-05, max 1.8e-05
+    bounds slack in ( -Inf, 1e-08]:   5542   |multiplier| min 2.1e-01, median 2.5e+02, max 1.8e+04
+    bounds slack in (1e-08, 1e-06]:    445   |multiplier| min 1.0e-02, median 2.1e-01, max 3.7e-01
+    bounds slack in (1e-06, 1e-05]:     15   |multiplier| min 1.0e-03, median 2.9e-03, max 5.4e-03
+    bounds slack in (1e-05, 1e-04]:     32   |multiplier| min 7.6e-05, median 2.0e-04, max 5.6e-04
+    bounds slack in (1e-04, 1e-03]:    147   |multiplier| min 4.1e-06, median 1.1e-05, max 7.2e-05
+    233 constraints with slack in (ACT, 1e-3] are treated as inactive in a-c
+  [a. strongly active at ACT]
+    active rows 60009 (after flow elimination), free non-flow variables 60488, rank 59971 (LICQ FAILS), tangent dimension 517  (QR 2 s, null-space residual 6.0e-17)
     38 dependent active rows, e.g.:
       0_q[(30088, 28113, 28111)] = 0
       0_q[(30089, 28114, 28111)] = 0
@@ -16,9 +28,6 @@ case30000_goc, point A: 30000 buses, 3526 generators, 35393 branches
       0_q[(3143, 2880, 2878)] = 0
       0_q[(2742, 2365, 2354)] = 0
       0_q[(3173, 2925, 2916)] = 0
-
-  [strongly active only (sufficient if positive definite)]
-    active rows 60009 (after flow elimination), free non-flow variables 60488, rank 59971 (LICQ FAILS), tangent dimension 517  (QR 2 s)
     reduced Hessian eigenvalues: min -1.9211e-03, 2nd -1.4021e-03, 3rd -5.7321e-05, max 5.3711e+02   (max |H1_ij| 4.45e+07)
     |eigenvalue| < 1e-6·max: 167; negative (< -1e-6·max): 2
     first positive eigenvalue 1.2842e-03 (2.39e-06 of max)
@@ -31,9 +40,22 @@ case30000_goc, point A: 30000 buses, 3526 generators, 35393 branches
     λ=-5.732e-05  direction: 0_vm[28344] +0.904, 0_qg[3310] +0.235, 0_qg[3309] +0.235, 0_qg[3307] -0.156
     λ=-3.280e-05  direction: 0_va[28344] -0.886, 0_pg[3309] -0.253, 0_pg[3310] -0.253, 0_pg[3308] +0.170
     λ=-4.598e-06  direction: 0_vm[28345] -0.997, 0_qg[3311] -0.050, 0_va[28345] +0.042, 0_qg[3307] +0.017
-    null-space residual max|A Z| / max|A| = 3.0e-17
-    with all interior generator Q fixed and same-bus pg swaps removed: rank 60485 of 60621 (LICQ FAILS), tangent dimension 3, eigenvalues -1.538e-07, -1.262e-07, 1.761e-02 ... max 1.7608e-02; negative 2
-    null-space residual max|A Z| / max|A| = 6.0e-17
+  [b. as a, exact symmetries removed (126 same-bus Q moves, 3 same-bus equal-linear-cost P moves)]
+    active rows 60138 (after flow elimination), free non-flow variables 60488, rank 60100 (LICQ FAILS), tangent dimension 388  (QR 1 s, null-space residual 6.0e-17)
+    reduced Hessian eigenvalues: min -1.9211e-03, 2nd -1.4021e-03, 3rd -5.7321e-05, max 5.3711e+02   (max |H1_ij| 4.45e+07)
+    |eigenvalue| < 1e-6·max: 38; negative (< -1e-6·max): 2
+    first positive eigenvalue 1.2842e-03 (2.39e-06 of max)
+    near-flat subspace (dim 38): largest singular value of its pg block 9.99e-01
+    near-flat subspace (dim 38): largest singular value of its qg block 1.00e+00
+    near-flat subspace (dim 38): largest singular value of its vm block 9.98e-01
+    near-flat subspace (dim 38): largest singular value of its va block 9.98e-01
+    λ=-1.921e-03  direction: 0_qg[3338] +0.741, 0_qg[3340] -0.654, 0_vm[28413] +0.097, 0_vm[28415] -0.083
+    λ=-1.402e-03  direction: 0_qg[3339] -0.808, 0_qg[3340] +0.473, 0_qg[3338] +0.335, 0_vm[28414] -0.071
+    λ=-5.732e-05  direction: 0_vm[28344] +0.904, 0_qg[3309] +0.235, 0_qg[3310] +0.235, 0_qg[3307] -0.156
+    λ=-3.280e-05  direction: 0_va[28344] +0.886, 0_pg[3309] +0.253, 0_pg[3310] +0.253, 0_pg[3308] -0.170
+    λ=-4.598e-06  direction: 0_vm[28345] +0.997, 0_qg[3311] +0.050, 0_va[28345] -0.042, 0_qg[3307] -0.017
+  [c. strongly + weakly active at ACT]
+    active rows 60009 (after flow elimination), free non-flow variables 60488, rank 59971 (LICQ FAILS), tangent dimension 517  (QR 2 s, null-space residual 6.0e-17)
     38 dependent active rows, e.g.:
       0_q[(30088, 28113, 28111)] = 0
       0_q[(30089, 28114, 28111)] = 0
@@ -41,8 +63,14 @@ case30000_goc, point A: 30000 buses, 3526 generators, 35393 branches
       0_q[(3143, 2880, 2878)] = 0
       0_q[(2742, 2365, 2354)] = 0
       0_q[(3173, 2925, 2916)] = 0
-
-  [strongly + weakly active]
-    active rows 60009 (after flow elimination), free non-flow variables 60488, rank 59971 (LICQ FAILS), tangent dimension 517  (QR 1 s)
     reduced Hessian eigenvalues: min -1.9211e-03, 2nd -1.4021e-03, 3rd -5.7321e-05, max 5.3711e+02   (max |H1_ij| 4.45e+07)
     |eigenvalue| < 1e-6·max: 167; negative (< -1e-6·max): 2
+    first positive eigenvalue 1.2842e-03 (2.39e-06 of max)
+  [d. every constraint with slack <= tolerance treated as active]
+    slack <= 1e-05: tangent dimension  507, eigenvalues min -1.9211e-03, max 5.3701e+02; |eigenvalue| < 1e-6·max: 161; negative: 2
+    slack <= 1e-04: tangent dimension  490, eigenvalues min -1.4902e-03, max 5.2202e+02; |eigenvalue| < 1e-6·max: 157; negative: 1
+    slack <= 1e-03: tangent dimension  423, eigenvalues min -1.8305e-07, max 4.5657e+02; |eigenvalue| < 1e-6·max: 136; negative: 0
+  verdict (floating point, ACT = 1e-06):
+    first order: stationarity 1.2e-08; LICQ FAILS (multipliers not unique; the tests below use Ipopt's) on the strongly active set
+    second-order necessary condition: INCONCLUSIVE (2 negative eigenvalue(s), min -1.921e-03; none once constraints with slack <= 1e-03 are treated as active)
+    second-order sufficient condition: NOT ESTABLISHED (38 near-zero eigenvalue(s) remain after removing the exact symmetries; LICQ fails)
