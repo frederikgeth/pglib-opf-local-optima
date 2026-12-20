@@ -1,0 +1,16 @@
+case20758_epigrids__api: PGLib-OPF v23.07 file verified by SHA-256; 20758 buses, 2250 generators, 33368 branches
+PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
+== case20758_epigrids__api, point A
+  1. data: network in A.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1993 cost); A.json.gz vs A.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 3126508.2666 (published 3126508.2666); 587427 constraints; max violation 1.71e-06 (pu; pu² for thermal limits)
+     largest: 1.71e-06  0_p[(7010, 61838, 63907)]² + 0_q[(7010, 61838, 63907)]² <= 170.5636
+  3. restart, polish options : ALMOST_LOCALLY_SOLVED  128 s  objective 3126508.2666 (-4.5e-16 rel.)  max|Δpg| 0.00018 MW  max|Δvm| 4.2e-09  → stays
+  3. restart, default options: LOCALLY_SOLVED         227 s  objective 3126508.2668 (+9.4e-11 rel.)  max|Δpg| 0.0041 MW  max|Δvm| 2.0e-07  → stays
+  summary case20758_epigrids__api A: data ok, max violation 1.7e-06, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS
+== case20758_epigrids__api, point B
+  1. data: network in B.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1993 cost); B.json.gz vs B.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 3160903.6763 (published 3160903.6763); 587427 constraints; max violation 1.71e-06 (pu; pu² for thermal limits)
+     largest: 1.71e-06  0_p[(7010, 61838, 63907)]² + 0_q[(7010, 61838, 63907)]² <= 170.5636
+  3. restart, polish options : LOCALLY_SOLVED          49 s  objective 3160903.6763 (+7.2e-15 rel.)  max|Δpg| 0.0072 MW  max|Δvm| 4.1e-13  → stays
+  3. restart, default options: LOCALLY_SOLVED         132 s  objective 3160903.6766 (+1.0e-10 rel.)  max|Δpg| 0.0054 MW  max|Δvm| 9.3e-07  → stays
+  summary case20758_epigrids__api B: data ok, max violation 1.7e-06, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS

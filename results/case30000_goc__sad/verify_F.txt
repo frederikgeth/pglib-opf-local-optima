@@ -1,0 +1,9 @@
+case30000_goc__sad: PGLib-OPF v23.07 file verified by SHA-256; 30000 buses, 3526 generators, 35393 branches
+PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
+== case30000_goc__sad, point F
+  1. data: network in F.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); F.json.gz vs F.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 1317273.6046 (published 1317273.6046); 664840 constraints; max violation 1.40e-07 (pu; pu² for thermal limits)
+     largest: 1.40e-07  0_pg[2411] <= 14.032
+  3. restart, polish options : LOCALLY_SOLVED          28 s  objective 1317273.6046 (-9.6e-14 rel.)  max|Δpg| 4.7e-07 MW  max|Δvm| 7.0e-07  → stays
+  3. restart, default options: LOCALLY_SOLVED         307 s  objective 1317278.8393 (+4.0e-06 rel.)  max|Δpg| 57 MW  max|Δvm| 1.8e-03  → MOVES (to no published point)
+  summary case30000_goc__sad F: data ok, max violation 1.4e-07, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
