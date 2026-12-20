@@ -11,13 +11,17 @@ Points added on 20 Dec 2026:
 - **Aprime** on case1888_rte__sad, 4.94 $/h below A (Francois Pacaud's A′);
 - two more instances:
   - case13659_pegase__api, with A, a point **Aprime** 119.39 $/h below it, and **A1** 30.41 $/h above it. Aprime reads
-    9.3857e+06 at PGLib's five digits, against the reported 9.3858e+06.
+    9.3857e+06 at PGLib's five digits, against the reported 9.3858e+06. The three points differ in two small voltage
+    pockets (buses 12137-12140, and buses 12131, 12132, 5090 and their neighbours), each at the top or the bottom of its
+    voltage band. **A2**, added in review, is the fourth combination, with both pockets high: 9,385,980.56, which is
+    Aprime plus both pocket costs (119.39 + 149.79). A2 was found from A by fixing the voltages of buses 12131, 12132 and
+    5090 at 1.1, solving, releasing and polishing; it has the `.json.gz` and `.m.gz` files only.
   - case20758_epigrids__api, with A and B;
 - further cluster points: **E** on case30000_goc, and **E** and **F** on case30000_goc__sad.
 
 Every point is feasible and stationary (a KKT point) for PowerModels.jl's `ACPPowerModel` OPF on the unmodified
 library file, to Ipopt's tolerance. The second-order necessary condition for a local minimum holds to rounding
-at 24 of the 26 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
+at 25 of the 27 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
 No point is an isolated minimum: each lies on a set of equal-cost solutions.
 
 | Instance | Buses | A ($/h) | B ($/h) | Gap | Further points |
@@ -25,7 +29,7 @@ No point is an isolated minimum: each lies on a set of equal-cost solutions.
 | case179_goc__sad | 179 | 762,532.53 | 788,698.51 | +3.43 % | |
 | case1888_rte | 1,888 | 1,402,530.82 | 1,462,613.62 | +4.28 % | C 1,462,907.28 |
 | case1888_rte__sad | 1,888 | 1,413,922.87 | 1,462,835.72 | +3.46 % | Aprime 1,413,917.93 (below A) |
-| case13659_pegase__api | 13,659 | 9,385,830.77 | | | Aprime 9,385,711.39 (below A); A1 9,385,861.18 |
+| case13659_pegase__api | 13,659 | 9,385,830.77 | | | Aprime 9,385,711.39 (below A); A1 9,385,861.18; A2 9,385,980.56 |
 | case20758_epigrids | 20,758 | 2,618,635.68 | 2,640,136.03 | +0.82 % |  |
 | case20758_epigrids__api | 20,758 | 3,126,508.27 | 3,160,903.68 | +1.10 % | |
 | case30000_goc | 30,000 | 1,142,331.57 | 1,487,045.13 | +30.18 % | C 1,487,020.92; D 1,487,014.08; E 1,487,054.22 |
@@ -74,7 +78,7 @@ run `second_order.jl`.
 
 ## What the checks establish
 
-All 26 points pass checks 1-3: the data match, the largest constraint violation is at most 3.2e-6 (1.8e-6 outside
+All 27 points pass checks 1-3: the data match, the largest constraint violation is at most 3.2e-6 (1.8e-6 outside
 case13659_pegase__api), and the point
 is stationary under the polish restart. Check 4 and the default restart differ by point (from `results/`):
 
@@ -91,6 +95,7 @@ is stationary under the polish restart. Check 4 and the default restart differ b
 | case13659_pegase__api | A | fails | holds | 169 | moves to Aprime |
 | case13659_pegase__api | Aprime | fails | holds | 169 | moves to A |
 | case13659_pegase__api | A1 | fails | holds | 169 | moves to A |
+| case13659_pegase__api | A2 | fails | holds | 169 | moves to A |
 | case20758_epigrids | A | holds | holds | 2 | stays |
 | case20758_epigrids | B | holds | holds | 2 | stays |
 | case20758_epigrids__api | A | fails | holds | 2 | stays |
