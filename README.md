@@ -154,7 +154,7 @@ same bus are factored out. Everywhere else the sufficient condition is not estab
   solution cannot tell whether the tens of constraints in that band are active, so the test cannot decide. Fixing the
   reactive output of the generator that dominates the worst direction (3339, respectively 3338) at several
   values and re-optimising never lowered the objective.
-- **Cluster points need polish options.** B to F of the 30,000-bus instances differ by 7e-7 to 2e-5
+- **Cluster points need polish options.** B to F of the 30,000-bus instances differ by 7e-7 to 2.7e-5
   relative in objective. Each is stationary under the polish restart. Under default options Ipopt leaves C and E of
   case30000_goc for D's objective, and in case30000_goc__sad goes from B to C's objective and from C to B's, and
   from E and F to 1,317,277.71 and 1,317,279.32, which are none of the published points.
@@ -185,7 +185,7 @@ same bus are factored out. Everywhere else the sufficient condition is not estab
 Conventions in the `.json.gz` files: per-unit on the case's `baseMVA`, angles in radians. The `.m.gz` files
 follow MATPOWER (MW, MVAr, degrees). They are PowerModels' export of the parsed case, so they lack PGLib's
 header comments and numbers can differ from the PGLib file in the last digit (check 1 reports the largest
-difference, at most 5e-13). PowerModels' `parse_file` moves the reference bus of both case1888_rte variants
+difference, at most 9.1e-13). PowerModels' `parse_file` moves the reference bus of both case1888_rte variants
 from bus 1320 to bus 1675, and the `.m.gz` files carry bus 1675 as reference. Tools that keep bus 1320 as
 reference must rotate all angles by a constant before comparing.
 
