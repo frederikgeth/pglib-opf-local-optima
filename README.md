@@ -18,6 +18,11 @@ Points added on 20 Dec 2026:
     5090 at 1.1, solving, releasing and polishing; it has the `.json.gz` and `.m.gz` files only.
   - case20758_epigrids__api, with A and B;
 - further cluster points: **E** on case30000_goc, and **E** and **F** on case30000_goc__sad.
+  case30000_goc__sad E is better read as a shoulder of B's basin than as a separate local optimum. On a cost profile
+  from E to B (re-optimising with the projection of the generator outputs onto the direction from E to B fixed at
+  successive steps), the cost rises only 0.0043 $/h (3e-9 relative) above E before falling to B. That is below
+  the objective effect of Ipopt's bound relaxation (about 1e-8 relative, see below), and tellegen's POUNCE solver,
+  warm-started from E, returns B's objective. E stays in the repository because it passes all four checks.
 
 Every point is feasible and stationary (a KKT point) for PowerModels.jl's `ACPPowerModel` OPF on the unmodified
 library file, to Ipopt's tolerance. The second-order necessary condition for a local minimum holds to rounding
@@ -33,7 +38,7 @@ No point is an isolated minimum: each lies on a set of equal-cost solutions.
 | case20758_epigrids | 20,758 | 2,618,635.68 | 2,640,136.03 | +0.82 % |  |
 | case20758_epigrids__api | 20,758 | 3,126,508.27 | 3,160,903.68 | +1.10 % | |
 | case30000_goc | 30,000 | 1,142,331.57 | 1,487,045.13 | +30.18 % | C 1,487,020.92; D 1,487,014.08; E 1,487,054.22 |
-| case30000_goc__sad | 30,000 | 1,309,978.80 | 1,317,260.73 | +0.56 % | C 1,317,280.18; D 1,317,269.27; E 1,317,261.61; F 1,317,273.60 |
+| case30000_goc__sad | 30,000 | 1,309,978.80 | 1,317,260.73 | +0.56 % | C 1,317,280.18; D 1,317,269.27; E 1,317,261.61 (shoulder of B); F 1,317,273.60 |
 
 ## Check a point
 
@@ -62,7 +67,9 @@ The checks:
    case30000_goc__sad).
    Staying under polish options shows the point is stationary. It does not show the point is a minimum,
    because Ipopt started at a saddle point with a small barrier parameter would stay too. The default-options
-   restart is reported for information and does not affect pass or fail.
+   restart is reported for information and does not affect pass or fail. Its outcome can depend on the machine:
+   on case13659_pegase__api, the table below is from the contributor's run, while on a second machine (2 BLAS
+   threads) A stayed and A1 went to Aprime.
 4. **Second order** (`second_order.jl`). The script polishes the point in PowerModels' model, then checks
    stationarity and LICQ on the active set, and computes the spectrum of the reduced Hessian of the Lagrangian.
    It repeats this with the model's exact symmetries removed, and with every constraint of slack up to 1e-5,
@@ -127,6 +134,11 @@ same bus are factored out. Everywhere else the sufficient condition is not estab
   equal-cost solutions, and another solver run can return different generator outputs at the same objective.
   case30000_goc has 2,244 zero-cost generators out of 3,526, and a default Ipopt restart from A moves outputs
   by up to 44 MW in the __sad variant without changing the objective beyond 1e-9 relative.
+- **Why LICQ fails on the added instances.** On both it fails for a structural reason, not because of the point.
+  - case20758_epigrids__api: three pairs of identical parallel branches (7354/7355, 17181/17182, 17176/17177) are
+    at their thermal limits, so the two limit rows of each pair are identical.
+  - case13659_pegase__api: bus 7509 is a dead-end bus carrying only a shunt (`bs` 0.0019), and its voltage sits at
+    the 1.1 upper bound; the LICQ test fails on that bus's rows.
 - **Inconclusive at A of the two 30,000-bus instances.** LICQ fails there, and the reduced Hessian on the
   strongly active set has negative eigenvalues (-0.198 for case30000_goc__sad, -1.9e-3 for case30000_goc). They
   disappear once constraints with slack up to 1e-5 (respectively 1e-3) are treated as active. Ipopt's barrier
