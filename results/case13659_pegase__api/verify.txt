@@ -1,23 +1,30 @@
 case13659_pegase__api: PGLib-OPF v23.07 file verified by SHA-256; 13659 buses, 4092 generators, 20467 branches
 PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
 == case13659_pegase__api, point A
-  1. data: network in A.m.gz vs PGLib file: max difference 9.1e-13 (at gen 625 cost); A.json.gz vs A.m.gz: max difference 3.6e-15
-  2. feasibility: objective at the point 9385830.7721 (published 9385830.7721); 376168 constraints; max violation 3.19e-06 (pu; pu² for thermal limits)
-     largest: 3.19e-06  0_p[(16367, 4367, 2216)]² + 0_q[(16367, 4367, 2216)]² <= 319.3369
-  3. restart, polish options : LOCALLY_SOLVED          20 s  objective 9385830.7721 (-1.8e-15 rel.)  max|Δpg| 6.8e-06 MW  max|Δvm| 6.1e-05  → stays
-  3. restart, default options: LOCALLY_SOLVED         102 s  objective 9385711.3878 (-1.3e-05 rel.)  max|Δpg| 2.8 MW  max|Δvm| 2.0e-01  → MOVES to the objective of point Aprime
-  summary case13659_pegase__api A: data ok, max violation 3.2e-06, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
+  1. data: network in A.m.gz vs PGLib file: max difference 9.1e-13 (at gen 625 cost); A.json.gz vs A.m.gz: max difference 2.2e-15
+  2. feasibility: objective at the point 9385830.8392 (published 9385830.8392); 376168 constraints; max violation 5.46e-12 (pu; pu² for thermal limits)
+     largest: 5.46e-12  -0.64242856 0_vm[12274]² + 0_q[(14417, 12274, 4995)] + 0_q[(2837, 12274, 2780)] + 0_q[(14379, 12274, 11448)] + 0_q[(1428
+  3. restart, polish options : LOCALLY_SOLVED          15 s  objective 9385830.8392 (+3.8e-15 rel.)  max|Δpg| 1.6e-05 MW  max|Δvm| 1.0e-06  → stays
+  3. restart, default options: LOCALLY_SOLVED          41 s  objective 9385711.4550 (-1.3e-05 rel.)  max|Δpg| 2.8 MW  max|Δvm| 2.0e-01  → MOVES to the objective of point Aprime
+  summary case13659_pegase__api A: data ok, max violation 5.5e-12, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
 == case13659_pegase__api, point Aprime
-  1. data: network in Aprime.m.gz vs PGLib file: max difference 9.1e-13 (at gen 625 cost); Aprime.json.gz vs Aprime.m.gz: max difference 4.0e-15
-  2. feasibility: objective at the point 9385711.3859 (published 9385711.3859); 376168 constraints; max violation 3.19e-06 (pu; pu² for thermal limits)
-     largest: 3.19e-06  0_p[(16367, 4367, 2216)]² + 0_q[(16367, 4367, 2216)]² <= 319.3369
-  3. restart, polish options : LOCALLY_SOLVED          34 s  objective 9385711.3859 (-2.8e-15 rel.)  max|Δpg| 7.1e-10 MW  max|Δvm| 3.9e-07  → stays
-  3. restart, default options: LOCALLY_SOLVED          84 s  objective 9385830.7741 (+1.3e-05 rel.)  max|Δpg| 2.8 MW  max|Δvm| 2.0e-01  → MOVES to the objective of point A
-  summary case13659_pegase__api Aprime: data ok, max violation 3.2e-06, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
+  1. data: network in Aprime.m.gz vs PGLib file: max difference 9.1e-13 (at gen 625 cost); Aprime.json.gz vs Aprime.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 9385711.4530 (published 9385711.4530); 376168 constraints; max violation 1.84e-10 (pu; pu² for thermal limits)
+     largest: 1.84e-10  -0_qg[908] + 0_q[(18238, 3334, 3268)] = 0
+  3. restart, polish options : LOCALLY_SOLVED          11 s  objective 9385711.4530 (+2.0e-16 rel.)  max|Δpg| 1e-06 MW  max|Δvm| 7.3e-07  → stays
+  3. restart, default options: LOCALLY_SOLVED          53 s  objective 9385830.8412 (+1.3e-05 rel.)  max|Δpg| 2.8 MW  max|Δvm| 2.0e-01  → MOVES to the objective of point A
+  summary case13659_pegase__api Aprime: data ok, max violation 1.8e-10, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
 == case13659_pegase__api, point A1
-  1. data: network in A1.m.gz vs PGLib file: max difference 9.1e-13 (at gen 625 cost); A1.json.gz vs A1.m.gz: max difference 3.6e-15
-  2. feasibility: objective at the point 9385861.1780 (published 9385861.1780); 376168 constraints; max violation 3.19e-06 (pu; pu² for thermal limits)
-     largest: 3.19e-06  0_p[(16367, 4367, 2216)]² + 0_q[(16367, 4367, 2216)]² <= 319.3369
-  3. restart, polish options : LOCALLY_SOLVED          18 s  objective 9385861.1780 (+1.2e-15 rel.)  max|Δpg| 2e-07 MW  max|Δvm| 3.7e-08  → stays
-  3. restart, default options: LOCALLY_SOLVED          95 s  objective 9385830.7741 (-3.2e-06 rel.)  max|Δpg| 3.2 MW  max|Δvm| 2.0e-01  → MOVES to the objective of point A
-  summary case13659_pegase__api A1: data ok, max violation 3.2e-06, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
+  1. data: network in A1.m.gz vs PGLib file: max difference 9.1e-13 (at gen 625 cost); A1.json.gz vs A1.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 9385861.2451 (published 9385861.2451); 376168 constraints; max violation 1.59e-10 (pu; pu² for thermal limits)
+     largest: 1.59e-10  -0_qg[908] + 0_q[(18238, 3334, 3268)] = 0
+  3. restart, polish options : LOCALLY_SOLVED          10 s  objective 9385861.2451 (+3.4e-15 rel.)  max|Δpg| 2.3e-07 MW  max|Δvm| 3.5e-08  → stays
+  3. restart, default options: LOCALLY_SOLVED          58 s  objective 9385711.4550 (-1.6e-05 rel.)  max|Δpg| 3 MW  max|Δvm| 2.0e-01  → MOVES to the objective of point Aprime
+  summary case13659_pegase__api A1: data ok, max violation 1.6e-10, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
+== case13659_pegase__api, point A2
+  1. data: network in A2.m.gz vs PGLib file: max difference 9.1e-13 (at gen 625 cost); A2.json.gz vs A2.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 9385980.6308 (published 9385980.6308); 376168 constraints; max violation 5.58e-11 (pu; pu² for thermal limits)
+     largest: 5.58e-11  -0_qg[908] + 0_q[(18238, 3334, 3268)] = 0
+  3. restart, polish options : LOCALLY_SOLVED          12 s  objective 9385980.6308 (+4.2e-15 rel.)  max|Δpg| 1.3e-06 MW  max|Δvm| 3.5e-07  → stays
+  3. restart, default options: LOCALLY_SOLVED          48 s  objective 9385830.8412 (-1.6e-05 rel.)  max|Δpg| 2.9 MW  max|Δvm| 2.0e-01  → MOVES to the objective of point A
+  summary case13659_pegase__api A2: data ok, max violation 5.6e-11, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS

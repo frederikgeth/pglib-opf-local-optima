@@ -94,7 +94,8 @@ function with_start(orig, pt)
 end
 
 const POLISH = ["tol" => 1e-9, "mu_init" => 1e-6, "bound_push" => 1e-8, "bound_frac" => 1e-8]
-ipopt(opts...) = optimizer_with_attributes(Ipopt.Optimizer, "print_level" => 0, "sb" => "yes", "max_iter" => 3000, opts...)
+ipopt(opts...) = optimizer_with_attributes(Ipopt.Optimizer, "print_level" => 0, "sb" => "yes", "max_iter" => 3000,
+                                               "bound_relax_factor" => 0.0, opts...)
 
 "Max |Δpg| (MW) and max |Δvm| (pu) between a PowerModels solution and a point."
 function drift(sol, pt, base)

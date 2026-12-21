@@ -1,57 +1,57 @@
 PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
 case20758_epigrids, point A: 20758 buses, 2174 generators, 33343 branches
-  polish: ALMOST_LOCALLY_SOLVED, objective 2618635.6805 (published 2618635.6805, +4.0e-15 rel.), 32 iterations, 96 s
-  derivatives: 179236 variables, 270471 rows (9 s)
-  stationarity |grad f - J'y - z|_inf = 1.76e-06   (|grad f|_inf = 6.24e+03)
-  max violation: rows 1.0e-08, bounds 1.4e-07
+  polish: LOCALLY_SOLVED, objective 2618635.6906 (published 2618635.6906, -5.7e-15 rel.), 44 iterations, 68 s
+  derivatives: 179236 variables, 270471 rows (6 s)
+  stationarity |grad f - J'y - z|_inf = 1.29e-07   (|grad f|_inf = 6.24e+03)
+  max violation: rows 4.4e-11, bounds 0.0e+00
   activity tolerance ACT = 1e-06, strong-multiplier threshold 1e-03
   rows: 174889 equalities, 95582 inequalities: 2 strongly active, 0 weakly active
   bounds: 2705 strongly active (incl. 758 fixed), 0 weakly active
   slack and |multiplier| of inequality rows and (non-fixed) bounds:
     rows   slack in ( -Inf, 1e-08]:      2   |multiplier| min 4.8e+03, median 4.8e+03, max 1.5e+04
     rows   slack in (1e-04, 1e-03]:      2   |multiplier| min 6.0e-06, median 6.0e-06, max 7.0e-06
-    bounds slack in ( -Inf, 1e-08]:   1893   |multiplier| min 1.1e-01, median 1.1e+02, max 1.0e+04
-    bounds slack in (1e-08, 1e-06]:     54   |multiplier| min 2.3e-02, median 7.8e-02, max 2.5e-01
-    bounds slack in (1e-06, 1e-05]:      9   |multiplier| min 5.8e-04, median 7.5e-04, max 5.5e-03
-    bounds slack in (1e-05, 1e-04]:      4   |multiplier| min 6.9e-05, median 5.6e-04, max 5.6e-04
+    bounds slack in ( -Inf, 1e-08]:   1864   |multiplier| min 5.7e-01, median 1.1e+02, max 1.0e+04
+    bounds slack in (1e-08, 1e-06]:     83   |multiplier| min 2.3e-02, median 1.1e-01, max 5.4e-01
+    bounds slack in (1e-06, 1e-05]:     12   |multiplier| min 5.8e-04, median 6.0e-04, max 5.5e-03
+    bounds slack in (1e-05, 1e-04]:      1   |multiplier| min 6.9e-05, median 6.9e-05, max 6.9e-05
     bounds slack in (1e-04, 1e-03]:     20   |multiplier| min 5.9e-06, median 9.2e-06, max 3.3e-05
     35 constraints with slack in (ACT, 1e-3] are treated as inactive in a-c
   [a. strongly active at ACT]
-    active rows 41519 (after flow elimination), free non-flow variables 43159, rank 41519 (LICQ holds), tangent dimension 1640  (QR 5 s, null-space residual 5.2e-17)
-    reduced Hessian eigenvalues: min -1.4649e-12, 2nd -1.2177e-12, 3rd -1.2177e-12, max 1.5268e+03   (max |H1_ij| 7.27e+07)
+    active rows 41519 (after flow elimination), free non-flow variables 43159, rank 41519 (LICQ holds), tangent dimension 1640  (QR 5 s, null-space residual 3.6e-17)
+    reduced Hessian eigenvalues: min -1.8209e-12, 2nd -1.3261e-12, 3rd -1.3261e-12, max 1.5268e+03   (max |H1_ij| 7.27e+07)
     |eigenvalue| < 1e-6·max: 712; negative (< -1e-6·max): 0
     first positive eigenvalue 1.1525e-02 (7.55e-06 of max)
     near-flat subspace (dim 712): largest singular value of its pg block 1.00e+00
     near-flat subspace (dim 712): largest singular value of its qg block 1.00e+00
-    near-flat subspace (dim 712): largest singular value of its vm block 1.71e-05
+    near-flat subspace (dim 712): largest singular value of its vm block 1.72e-05
     near-flat subspace (dim 712): largest singular value of its va block 3.15e-05
-    λ=-1.465e-12  direction: 0_qg[115] +0.335, 0_qg[146] +0.216, 0_qg[170] -0.197, 0_qg[1820] -0.175
-    λ=-1.218e-12  direction: 0_qg[1396] +0.154, 0_qg[372] +0.135, 0_qg[1287] +0.126, 0_qg[1801] -0.122
-    λ=-1.218e-12  direction: 0_qg[1429] -0.154, 0_qg[134] -0.128, 0_qg[830] +0.121, 0_qg[175] -0.114
-    λ=-1.218e-12  direction: 0_qg[1782] +0.135, 0_qg[546] -0.129, 0_qg[2174] +0.128, 0_qg[562] +0.123
-    λ=-1.218e-12  direction: 0_qg[559] +0.152, 0_qg[37] +0.135, 0_qg[1396] -0.131, 0_qg[429] -0.115
+    λ=-1.821e-12  direction: 0_qg[337] +0.142, 0_qg[1230] +0.139, 0_qg[564] +0.110, 0_qg[1235] +0.106
+    λ=-1.326e-12  direction: 0_qg[1821] +0.182, 0_qg[1822] -0.143, 0_qg[547] -0.141, 0_qg[1272] +0.138
+    λ=-1.326e-12  direction: 0_qg[175] -0.122, 0_qg[545] +0.120, 0_qg[1218] +0.117, 0_qg[1803] -0.113
+    λ=-1.326e-12  direction: 0_qg[430] +0.132, 0_qg[1766] -0.128, 0_qg[1782] +0.128, 0_qg[1821] +0.122
+    λ=-1.326e-12  direction: 0_qg[1605] +0.191, 0_qg[904] -0.120, 0_qg[1283] -0.115, 0_qg[1606] -0.115
   [b. as a, exact symmetries removed (684 same-bus Q moves, 26 same-bus equal-linear-cost P moves)]
-    active rows 42229 (after flow elimination), free non-flow variables 43159, rank 42229 (LICQ holds), tangent dimension 930  (QR 4 s, null-space residual 1.1e-16)
-    reduced Hessian eigenvalues: min 4.3172e-07, 2nd 2.8044e-05, 3rd 1.1525e-02, max 1.5268e+03   (max |H1_ij| 7.27e+07)
+    active rows 42229 (after flow elimination), free non-flow variables 43159, rank 42229 (LICQ holds), tangent dimension 930  (QR 2 s, null-space residual 1.3e-16)
+    reduced Hessian eigenvalues: min 4.3091e-07, 2nd 1.1935e-05, 3rd 1.1525e-02, max 1.5268e+03   (max |H1_ij| 7.27e+07)
     |eigenvalue| < 1e-6·max: 2; negative (< -1e-6·max): 0
     first positive eigenvalue 1.1525e-02 (7.55e-06 of max)
     near-flat subspace (dim 2): largest singular value of its pg block 1.89e-06
     near-flat subspace (dim 2): largest singular value of its qg block 1.00e+00
-    near-flat subspace (dim 2): largest singular value of its vm block 1.71e-05
+    near-flat subspace (dim 2): largest singular value of its vm block 1.72e-05
     near-flat subspace (dim 2): largest singular value of its va block 3.15e-05
-    λ=4.317e-07  direction: 0_qg[160] -0.500, 0_qg[161] -0.500, 0_qg[163] +0.500, 0_qg[162] +0.500
-    λ=2.804e-05  direction: 0_qg[711] -0.408, 0_qg[712] -0.408, 0_qg[713] -0.408, 0_qg[710] +0.408
+    λ=4.309e-07  direction: 0_qg[160] -0.500, 0_qg[161] -0.500, 0_qg[162] +0.500, 0_qg[163] +0.500
+    λ=1.193e-05  direction: 0_qg[711] +0.408, 0_qg[712] +0.408, 0_qg[713] +0.408, 0_qg[710] -0.408
     λ=1.153e-02  direction: 0_qg[1656] -0.707, 0_qg[1667] +0.707, 0_qg[1679] +0.001, 0_qg[1280] -0.000
   [c. strongly + weakly active at ACT]
-    active rows 41519 (after flow elimination), free non-flow variables 43159, rank 41519 (LICQ holds), tangent dimension 1640  (QR 5 s, null-space residual 5.2e-17)
-    reduced Hessian eigenvalues: min -1.4649e-12, 2nd -1.2177e-12, 3rd -1.2177e-12, max 1.5268e+03   (max |H1_ij| 7.27e+07)
+    active rows 41519 (after flow elimination), free non-flow variables 43159, rank 41519 (LICQ holds), tangent dimension 1640  (QR 5 s, null-space residual 3.6e-17)
+    reduced Hessian eigenvalues: min -1.8209e-12, 2nd -1.3261e-12, 3rd -1.3261e-12, max 1.5268e+03   (max |H1_ij| 7.27e+07)
     |eigenvalue| < 1e-6·max: 712; negative (< -1e-6·max): 0
     first positive eigenvalue 1.1525e-02 (7.55e-06 of max)
   [d. every constraint with slack <= tolerance treated as active]
-    slack <= 1e-05: tangent dimension 1631, eigenvalues min -1.5917e-12, max 1.5268e+03; |eigenvalue| < 1e-6·max: 710; negative: 0
-    slack <= 1e-04: tangent dimension 1627, eigenvalues min -1.6813e-12, max 1.5268e+03; |eigenvalue| < 1e-6·max: 707; negative: 0
-    slack <= 1e-03: tangent dimension 1607, eigenvalues min -1.3258e-12, max 1.5242e+03; |eigenvalue| < 1e-6·max: 707; negative: 0
+    slack <= 1e-05: tangent dimension 1628, eigenvalues min -1.4736e-12, max 1.5268e+03; |eigenvalue| < 1e-6·max: 707; negative: 0
+    slack <= 1e-04: tangent dimension 1627, eigenvalues min -2.5546e-12, max 1.5268e+03; |eigenvalue| < 1e-6·max: 707; negative: 0
+    slack <= 1e-03: tangent dimension 1607, eigenvalues min -1.7185e-12, max 1.5242e+03; |eigenvalue| < 1e-6·max: 707; negative: 0
   verdict (floating point, ACT = 1e-06):
-    first order: stationarity 1.8e-06; LICQ holds on the strongly active set
+    first order: stationarity 1.3e-07; LICQ holds on the strongly active set
     second-order necessary condition: HOLDS to rounding (no eigenvalue below -1e-6·max)
     second-order sufficient condition: NOT ESTABLISHED (2 near-zero eigenvalue(s) remain after removing the exact symmetries)

@@ -2,29 +2,29 @@ case30000_goc: PGLib-OPF v23.07 file verified by SHA-256; 30000 buses, 3526 gene
 PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
 == case30000_goc, point A
   1. data: network in A.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); A.json.gz vs A.m.gz: max difference 1.8e-15
-  2. feasibility: objective at the point 1142331.5680 (published 1142331.5680); 664840 constraints; max violation 1.40e-07 (pu; pu² for thermal limits)
-     largest: 1.40e-07  0_pg[2411] ≤ 14.032
-  3. restart, polish options : LOCALLY_SOLVED          92 s  objective 1142331.5680 (-1.2e-15 rel.)  max|Δpg| 6e-05 MW  max|Δvm| 1.1e-10  → stays
-  3. restart, default options: LOCALLY_SOLVED         280 s  objective 1142331.5692 (+1.1e-09 rel.)  max|Δpg| 0.5 MW  max|Δvm| 5.9e-04  → stays
-  summary case30000_goc A: data ok, max violation 1.4e-07, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS
+  2. feasibility: objective at the point 1142331.6109 (published 1142331.6109); 664840 constraints; max violation 1.52e-11 (pu; pu² for thermal limits)
+     largest: 1.52e-11  0_q[(32134, 2416, 2419)] + 0_q[(32137, 2416, 2422)] + 0_q[(32139, 2416, 2424)] + 0_q[(32138, 2416, 2423)] + 0_q[(2789, 2
+  3. restart, polish options : LOCALLY_SOLVED          42 s  objective 1142331.6109 (+2.3e-14 rel.)  max|Δpg| 4.3e-08 MW  max|Δvm| 1.6e-12  → stays
+  3. restart, default options: LOCALLY_SOLVED         157 s  objective 1142331.6121 (+1.1e-09 rel.)  max|Δpg| 0.5 MW  max|Δvm| 5.9e-04  → stays
+  summary case30000_goc A: data ok, max violation 1.5e-11, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS
 == case30000_goc, point B
   1. data: network in B.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); B.json.gz vs B.m.gz: max difference 1.8e-15
-  2. feasibility: objective at the point 1487045.1252 (published 1487045.1252); 664840 constraints; max violation 1.40e-07 (pu; pu² for thermal limits)
-     largest: 1.40e-07  0_pg[2411] ≤ 14.032
-  3. restart, polish options : LOCALLY_SOLVED          25 s  objective 1487045.1252 (-3.0e-15 rel.)  max|Δpg| 1.8e-08 MW  max|Δvm| 3.0e-08  → stays
-  3. restart, default options: LOCALLY_SOLVED         410 s  objective 1487014.0928 (-2.1e-05 rel.)  max|Δpg| 73 MW  max|Δvm| 4.3e-03  → MOVES to the objective of point D
-  summary case30000_goc B: data ok, max violation 1.4e-07, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
+  2. feasibility: objective at the point 1487045.2080 (published 1487045.2080); 664840 constraints; max violation 3.26e-10 (pu; pu² for thermal limits)
+     largest: 3.26e-10  -0_qg[2845] - 0_qg[2846] + 0_q[(34876, 25657, 25653)] = 0
+  3. restart, polish options : LOCALLY_SOLVED          24 s  objective 1487045.2080 (-2.9e-14 rel.)  max|Δpg| 1.8e-06 MW  max|Δvm| 1.0e-06  → stays
+  3. restart, default options: LOCALLY_SOLVED         228 s  objective 1487045.1211 (-5.8e-08 rel.)  max|Δpg| 6.2 MW  max|Δvm| 1.1e-03  → stays
+  summary case30000_goc B: data ok, max violation 3.3e-10, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS
 == case30000_goc, point C
-  1. data: network in C.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); C.json.gz vs C.m.gz: max difference 8.9e-16
-  2. feasibility: objective at the point 1487020.9231 (published 1487020.9231); 664840 constraints; max violation 1.40e-07 (pu; pu² for thermal limits)
-     largest: 1.40e-07  0_pg[2411] ≤ 14.032
-  3. restart, polish options : LOCALLY_SOLVED          20 s  objective 1487020.9231 (-4.9e-15 rel.)  max|Δpg| 2.2e-05 MW  max|Δvm| 1.6e-09  → stays
-  3. restart, default options: LOCALLY_SOLVED         267 s  objective 1487014.0928 (-4.6e-06 rel.)  max|Δpg| 39 MW  max|Δvm| 2.7e-03  → MOVES to the objective of point D
-  summary case30000_goc C: data ok, max violation 1.4e-07, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
+  1. data: network in C.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); C.json.gz vs C.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 1487021.0059 (published 1487021.0059); 664840 constraints; max violation 1.65e-10 (pu; pu² for thermal limits)
+     largest: 1.65e-10  -0_qg[2845] - 0_qg[2846] + 0_q[(34876, 25657, 25653)] = 0
+  3. restart, polish options : LOCALLY_SOLVED          17 s  objective 1487021.0059 (-3.7e-14 rel.)  max|Δpg| 5.5e-06 MW  max|Δvm| 1.3e-09  → stays
+  3. restart, default options: LOCALLY_SOLVED         206 s  objective 1487014.2310 (-4.6e-06 rel.)  max|Δpg| 39 MW  max|Δvm| 3.1e-03  → MOVES to the objective of point D
+  summary case30000_goc C: data ok, max violation 1.6e-10, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
 == case30000_goc, point D
   1. data: network in D.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); D.json.gz vs D.m.gz: max difference 1.8e-15
-  2. feasibility: objective at the point 1487014.0773 (published 1487014.0773); 664840 constraints; max violation 1.40e-07 (pu; pu² for thermal limits)
-     largest: 1.40e-07  0_pg[2411] ≤ 14.032
-  3. restart, polish options : LOCALLY_SOLVED          21 s  objective 1487014.0773 (-2.1e-14 rel.)  max|Δpg| 1.6e-08 MW  max|Δvm| 2.1e-08  → stays
-  3. restart, default options: LOCALLY_SOLVED         283 s  objective 1487014.0993 (+1.5e-08 rel.)  max|Δpg| 1.8 MW  max|Δvm| 4.2e-04  → stays
-  summary case30000_goc D: data ok, max violation 1.4e-07, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS
+  2. feasibility: objective at the point 1487014.1602 (published 1487014.1602); 664840 constraints; max violation 1.15e-10 (pu; pu² for thermal limits)
+     largest: 1.15e-10  -0_qg[2845] - 0_qg[2846] + 0_q[(34876, 25657, 25653)] = 0
+  3. restart, polish options : LOCALLY_SOLVED          18 s  objective 1487014.1602 (-7.7e-15 rel.)  max|Δpg| 3.6e-09 MW  max|Δvm| 5.7e-10  → stays
+  3. restart, default options: LOCALLY_SOLVED         278 s  objective 1487014.1614 (+8.1e-10 rel.)  max|Δpg| 1.8e-05 MW  max|Δvm| 9.6e-06  → stays
+  summary case30000_goc D: data ok, max violation 1.1e-10, stationary under polish restart: yes, stays under default restart: yes → checks 1-3 PASS

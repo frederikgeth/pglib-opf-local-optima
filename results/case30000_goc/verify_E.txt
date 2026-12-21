@@ -2,8 +2,8 @@ case30000_goc: PGLib-OPF v23.07 file verified by SHA-256; 30000 buses, 3526 gene
 PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
 == case30000_goc, point E
   1. data: network in E.m.gz vs PGLib file: max difference 2.3e-13 (at gen 1615 cost); E.json.gz vs E.m.gz: max difference 1.8e-15
-  2. feasibility: objective at the point 1487054.2243 (published 1487054.2243); 664840 constraints; max violation 1.40e-07 (pu; pu² for thermal limits)
-     largest: 1.40e-07  0_pg[2411] <= 14.032
-  3. restart, polish options : LOCALLY_SOLVED          29 s  objective 1487054.2243 (+2.7e-14 rel.)  max|Δpg| 1.8e-08 MW  max|Δvm| 5.4e-10  → stays
-  3. restart, default options: LOCALLY_SOLVED         388 s  objective 1487014.0785 (-2.7e-05 rel.)  max|Δpg| 73 MW  max|Δvm| 6.1e-03  → MOVES to the objective of point D
-  summary case30000_goc E: data ok, max violation 1.4e-07, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
+  2. feasibility: objective at the point 1487054.3072 (published 1487054.3072); 664840 constraints; max violation 2.99e-10 (pu; pu² for thermal limits)
+     largest: 2.99e-10  -0_qg[2845] - 0_qg[2846] + 0_q[(34876, 25657, 25653)] = 0
+  3. restart, polish options : LOCALLY_SOLVED          21 s  objective 1487054.3072 (+3.6e-13 rel.)  max|Δpg| 4.4e-07 MW  max|Δvm| 3.1e-10  → stays
+  3. restart, default options: LOCALLY_SOLVED         232 s  objective 1487014.1614 (-2.7e-05 rel.)  max|Δpg| 73 MW  max|Δvm| 6.1e-03  → MOVES to the objective of point D
+  summary case30000_goc E: data ok, max violation 3.0e-10, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
