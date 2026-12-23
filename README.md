@@ -120,7 +120,9 @@ is stationary under the polish restart. Check 4 and the default restart differ b
 
 Where the last-but-one column is 0 and LICQ holds (case30000_goc__sad B and E), the second-order sufficient condition
 holds up to the symmetries: the point is a strict local minimum once equal-cost swaps between generators on the
-same bus are factored out. Everywhere else the sufficient condition is not established.
+same bus are factored out. Everywhere else `second_order.jl` does not establish the sufficient condition. The table
+reports `second_order.jl` at Ipopt's barrier solution; for four instances,
+[a crossover to the exact active set](#certification-after-crossover) changes some of these entries.
 
 - **No bound relaxation.** By default Ipopt relaxes every bound by 1e-8 relative (`bound_relax_factor`). The
   scripts set that factor to 0, and the points were written by `polish.jl` with it at 0, so every variable is
@@ -143,11 +145,16 @@ same bus are factored out. Everywhere else the sufficient condition is not estab
   equal-cost solutions, and another solver run can return different generator outputs at the same objective.
   case30000_goc has 2,244 zero-cost generators out of 3,526, and a default Ipopt restart from its point B moves
   outputs by up to 6.2 MW while the objective changes by 6e-8 relative.
-- **Why LICQ fails on the added instances.** On both it fails for a structural reason, not because of the point.
+- **Why LICQ fails on the added instances.** The reasons differ: duplicate branches on one, the activity tolerance on
+  the other.
   - case20758_epigrids__api: three pairs of identical parallel branches (7354/7355, 17181/17182, 17176/17177) are
-    at their thermal limits, so the two limit rows of each pair are identical.
-  - case13659_pegase__api: bus 7509 is a dead-end bus carrying only a shunt (`bs` 0.0019), and its voltage sits at
-    the 1.1 upper bound; the LICQ test fails on that bus's rows.
+    at their thermal limits, so the two limit rows of each pair are identical once the flows are eliminated. This is
+    structural, and LICQ still fails after crossover.
+  - case13659_pegase__api: LICQ fails only because of the activity tolerance (1e-6). Buses 7509 and 3550 are dead ends
+    carrying only a shunt (`bs` 0.0019 and 0.0021), both attached to bus 7576, so fixing the voltage of one determines
+    the other. The voltage of bus 7509 is at its 1.1 upper bound; that of bus 3550 is 4.7e-7 below it, so
+    `second_order.jl` counts both bounds as active. After crossover the bound at bus 3550 is inactive and LICQ
+    holds at all four points.
 - **Inconclusive at A of the two 30,000-bus instances.** LICQ fails there, and the reduced Hessian on the
   strongly active set has negative eigenvalues (-0.198 for case30000_goc__sad, -1.9e-3 for case30000_goc). They
   disappear once constraints with slack up to 1e-5 (respectively 1e-3) are treated as active. Ipopt's barrier
@@ -167,6 +174,55 @@ same bus are factored out. Everywhere else the sufficient condition is not estab
   header of its `pglib_opf_<instance>_<X>.m.gz` file states the run that found it, namely the formulation, the
   per-unit base, the form of the thermal limit, the starting point and the Ipopt options.
 
+## Certification after crossover
+
+`second_order.jl` works at Ipopt's barrier solution and guesses the active set from a tolerance. `src/certify_kkt.jl`
+adds a crossover: it solves the KKT equations of a guessed active set by Newton, adds violated constraints and drops
+those with a wrong-sign multiplier until the set settles, then tests LICQ and counts the eigenvalues of the reduced
+Hessian from matrix inertia. We ran it on case1888_rte, case13659_pegase__api and both case20758_epigrids variants, from the
+polished Ipopt solution at each point (`certify(model; from_jump = true)`):
+
+| Instance | Point | Stationarity (relative) | Feasibility | LICQ | Negative | Flat | Of which same-bus swaps |
+|---|---|---:|---:|---|---:|---:|---:|
+| case1888_rte | A | 1.2e-12 | 4.3e-12 | holds | 0 | 34 | 4 † |
+| case1888_rte | B | 2.1e-12 | 1.0e-11 | holds | 0 | 31 | 4 † |
+| case1888_rte | C | 3.5e-12 | 4.5e-12 | holds | 0 | 31 | 4 † |
+| case13659_pegase__api | A | 9.3e-13 | 2.6e-12 | holds | 0 | 169 | 0 † |
+| case13659_pegase__api | Aprime | 5.3e-13 | 2.4e-12 | holds | 0 | 169 | 0 † |
+| case13659_pegase__api | A1 | 9.9e-13 | 3.1e-12 | holds | 0 | 169 | 0 † |
+| case13659_pegase__api | A2 | 8.8e-13 | 2.5e-12 | holds | 0 | 169 | 0 † |
+| case20758_epigrids | A | 4.9e-12 | 1.7e-11 | holds | 0 | 707 | 707 |
+| case20758_epigrids | B | 4.1e-12 | 1.7e-11 | holds | 0 | 710 | 710 |
+| case20758_epigrids__api | A | 5.1e-12 | 3.3e-11 | fails by 4 rows | 0 | 1191 | 1191 |
+| case20758_epigrids__api | B | 1.4e-11 | 2.6e-11 | fails by 4 rows | 0 | 1113 | 1113 † |
+
+† Swap count from `second_order.jl` (`results/`), not recounted after crossover.
+
+- **case20758_epigrids and case20758_epigrids__api: strict up to the symmetries.** Every flat direction is an equal-cost
+  swap between generators on one bus, so the points are strict local minima once those swaps are factored out. The two
+  near-zero eigenvalues that `second_order.jl` leaves at A and B of case20758_epigrids and at A of the `__api` variant come
+  from generators that Ipopt leaves just short of a reactive limit; they are gone after crossover. At B of the
+  `__api` variant the conclusion also relies on the swap count in `results/`.
+- **case1888_rte and case13659_pegase__api: flat, but not strict.** The flat eigenvalues are zero to rounding (at most 1e-11,
+  the next ones being about 2e-3 and 2e-2), and most are not same-bus swaps. They move reactive power and voltages, not
+  active power. Steps of 1e-3 and 1e-2 along them, followed by a re-solve of the KKT equations, change the cost by less
+  than 1e-13 relative and keep the multiplier signs (some 1e-2 steps at A and C of case1888_rte cross a nearby
+  inactive bound; no 1e-3 step does). We tested every flat direction on case1888_rte and random
+  combinations on case13659_pegase__api. This indicates non-strict local minima on a set of equal-cost KKT
+  points. The slightly negative eigenvalues in `results/` for case1888_rte A and B (down to -2e-6) vanish after crossover.
+- **Strict complementarity** holds on case1888_rte and case13659_pegase__api. On case20758_epigrids (A, B) and its `__api`
+  variant (A, B), generators 329 to 334, all on bus 58659, sit at zero output with a zero multiplier. The curvature is
+  positive along these directions.
+- **LICQ on case20758_epigrids__api** fails by four rows: branches 7354/7355 at both ends, 17176/17177 and 17181/17182 at one
+  end each. The multipliers are therefore not unique; the eigenvalue counts use the ones the crossover returned.
+- **Tolerance.** A of case20758_epigrids__api needs `mult_tol = 1e-10`. The default 1e-8 is relative to the largest
+  multiplier (8e5 there), so bounds with wrong-sign multipliers are kept and the crossover does not converge. For the same
+  reason the default labels five reactive limits at B of case20758_epigrids as weakly active and prints 715 near-flat
+  directions; the table uses the crossover's own active set.
+
+The packages `src/certify_kkt.jl` needs are pinned in `Project.toml`, at the versions used for these runs. The outputs of these runs, and the scripts for the swap counts and the
+steps along flat directions, are not in the repository. Like the other checks, this is floating-point evidence, not a proof.
+
 ## Files
 
 | Path | Contents |
@@ -178,9 +234,10 @@ same bus are factored out. Everywhere else the sufficient condition is not estab
 | `verify.jl` | Checks 1-3 |
 | `second_order.jl` | Check 4 |
 | `polish.jl` | Rewrites a point file from an Ipopt re-solve started at the point it holds (polish options, no bound relaxation) |
+| `src/certify_kkt.jl` | Crossover to the exact active set, then LICQ and second-order test, for any JuMP model |
 | `src/common.jl` | Shared code: PGLib download and hash check, point reading, data comparison |
 | `results/<instance>/` | Output of `run_all.sh` on our machine; `verify_<X>.txt` is `verify.jl` run on one added point |
-| `Project.toml`, `Manifest.toml` | Pinned Julia 1.12, PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0 (Ipopt 3.14.20) |
+| `Project.toml`, `Manifest.toml` | Pinned Julia 1.12, PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0 (Ipopt 3.14.20); for `src/certify_kkt.jl`, MadNLP 0.12.0, NLPModels 0.21.12, NLPModelsJuMP 0.16.0, Arpack.jl 0.5.4 |
 
 Conventions in the `.json.gz` files: per-unit on the case's `baseMVA`, angles in radians. The `.m.gz` files
 follow MATPOWER (MW, MVAr, degrees). They are PowerModels' export of the parsed case, so they lack PGLib's
