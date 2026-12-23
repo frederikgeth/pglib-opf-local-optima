@@ -24,9 +24,19 @@ Points added on 20 Dec 2026:
   the objective effect of Ipopt's default bound relaxation (4e-9 to 2e-7 relative, see below), and tellegen's POUNCE solver,
   warm-started from E, returns B's objective. E stays in the repository because it passes all four checks.
 
+Points added on 24 Dec 2026, as `.json.gz` and `.m.gz` files only:
+- two higher levels on case30000_goc__sad, **G** (5,184 $/h above B) and **H** (9,448 $/h above B). Against every
+  other published point, at least one generator's output differs by about 120 MW or more. Both were found from a flat start by a bus-condensed
+  interior-point solver in the POUNCE repository, with options that differ only in `zinit` (0.1 for G, 1 for H; the
+  `source` field of the `.json.gz` files gives the full list), and then re-solved with the polish options in Ipopt.
+  Each has cheaper stationary points close by, which are not published here. On cost profiles from G to B and from H to G
+  (as for E above), Ipopt returns to G from points up to 0.85 $/h above it and to H from points up to 0.99 $/h above it.
+  Started further along, it settles up to 67 $/h below G and 12 $/h below H. The profile from G reaches B after climbing
+  560 $/h above G; those between G and H do not connect, so they give no barrier height.
+
 Every point is feasible and stationary (a KKT point) for PowerModels.jl's `ACPPowerModel` OPF on the unmodified
 library file, to Ipopt's tolerance and with no bound relaxation (`bound_relax_factor` 0). The second-order necessary condition for a local minimum holds to rounding
-at 25 of the 27 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
+at 27 of the 29 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
 No point is an isolated minimum: each lies on a set of equal-cost solutions.
 
 | Instance | Buses | A ($/h) | B ($/h) | Gap | Further points |
@@ -38,7 +48,7 @@ No point is an isolated minimum: each lies on a set of equal-cost solutions.
 | case20758_epigrids | 20,758 | 2,618,635.69 | 2,640,136.04 | +0.82 % |  |
 | case20758_epigrids__api | 20,758 | 3,126,508.30 | 3,160,903.72 | +1.10 % | |
 | case30000_goc | 30,000 | 1,142,331.61 | 1,487,045.21 | +30.18 % | C 1,487,021.01; D 1,487,014.16; E 1,487,054.31 |
-| case30000_goc__sad | 30,000 | 1,309,979.07 | 1,317,260.93 | +0.56 % | C 1,317,280.38; D 1,317,269.46; E 1,317,261.81 (shoulder of B); F 1,317,273.81 |
+| case30000_goc__sad | 30,000 | 1,309,979.07 | 1,317,260.93 | +0.56 % | C 1,317,280.38; D 1,317,269.46; E 1,317,261.81 (shoulder of B); F 1,317,273.81; G 1,322,445.21; H 1,326,708.97 |
 
 ## Check a point
 
@@ -85,7 +95,7 @@ run `second_order.jl`.
 
 ## What the checks establish
 
-All 27 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
+All 29 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
 is stationary under the polish restart. Check 4 and the default restart differ by point (from `results/`):
 
 | Instance | Point | LICQ | Second-order necessary condition | Near-zero eigenvalues left after removing exact symmetries | Default restart |
@@ -117,6 +127,8 @@ is stationary under the polish restart. Check 4 and the default restart differ b
 | case30000_goc__sad | D | fails | holds | 0 | stays |
 | case30000_goc__sad | E | holds | holds | 0 | moves elsewhere |
 | case30000_goc__sad | F | fails | holds | 0 | moves elsewhere |
+| case30000_goc__sad | G | fails | holds | 0 | moves elsewhere |
+| case30000_goc__sad | H | fails | holds | 0 | moves elsewhere |
 
 Where the last-but-one column is 0 and LICQ holds (case30000_goc__sad B and E), the second-order sufficient condition
 holds up to the symmetries: the point is a strict local minimum once equal-cost swaps between generators on the
@@ -135,11 +147,11 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   with `tol` 1e-8 it ends `LOCALLY_SOLVED` at an objective 3e-10 higher. A of case20758_epigrids__api also ends
   `ALMOST_LOCALLY_SOLVED` under `polish.jl` and the polish restart. Both files hold the `tol` 1e-9 result, with that
   status recorded, and `second_order.jl` measures stationarity residuals of 4.0e-6 and 2.4e-6 there against
-  1.3e-7 or less at the other 25 points (the cost gradient is of order 6e3 to 1.3e4). The other 25 points end
+  1.3e-7 or less at the other 27 points (the cost gradient is of order 6e3 to 1.3e4). The other 27 points end
   `LOCALLY_SOLVED`.
 - **Not strict minima.** The reduced Hessian has eigenvalues that are zero to rounding at every point. Some are
   exact symmetries (reactive power, or equal-cost active power, moved between generators on one bus); outside
-  case30000_goc__sad B to F and case20758_epigrids__api B others remain after those are removed. On case179_goc__sad the
+  case30000_goc__sad B to H and case20758_epigrids__api B others remain after those are removed. On case179_goc__sad the
   objective is unchanged, to all printed digits, when the reactive output of generator 2 is fixed up to 0.2 pu
   away from its value at A or B and the rest re-optimised. Each file is therefore one representative of a set of
   equal-cost solutions, and another solver run can return different generator outputs at the same objective.
@@ -164,7 +176,8 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
 - **Cluster points need polish options.** B to F of the 30,000-bus instances differ by 7e-7 to 2.7e-5
   relative in objective. Each is stationary under the polish restart. Under default options Ipopt leaves C and E of
   case30000_goc for D's objective, and in case30000_goc__sad goes from B to C's objective and from C to B's, and
-  from E and F to 1,317,277.71 and 1,317,279.32, which are none of the published points.
+  from E and F to 1,317,277.71 and 1,317,279.32, which are none of the published points. G and H of case30000_goc__sad
+  are far from that cluster, but also move: G to 1,317,278.28 and H to 1,326,709.69, neither of them published.
   Which of these moves happen depends on the solver options: with Ipopt's default bound relaxation the pattern
   was different.
   - On case13659_pegase__api, A and A1 go to Aprime's objective, and Aprime and A2 to A's.

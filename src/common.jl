@@ -16,7 +16,7 @@ const INSTANCES = [
     "case20758_epigrids" => ["A", "B"],
     "case20758_epigrids__api" => ["A", "B"],
     "case30000_goc"      => ["A", "B", "C", "D", "E"],
-    "case30000_goc__sad" => ["A", "B", "C", "D", "E", "F"],
+    "case30000_goc__sad" => ["A", "B", "C", "D", "E", "F", "G", "H"],
 ]
 points_of(inst) = Dict(INSTANCES)[inst]
 
