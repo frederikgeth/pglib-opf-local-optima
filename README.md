@@ -2,6 +2,9 @@
 
 Second AC-OPF solutions in eight unmodified PGLib-OPF v23.07 cases, with solution files you can check yourself.
 
+The points and checks 1 to 4 are described in F. Geth, F. Pacaud and S. Mhanna, "Multiple local optima in eight
+unmodified PGLib-OPF benchmark cases", [arXiv:2612.39036](https://arxiv.org/abs/2612.39036); see [Citation](#citation).
+
 Each of the first six instances has a point **A** at PGLib's reported objective (to the five digits PGLib prints) and a second
 point **B** that costs more. On the two 30,000-bus instances, B sits in a cluster of nearby points with slightly
 different objectives, published as **C** and **D**.
@@ -176,6 +179,8 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
 
 ## Certification after crossover
 
+This section was added after version 1 of the arXiv note, which reports checks 1 to 4 only.
+
 `second_order.jl` works at Ipopt's barrier solution and guesses the active set from a tolerance. `src/certify_kkt.jl`
 adds a crossover: it solves the KKT equations of a guessed active set by Newton, adds violated constraints and drops
 those with a wrong-sign multiplier until the set settles, then tests LICQ and counts the eigenvalues of the reduced
@@ -260,7 +265,26 @@ and the output of `verify.jl` and `second_order.jl` for it.
 
 ## Citation
 
-TBD (arXiv note and Zenodo DOI).
+If you use these points or scripts, please cite the note:
+
+> F. Geth, F. Pacaud and S. Mhanna, "Multiple local optima in eight unmodified PGLib-OPF benchmark cases,"
+> arXiv:2612.39036, 2026. <https://arxiv.org/abs/2612.39036>
+
+```bibtex
+@misc{geth2026multiple,
+  author        = {Geth, Frederik and Pacaud, Fran{\c{c}}ois and Mhanna, Sleiman},
+  title         = {Multiple local optima in eight unmodified {PGLib-OPF} benchmark cases},
+  year          = {2026},
+  eprint        = {2612.39036},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC},
+  doi           = {10.48550/arXiv.2612.39036},
+  url           = {https://arxiv.org/abs/2612.39036}
+}
+```
+
+Version 1 of the note (23 Dec 2026) describes this repository at commit `d09a84a`. The points and the outputs in
+`results/` have not changed since that commit. The repository has no archived release or DOI of its own yet.
 
 ## Licence
 
