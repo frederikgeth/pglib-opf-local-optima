@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these points or scripts, please cite the arXiv note below."
+title: "pglib-opf-local-optima"
+type: dataset
+authors:
+  - family-names: Geth
+    given-names: Frederik
+  - family-names: Pacaud
+    given-names: François
+  - family-names: Mhanna
+    given-names: Sleiman
+repository-code: "https://github.com/frederikgeth/pglib-opf-local-optima"
+preferred-citation:
+  type: article
+  title: "Multiple local optima in eight unmodified PGLib-OPF benchmark cases"
+  authors:
+    - family-names: Geth
+      given-names: Frederik
+    - family-names: Pacaud
+      given-names: François
+    - family-names: Mhanna
+      given-names: Sleiman
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.39036"
+  doi: "10.48550/arXiv.2612.39036"
+  url: "https://arxiv.org/abs/2612.39036"
