@@ -1,0 +1,9 @@
+case1888_rte__sad: PGLib-OPF v23.07 file verified by SHA-256; 1888 buses, 297 generators, 2531 branches
+PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
+== case1888_rte__sad, point F
+  1. data: network in F.m.gz vs PGLib file: max difference 4.5e-13 (at gen 255 cost); F.json.gz vs F.m.gz: max difference 1.8e-15
+  2. feasibility: objective at the point 1465055.5854 (published 1465055.5854); 46455 constraints; max violation 3.87e-10 (pu; pu² for thermal limits)
+     largest: 3.87e-10  -0_qg[293] + 0_q[(2495, 1792, 1400)] = 0
+  3. restart, polish options : LOCALLY_SOLVED           3 s  objective 1465055.5854 (+8.1e-14 rel.)  max|Δpg| 1.4e-08 MW  max|Δvm| 1.3e-09  → stays
+  3. restart, default options: LOCALLY_SOLVED           7 s  objective 1413923.0456 (-3.5e-02 rel.)  max|Δpg| 1e+03 MW  max|Δvm| 1.1e-01  → MOVES to the objective of point A
+  summary case1888_rte__sad F: data ok, max violation 3.9e-10, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
