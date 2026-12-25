@@ -1,11 +1,12 @@
 # pglib-opf-local-optima
 
-Second AC-OPF solutions in eight unmodified PGLib-OPF v23.07 cases, with solution files you can check yourself.
+Further AC-OPF solutions in 14 unmodified PGLib-OPF v23.07 cases, with solution files you can check yourself.
 
 The points and checks 1 to 4 are described in F. Geth, F. Pacaud and S. Mhanna, "Multiple local optima in eight
 unmodified PGLib-OPF benchmark cases", [arXiv:2612.39036](https://arxiv.org/abs/2612.39036); see [Citation](#citation).
+The six instances added on 25 Dec 2026 are not in version 1 of that note.
 
-Each of the first six instances has a point **A** at PGLib's reported objective (to the five digits PGLib prints) and a second
+Each of the six instances first published has a point **A** at PGLib's reported objective (to the five digits PGLib prints) and a second
 point **B** that costs more. On the two 30,000-bus instances, B sits in a cluster of nearby points with slightly
 different objectives, published as **C** and **D**.
 
@@ -36,9 +37,31 @@ Points added on 25 Dec 2026, as `.json.gz` and `.m.gz` files only:
   On cost profiles (as for E above) the path climbs, above the dearer end: case1888_rte C-D 6.8 $/h, C-E 63, D-E 64, B-F 309;
   case1888_rte__sad C-D 5.3, C-E 68, B-F 277. A profile gives evidence of a barrier, not a proof.
 
+Also added on 25 Dec 2026, as `.json.gz` and `.m.gz` files only: 27 points on PEGASE cases, 21 of them besides A.
+- Six more instances, each with A: case8387_pegase and its `__api` and `__sad` variants, case9241_pegase__sad,
+  case13659_pegase and case13659_pegase__sad. Point **Aprime** of case8387_pegase__api is 39.73 $/h below A; both read
+  5.2428e+06 at PGLib's five digits. **A1** to **A4** are numbered by cost.
+- **A3** on case13659_pegase__api, 7.77 $/h above Aprime.
+- **The levels are combinations of a few local switches.** On case8387_pegase and case8387_pegase__sad, one generator's
+  reactive output changes by about 245 MVAr in each, a few nearby units compensate, and the voltages of a small pocket move
+  (1 to 9 buses by more than 0.005 pu). The generators are 1030 (A1), 1264 (A2), 1290 (A3) and 1110 (A4). The other instances
+  behave alike with other amounts, up to 516 MVAr on case8387_pegase__api and about 80 MVAr per unit on case13659_pegase
+  and case13659_pegase__sad. Active power moves by less than 10 MW, except at A3 of case13659_pegase__sad (605 MW at generator 3633). Costs nearly add up: A1 and A2 of case8387_pegase
+  cost 6.02 and 7.64 $/h, and a point with both switches costs 13.67 $/h. We found 46 levels on the six new instances. Published here are A, the cheapest point and roughly one point per switch;
+  most combinations are left out. So is a level of case13659_pegase__sad 3.87 $/h above A that has no barrier to A.
+- **Barriers.** On cost profiles (as for E above, here mostly along the reactive output of the generator that switches) the path climbs,
+  above the dearer end: case8387_pegase A-A1 4.2 $/h, A-A2 5.7, A-A3 6.9, A-A4 5.3; case8387_pegase__sad A-A1 4.1,
+  A-A2 5.7, A-A3 6.9, A-A4 5.3; case8387_pegase__api Aprime-A1 1.4, A-A2 34.8, A1-A3 34.9; case9241_pegase__sad A-A1 8.1;
+  case13659_pegase A-A2 2.0, A1-A2 5.7; case13659_pegase__sad A-A2 6.2, A1-A3 3.7. The profiles tried for A2 and A3 of
+  case9241_pegase__sad and for A3 of case13659_pegase__api do not connect, so they give no barrier height.
+- Most were found by cost-perturbed starts with POUNCE v0.24.1, on a polar or a scaled current-voltage model; the others by
+  restarting Ipopt from another level or from the other variant's points. The `source` field of each `.json.gz` file says which.
+  A1 of case9241_pegase__sad was reached from a point of case9241_pegase at 6,243,096.21, a level Francois Pacaud had found
+  before; that instance is not included here.
+
 Every point is feasible and stationary (a KKT point) for PowerModels.jl's `ACPPowerModel` OPF on the unmodified
 library file, to Ipopt's tolerance and with no bound relaxation (`bound_relax_factor` 0). The second-order necessary condition for a local minimum holds to rounding
-at 32 of the 34 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
+at 59 of the 61 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
 No point is an isolated minimum: each lies on a set of equal-cost solutions.
 
 | Instance | Buses | A ($/h) | B ($/h) | Gap | Further points |
@@ -46,7 +69,13 @@ No point is an isolated minimum: each lies on a set of equal-cost solutions.
 | case179_goc__sad | 179 | 762,532.54 | 788,698.54 | +3.43 % | |
 | case1888_rte | 1,888 | 1,402,530.92 | 1,462,613.85 | +4.28 % | C 1,462,907.59; D 1,462,912.96; E 1,463,096.62; F 1,464,750.52 |
 | case1888_rte__sad | 1,888 | 1,413,923.05 | 1,462,835.95 | +3.46 % | Aprime 1,413,918.11 (below A); C 1,463,210.18; D 1,463,222.44; E 1,463,375.71; F 1,465,055.59 |
-| case13659_pegase__api | 13,659 | 9,385,830.84 | | | Aprime 9,385,711.45 (below A); A1 9,385,861.25; A2 9,385,980.63 |
+| case8387_pegase | 8,387 | 2,771,392.34 | | | A1 2,771,398.36; A2 2,771,399.98; A3 2,771,406.79; A4 2,771,410.29 |
+| case8387_pegase__api | 8,387 | 5,242,834.94 | | | Aprime 5,242,795.20 (below A); A1 5,242,796.05; A2 5,242,803.19; A3 5,242,827.67 |
+| case8387_pegase__sad | 8,387 | 2,803,852.54 | | | A1 2,803,858.94; A2 2,803,860.19; A3 2,803,866.94; A4 2,803,870.44 |
+| case9241_pegase__sad | 9,241 | 6,318,468.57 | | | A1 6,318,472.91; A2 6,318,490.71; A3 6,318,491.66 |
+| case13659_pegase | 13,659 | 8,948,049.06 | | | A1 8,948,073.63; A2 8,948,081.32 |
+| case13659_pegase__api | 13,659 | 9,385,830.84 | | | Aprime 9,385,711.45 (below A); A1 9,385,861.25; A2 9,385,980.63; A3 9,385,719.23 |
+| case13659_pegase__sad | 13,659 | 9,042,198.49 | | | A1 9,042,221.43; A2 9,042,224.40; A3 9,042,270.77 |
 | case20758_epigrids | 20,758 | 2,618,635.69 | 2,640,136.04 | +0.82 % |  |
 | case20758_epigrids__api | 20,758 | 3,126,508.30 | 3,160,903.72 | +1.10 % | |
 | case30000_goc | 30,000 | 1,142,331.61 | 1,487,045.21 | +30.18 % | C 1,487,021.01; D 1,487,014.16; E 1,487,054.31 |
@@ -75,8 +104,8 @@ The checks:
    The objective there and the largest violation are printed.
 3. **Restart.** Ipopt is warm-started from the point twice: with polish options (`tol` 1e-9, `mu_init` 1e-6,
    `bound_push` and `bound_frac` 1e-8) and with default options, both with `bound_relax_factor` 0. Ipopt "stays" if it returns the same objective
-   to 1e-7 relative, which is below the smallest gap between two published points of an instance (6.7e-7, between B and E of
-   case30000_goc__sad).
+   to 1e-7 relative, which is below the smallest gap between two published points of an instance (1.5e-7, between A2 and A3 of
+   case9241_pegase__sad).
    Staying under polish options shows the point is stationary. It does not show the point is a minimum,
    because Ipopt started at a saddle point with a small barrier parameter would stay too. The default-options
    restart is reported for information and does not affect pass or fail. Its outcome can depend on the machine
@@ -97,7 +126,7 @@ run `second_order.jl`.
 
 ## What the checks establish
 
-All 34 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
+All 61 points pass checks 1-3: the data match, the largest constraint violation is at most 3.2e-9, and the point
 is stationary under the polish restart. Check 4 and the default restart differ by point (from `results/`):
 
 | Instance | Point | LICQ | Second-order necessary condition | Near-zero eigenvalues left after removing exact symmetries | Default restart |
@@ -117,10 +146,37 @@ is stationary under the polish restart. Check 4 and the default restart differ b
 | case1888_rte__sad | D | holds | holds | 27 | moves to A |
 | case1888_rte__sad | E | holds | holds | 27 | moves to C |
 | case1888_rte__sad | F | holds | holds | 27 | moves to A |
+| case8387_pegase | A | fails | holds | 7 | stays |
+| case8387_pegase | A1 | fails | holds | 7 | moves to A |
+| case8387_pegase | A2 | fails | holds | 7 | moves to A |
+| case8387_pegase | A3 | fails | holds | 7 | moves to A |
+| case8387_pegase | A4 | fails | holds | 7 | moves to A |
+| case8387_pegase__api | A | fails | holds | 12 | stays |
+| case8387_pegase__api | Aprime | fails | holds | 12 | stays |
+| case8387_pegase__api | A1 | fails | holds | 12 | moves to Aprime |
+| case8387_pegase__api | A2 | fails | holds | 12 | stays |
+| case8387_pegase__api | A3 | fails | holds | 12 | moves to 5,242,826.90 |
+| case8387_pegase__sad | A | fails | holds | 6 | stays |
+| case8387_pegase__sad | A1 | fails | holds | 6 | moves to A |
+| case8387_pegase__sad | A2 | fails | holds | 6 | stays |
+| case8387_pegase__sad | A3 | fails | holds | 6 | stays |
+| case8387_pegase__sad | A4 | fails | holds | 6 | stays |
+| case9241_pegase__sad | A | fails | holds | 5 | stays |
+| case9241_pegase__sad | A1 | fails | holds | 5 | moves to A |
+| case9241_pegase__sad | A2 | fails | holds | 5 | moves to A |
+| case9241_pegase__sad | A3 | holds | holds | 5 | moves to A |
+| case13659_pegase | A | fails | holds | 167 | stays |
+| case13659_pegase | A1 | fails | holds | 167 | moves to A |
+| case13659_pegase | A2 | fails | holds | 167 | moves to A |
 | case13659_pegase__api | A | fails | holds | 169 | moves to Aprime |
 | case13659_pegase__api | Aprime | fails | holds | 169 | moves to A |
 | case13659_pegase__api | A1 | fails | holds | 169 | moves to Aprime |
 | case13659_pegase__api | A2 | fails | holds | 169 | moves to A |
+| case13659_pegase__api | A3 | fails | holds | 169 | moves to A |
+| case13659_pegase__sad | A | fails | holds | 153 | stays |
+| case13659_pegase__sad | A1 | fails | holds | 153 | moves to A |
+| case13659_pegase__sad | A2 | fails | holds | 153 | moves to A |
+| case13659_pegase__sad | A3 | fails | holds | 153 | moves to A |
 | case20758_epigrids | A | holds | holds | 2 | stays |
 | case20758_epigrids | B | holds | holds | 2 | stays |
 | case20758_epigrids__api | A | fails | holds | 2 | stays |
@@ -145,8 +201,9 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
 
 - **No bound relaxation.** By default Ipopt relaxes every bound by 1e-8 relative (`bound_relax_factor`). The
   scripts set that factor to 0, and the points were written by `polish.jl` with it at 0, so every variable is
-  within its bounds as the instance states them. What check 2 still reports (at most 8.9e-10) is the residual
-  of a power-balance equation at every point. With the default factor Ipopt returns objectives 4e-9 to 2e-7 lower, by using the relaxed bounds.
+  within its bounds as the instance states them. What check 2 still reports is the residual
+  of a power-balance equation (at most 8.9e-10), except at four points where a squared thermal limit is exceeded by more: A3 of
+  case8387_pegase__api (3.2e-9) and A, A1 and A2 of case8387_pegase__sad (at most 2.9e-9). With the default factor Ipopt returns objectives 4e-9 to 2e-7 lower, by using the relaxed bounds.
   The points added on 20 Dec 2026 were found with the default factor and re-solved by `polish.jl` like the others;
   their `pglib_opf_<instance>_<X>.m.gz` files still hold the point as found, 7e-9 to 2.1e-7 cheaper in relative terms.
 - **Two points are certified to a looser tolerance.** From A of case30000_goc__sad, Ipopt with `tol` 1e-9 and no
@@ -154,7 +211,7 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   with `tol` 1e-8 it ends `LOCALLY_SOLVED` at an objective 3e-10 higher. A of case20758_epigrids__api also ends
   `ALMOST_LOCALLY_SOLVED` under `polish.jl` and the polish restart. Both files hold the `tol` 1e-9 result, with that
   status recorded, and `second_order.jl` measures stationarity residuals of 4.0e-6 and 2.4e-6 there against
-  1.3e-7 or less at the other 32 points (the cost gradient is of order 6e3 to 1.3e4). The other 32 points end
+  1.3e-7 or less at the other 59 points (the cost gradient is of order 6e3 to 1.4e4). The other 59 points end
   `LOCALLY_SOLVED`.
 - **Not strict minima.** The reduced Hessian has eigenvalues that are zero to rounding at every point. Some are
   exact symmetries (reactive power, or equal-cost active power, moved between generators on one bus); outside
@@ -164,7 +221,7 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   equal-cost solutions, and another solver run can return different generator outputs at the same objective.
   case30000_goc has 2,244 zero-cost generators out of 3,526, and a default Ipopt restart from its point B moves
   outputs by up to 6.2 MW while the objective changes by 6e-8 relative.
-- **Why LICQ fails on the added instances.** The reasons differ: duplicate branches on one, the activity tolerance on
+- **Why LICQ fails on the instances added on 20 Dec 2026.** (Not analysed for those added on 25 Dec 2026, on which the crossover was not run either.) The reasons differ: duplicate branches on one, the activity tolerance on
   the other.
   - case20758_epigrids__api: three pairs of identical parallel branches (7354/7355, 17181/17182, 17176/17177) are
     at their thermal limits, so the two limit rows of each pair are identical once the flows are eliminated. This is
@@ -186,7 +243,9 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   from E and F to 1,317,277.71 and 1,317,279.32, which are none of the published points.
   Which of these moves happen depends on the solver options: with Ipopt's default bound relaxation the pattern
   was different.
-  - On case13659_pegase__api, A and A1 go to Aprime's objective, and Aprime and A2 to A's.
+  - On case13659_pegase__api, A and A1 go to Aprime's objective, and Aprime, A2 and A3 to A's.
+  - On the instances added on 25 Dec 2026, most points other than A go to A's objective. A3 of case8387_pegase__api goes to
+    5,242,826.90, 0.77 $/h below it, which is not published here.
 - **How the points were found is not part of this repository.** The scripts verify the points; they do not
   regenerate them from a documented starting point. `polish.jl` only re-solves from a point already in the
   file, which is how the current files were written. Each point added on 20 Dec 2026 is a partial exception: the
@@ -251,7 +310,7 @@ steps along flat directions, are not in the repository. Like the other checks, t
 | `points/<instance>/<X>.json.gz` | PowerModels result for point X: solution (bus `vm`, `va` and the power-balance duals `lam_kcl_r`, `lam_kcl_i`; generator `pg`, `qg`; branch flows `pf`, `qf`, `pt`, `qt`), objective, solver status, versions |
 | `points/<instance>/<X>.m.gz` | The same point as a MATPOWER case written by PowerModels, with the solution in the bus and gen tables (MW, MVAr, degrees), for non-Julia users |
 | `points/<instance>/pglib_opf_<instance>_<X>.m.gz` | Points added on 20 Dec 2026 only: the PGLib file, line for line, with the point written in: bus VM, VA; gen PG, QG, and VG = the solved VM of the generator's bus; branch flows PF, QF, PT, QT as columns 14-17; the objective as `mpc.f`. A header states how the point was found and what the checks found. After `gunzip` it runs as is in MATLAB/MATPOWER (the function name matches the file name) |
-| `data/SHA256SUMS` | SHA-256 of the eight PGLib-OPF v23.07 files |
+| `data/SHA256SUMS` | SHA-256 of the 14 PGLib-OPF v23.07 files |
 | `verify.jl` | Checks 1-3 |
 | `second_order.jl` | Check 4 |
 | `polish.jl` | Rewrites a point file from an Ipopt re-solve started at the point it holds (polish options, no bound relaxation) |
@@ -263,7 +322,7 @@ steps along flat directions, are not in the repository. Like the other checks, t
 Conventions in the `.json.gz` files: per-unit on the case's `baseMVA`, angles in radians. The `.m.gz` files
 follow MATPOWER (MW, MVAr, degrees). They are PowerModels' export of the parsed case, so they lack PGLib's
 header comments and numbers can differ from the PGLib file in the last digit (check 1 reports the largest
-difference, at most 9.1e-13). PowerModels' `parse_file` moves the reference bus of both case1888_rte variants
+difference, at most 1.8e-12). PowerModels' `parse_file` moves the reference bus of both case1888_rte variants
 from bus 1320 to bus 1675, and the `.m.gz` files carry bus 1675 as reference. Tools that keep bus 1320 as
 reference must rotate all angles by a constant before comparing.
 

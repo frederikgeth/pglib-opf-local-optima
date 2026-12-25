@@ -8,7 +8,7 @@ set -uo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-4}
 insts=("$@")
-[ ${#insts[@]} -eq 0 ] && insts=(case179_goc__sad case1888_rte case1888_rte__sad case13659_pegase__api case20758_epigrids case20758_epigrids__api case30000_goc case30000_goc__sad)
+[ ${#insts[@]} -eq 0 ] && insts=(case179_goc__sad case1888_rte case1888_rte__sad case8387_pegase case8387_pegase__api case8387_pegase__sad case9241_pegase__sad case13659_pegase case13659_pegase__api case13659_pegase__sad case20758_epigrids case20758_epigrids__api case30000_goc case30000_goc__sad)
 clean() { grep -v -e '^ *$' -e '^downloading '; }   # blank lines, and the one-off download notice
 status=0
 for inst in "${insts[@]}"; do
