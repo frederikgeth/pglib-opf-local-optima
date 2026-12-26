@@ -41,17 +41,21 @@ Points added on 26 Dec 2026, as `.json.gz` and `.m.gz` files only:
   H from E, I from H) by moving the output of one generator until the cost passed a ridge, then releasing it and re-solving. The
   `source` field gives the steps. The ridges are 0.8 $/h above C, 375 above E and 21 above H; measured from the new point, they are
   4.9, 41 and 9 $/h high. [observations.md](observations.md) describes the search, and why this instance has several minima.
+- four more levels on case1888_rte__sad: **G**, **H**, **I** and **J**. All cost more than B. They were found by warm-starting Ipopt on
+  this case from points G, H, I and C of case1888_rte. The `source` field gives the options, which matter: with the polish options
+  and the pinned packages, none of the four starts reaches these points. [observations.md](observations.md) compares the settings and
+  describes two further candidates that are not published here.
 
 Every point is feasible and stationary (a KKT point) for PowerModels.jl's `ACPPowerModel` OPF on the unmodified
 library file, to Ipopt's tolerance and with no bound relaxation (`bound_relax_factor` 0). The second-order necessary condition for a local minimum holds to rounding
-at 35 of the 37 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
+at 39 of the 41 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
 No point is an isolated minimum: each lies on a set of equal-cost solutions.
 
 | Instance | Buses | A ($/h) | B ($/h) | Gap | Further points |
 |---|---:|---:|---:|---:|---|
 | case179_goc__sad | 179 | 762,532.54 | 788,698.54 | +3.43 % | |
 | case1888_rte | 1,888 | 1,402,530.92 | 1,462,613.85 | +4.28 % | C 1,462,907.59; D 1,462,912.96; E 1,463,096.62; F 1,464,750.52; G 1,462,903.55; H 1,463,431.56; I 1,463,443.71 |
-| case1888_rte__sad | 1,888 | 1,413,923.05 | 1,462,835.95 | +3.46 % | Aprime 1,413,918.11 (below A); C 1,463,210.18; D 1,463,222.44; E 1,463,375.71; F 1,465,055.59 |
+| case1888_rte__sad | 1,888 | 1,413,923.05 | 1,462,835.95 | +3.46 % | Aprime 1,413,918.11 (below A); C 1,463,210.18; D 1,463,222.44; E 1,463,375.71; F 1,465,055.59; G 1,463,224.80; H 1,463,684.02; I 1,463,687.71; J 1,463,219.44 |
 | case13659_pegase__api | 13,659 | 9,385,830.84 | | | Aprime 9,385,711.45 (below A); A1 9,385,861.25; A2 9,385,980.63 |
 | case20758_epigrids | 20,758 | 2,618,635.69 | 2,640,136.04 | +0.82 % |  |
 | case20758_epigrids__api | 20,758 | 3,126,508.30 | 3,160,903.72 | +1.10 % | |
@@ -103,7 +107,7 @@ run `second_order.jl`.
 
 ## What the checks establish
 
-All 37 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
+All 41 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
 is stationary under the polish restart. Check 4 and the default restart differ by point (from `results/`):
 
 | Instance | Point | LICQ | Second-order necessary condition | Near-zero eigenvalues left after removing exact symmetries | Default restart |
@@ -126,6 +130,10 @@ is stationary under the polish restart. Check 4 and the default restart differ b
 | case1888_rte__sad | D | holds | holds | 27 | moves to A |
 | case1888_rte__sad | E | holds | holds | 27 | moves to C |
 | case1888_rte__sad | F | holds | holds | 27 | moves to A |
+| case1888_rte__sad | G | holds | holds | 27 | moves to A |
+| case1888_rte__sad | H | holds | holds | 27 | moves to E |
+| case1888_rte__sad | I | holds | holds | 27 | moves to E |
+| case1888_rte__sad | J | holds | holds | 27 | moves to Aprime |
 | case13659_pegase__api | A | fails | holds | 169 | moves to Aprime |
 | case13659_pegase__api | Aprime | fails | holds | 169 | moves to A |
 | case13659_pegase__api | A1 | fails | holds | 169 | moves to Aprime |
@@ -163,7 +171,7 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   with `tol` 1e-8 it ends `LOCALLY_SOLVED` at an objective 3e-10 higher. A of case20758_epigrids__api also ends
   `ALMOST_LOCALLY_SOLVED` under `polish.jl` and the polish restart. Both files hold the `tol` 1e-9 result, with that
   status recorded, and `second_order.jl` measures stationarity residuals of 4.0e-6 and 2.4e-6 there against
-  1.3e-7 or less at the other 35 points (the cost gradient is of order 6e3 to 1.3e4). The other 35 points end
+  1.3e-7 or less at the other 39 points (the cost gradient is of order 6e3 to 1.3e4). The other 39 points end
   `LOCALLY_SOLVED`.
 - **Not strict minima.** The reduced Hessian has eigenvalues that are zero to rounding at every point. Some are
   exact symmetries (reactive power, or equal-cost active power, moved between generators on one bus); outside
@@ -234,6 +242,9 @@ polished Ipopt solution at each point (`certify(model; from_jump = true)`):
 
 † Swap count from `second_order.jl` (`results/`), not recounted after crossover.
 
+The crossover was also run on G to J of case1888_rte__sad, but not on that case's other points. LICQ holds at all four, with no
+negative and 31 flat eigenvalues each; the residuals are in [observations.md](observations.md).
+
 - **case20758_epigrids and case20758_epigrids__api: strict up to the symmetries.** Every flat direction is an equal-cost
   swap between generators on one bus, so the points are strict local minima once those swaps are factored out. The two
   near-zero eigenvalues that `second_order.jl` leaves at A and B of case20758_epigrids and at A of the `__api` variant come
@@ -272,7 +283,7 @@ steps along flat directions, are not in the repository. Like the other checks, t
 | `second_order.jl` | Check 4 |
 | `polish.jl` | Rewrites a point file from an Ipopt re-solve started at the point it holds (polish options, no bound relaxation) |
 | `src/certify_kkt.jl` | Crossover to the exact active set, then LICQ and second-order test, for any JuMP model |
-| `observations.md` | Why case1888_rte has several local minima, and how G, H and I were found |
+| `observations.md` | Why case1888_rte has several local minima, how its points G, H and I and points G to J of case1888_rte__sad were found, and searches that found nothing new |
 | `src/common.jl` | Shared code: PGLib download and hash check, point reading, data comparison |
 | `results/<instance>/` | Output of `run_all.sh` on our machine; `verify_<X>.txt` is `verify.jl` run on one added point |
 | `Project.toml`, `Manifest.toml` | Pinned Julia 1.12, PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0 (Ipopt 3.14.20); for `src/certify_kkt.jl`, MadNLP 0.12.0, NLPModels 0.21.12, NLPModelsJuMP 0.16.0, Arpack.jl 0.5.4 |
