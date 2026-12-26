@@ -10,7 +10,7 @@ const CACHE = joinpath(ROOT, "data", "pglib-opf-$PGLIB_TAG")
 "Points published for each instance, in order. A is the point at PGLib's reported objective."
 const INSTANCES = [
     "case179_goc__sad"   => ["A", "B"],
-    "case1888_rte"       => ["A", "B", "C", "D", "E", "F"],
+    "case1888_rte"       => ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
     "case1888_rte__sad"  => ["A", "B", "Aprime", "C", "D", "E", "F"],
     "case13659_pegase__api" => ["A", "Aprime", "A1", "A2"],
     "case20758_epigrids" => ["A", "B"],
