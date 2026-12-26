@@ -36,15 +36,21 @@ Points added on 25 Dec 2026, as `.json.gz` and `.m.gz` files only:
   On cost profiles (as for E above) the path climbs, above the dearer end: case1888_rte C-D 6.8 $/h, C-E 63, D-E 64, B-F 309;
   case1888_rte__sad C-D 5.3, C-E 68, B-F 277. A profile gives evidence of a barrier, not a proof.
 
+Points added on 26 Dec 2026, as `.json.gz` and `.m.gz` files only:
+- three more levels on case1888_rte: **G**, **H** and **I**. All cost more than B. Each was reached from another point (G from C,
+  H from E, I from H) by moving the output of one generator until the cost passed a ridge, then releasing it and re-solving. The
+  `source` field gives the steps. The ridges are 0.8 $/h above C, 375 above E and 21 above H; measured from the new point, they are
+  4.9, 41 and 9 $/h high. [observations.md](observations.md) describes the search, and why this instance has several minima.
+
 Every point is feasible and stationary (a KKT point) for PowerModels.jl's `ACPPowerModel` OPF on the unmodified
 library file, to Ipopt's tolerance and with no bound relaxation (`bound_relax_factor` 0). The second-order necessary condition for a local minimum holds to rounding
-at 32 of the 34 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
+at 35 of the 37 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
 No point is an isolated minimum: each lies on a set of equal-cost solutions.
 
 | Instance | Buses | A ($/h) | B ($/h) | Gap | Further points |
 |---|---:|---:|---:|---:|---|
 | case179_goc__sad | 179 | 762,532.54 | 788,698.54 | +3.43 % | |
-| case1888_rte | 1,888 | 1,402,530.92 | 1,462,613.85 | +4.28 % | C 1,462,907.59; D 1,462,912.96; E 1,463,096.62; F 1,464,750.52 |
+| case1888_rte | 1,888 | 1,402,530.92 | 1,462,613.85 | +4.28 % | C 1,462,907.59; D 1,462,912.96; E 1,463,096.62; F 1,464,750.52; G 1,462,903.55; H 1,463,431.56; I 1,463,443.71 |
 | case1888_rte__sad | 1,888 | 1,413,923.05 | 1,462,835.95 | +3.46 % | Aprime 1,413,918.11 (below A); C 1,463,210.18; D 1,463,222.44; E 1,463,375.71; F 1,465,055.59 |
 | case13659_pegase__api | 13,659 | 9,385,830.84 | | | Aprime 9,385,711.45 (below A); A1 9,385,861.25; A2 9,385,980.63 |
 | case20758_epigrids | 20,758 | 2,618,635.69 | 2,640,136.04 | +0.82 % |  |
@@ -97,7 +103,7 @@ run `second_order.jl`.
 
 ## What the checks establish
 
-All 34 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
+All 37 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
 is stationary under the polish restart. Check 4 and the default restart differ by point (from `results/`):
 
 | Instance | Point | LICQ | Second-order necessary condition | Near-zero eigenvalues left after removing exact symmetries | Default restart |
@@ -110,6 +116,9 @@ is stationary under the polish restart. Check 4 and the default restart differ b
 | case1888_rte | D | holds | holds | 27 | moves to A |
 | case1888_rte | E | holds | holds | 28 | moves to C |
 | case1888_rte | F | holds | holds | 28 | moves to A |
+| case1888_rte | G | holds | holds | 27 | moves to A |
+| case1888_rte | H | holds | holds | 28 | moves to E |
+| case1888_rte | I | holds | holds | 28 | moves to E |
 | case1888_rte__sad | A | holds | holds | 30 | stays |
 | case1888_rte__sad | B | holds | holds | 27 | stays |
 | case1888_rte__sad | Aprime | holds | holds | 30 | moves to A |
@@ -154,7 +163,7 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   with `tol` 1e-8 it ends `LOCALLY_SOLVED` at an objective 3e-10 higher. A of case20758_epigrids__api also ends
   `ALMOST_LOCALLY_SOLVED` under `polish.jl` and the polish restart. Both files hold the `tol` 1e-9 result, with that
   status recorded, and `second_order.jl` measures stationarity residuals of 4.0e-6 and 2.4e-6 there against
-  1.3e-7 or less at the other 32 points (the cost gradient is of order 6e3 to 1.3e4). The other 32 points end
+  1.3e-7 or less at the other 35 points (the cost gradient is of order 6e3 to 1.3e4). The other 35 points end
   `LOCALLY_SOLVED`.
 - **Not strict minima.** The reduced Hessian has eigenvalues that are zero to rounding at every point. Some are
   exact symmetries (reactive power, or equal-cost active power, moved between generators on one bus); outside
@@ -208,6 +217,12 @@ polished Ipopt solution at each point (`certify(model; from_jump = true)`):
 | case1888_rte | A | 1.2e-12 | 4.3e-12 | holds | 0 | 34 | 4 † |
 | case1888_rte | B | 2.1e-12 | 1.0e-11 | holds | 0 | 31 | 4 † |
 | case1888_rte | C | 3.5e-12 | 4.5e-12 | holds | 0 | 31 | 4 † |
+| case1888_rte | D | 2.8e-12 | 6.2e-12 | holds | 0 | 31 | 4 |
+| case1888_rte | E | 3.5e-12 | 8.0e-12 | holds | 0 | 32 | 4 |
+| case1888_rte | F | 2.3e-12 | 4.8e-12 | holds | 0 | 32 | 4 |
+| case1888_rte | G | 2.8e-12 | 4.4e-12 | holds | 0 | 31 | 4 |
+| case1888_rte | H | 3.5e-12 | 8.0e-12 | holds | 0 | 32 | 4 |
+| case1888_rte | I | 2.4e-12 | 6.1e-12 | holds | 0 | 32 | 4 |
 | case13659_pegase__api | A | 9.3e-13 | 2.6e-12 | holds | 0 | 169 | 0 † |
 | case13659_pegase__api | Aprime | 5.3e-13 | 2.4e-12 | holds | 0 | 169 | 0 † |
 | case13659_pegase__api | A1 | 9.9e-13 | 3.1e-12 | holds | 0 | 169 | 0 † |
@@ -224,13 +239,14 @@ polished Ipopt solution at each point (`certify(model; from_jump = true)`):
   near-zero eigenvalues that `second_order.jl` leaves at A and B of case20758_epigrids and at A of the `__api` variant come
   from generators that Ipopt leaves just short of a reactive limit; they are gone after crossover. At B of the
   `__api` variant the conclusion also relies on the swap count in `results/`.
-- **case1888_rte and case13659_pegase__api: flat, but not strict.** The flat eigenvalues are zero to rounding (at most 1e-11,
+- **case1888_rte and case13659_pegase__api: flat, but not strict.** The flat eigenvalues are zero to rounding (at most 3e-11,
   the next ones being about 2e-3 and 2e-2), and most are not same-bus swaps. They move reactive power and voltages, not
   active power. Steps of 1e-3 and 1e-2 along them, followed by a re-solve of the KKT equations, change the cost by less
-  than 1e-13 relative and keep the multiplier signs (some 1e-2 steps at A and C of case1888_rte cross a nearby
+  than 2e-12 relative and keep the multiplier signs (some 1e-2 steps at A and C of case1888_rte cross a nearby
   inactive bound; no 1e-3 step does). We tested every flat direction on case1888_rte and random
   combinations on case13659_pegase__api. This indicates non-strict local minima on a set of equal-cost KKT
-  points. The slightly negative eigenvalues in `results/` for case1888_rte A and B (down to -2e-6) vanish after crossover.
+  points. The slightly negative eigenvalues in `results/` for case1888_rte A, B, E, F, H and I (down to -2e-6) vanish after
+  crossover.
 - **Strict complementarity** holds on case1888_rte and case13659_pegase__api. On case20758_epigrids (A, B) and its `__api`
   variant (A, B), generators 329 to 334, all on bus 58659, sit at zero output with a zero multiplier. The curvature is
   positive along these directions.
@@ -256,6 +272,7 @@ steps along flat directions, are not in the repository. Like the other checks, t
 | `second_order.jl` | Check 4 |
 | `polish.jl` | Rewrites a point file from an Ipopt re-solve started at the point it holds (polish options, no bound relaxation) |
 | `src/certify_kkt.jl` | Crossover to the exact active set, then LICQ and second-order test, for any JuMP model |
+| `observations.md` | Why case1888_rte has several local minima, and how G, H and I were found |
 | `src/common.jl` | Shared code: PGLib download and hash check, point reading, data comparison |
 | `results/<instance>/` | Output of `run_all.sh` on our machine; `verify_<X>.txt` is `verify.jl` run on one added point |
 | `Project.toml`, `Manifest.toml` | Pinned Julia 1.12, PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0 (Ipopt 3.14.20); for `src/certify_kkt.jl`, MadNLP 0.12.0, NLPModels 0.21.12, NLPModelsJuMP 0.16.0, Arpack.jl 0.5.4 |
