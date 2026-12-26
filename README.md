@@ -27,16 +27,25 @@ Points added on 20 Dec 2026:
   the objective effect of Ipopt's default bound relaxation (4e-9 to 2e-7 relative, see below), and tellegen's POUNCE solver,
   warm-started from E, returns B's objective. E stays in the repository because it passes all four checks.
 
+Points added on 25 Dec 2026, as `.json.gz` and `.m.gz` files only:
+- seven levels on the two case1888_rte variants: **D**, **E** and **F** on case1888_rte, and
+  **C**, **D**, **E** and **F** on case1888_rte__sad. All cost more than B. case1888_rte E and F and case1888_rte__sad E were
+  found by cost-perturbed starts (solve with every generator cost multiplied by a random factor, then solve the true
+  problem from that optimum) with POUNCE v0.24.1 on a scaled current-voltage model. The other four were found by restarting
+  Ipopt from these, or from a point of the other variant. The `source` field of each `.json.gz` file says which.
+  On cost profiles (as for E above) the path climbs, above the dearer end: case1888_rte C-D 6.8 $/h, C-E 63, D-E 64, B-F 309;
+  case1888_rte__sad C-D 5.3, C-E 68, B-F 277. A profile gives evidence of a barrier, not a proof.
+
 Every point is feasible and stationary (a KKT point) for PowerModels.jl's `ACPPowerModel` OPF on the unmodified
 library file, to Ipopt's tolerance and with no bound relaxation (`bound_relax_factor` 0). The second-order necessary condition for a local minimum holds to rounding
-at 25 of the 27 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
+at 32 of the 34 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
 No point is an isolated minimum: each lies on a set of equal-cost solutions.
 
 | Instance | Buses | A ($/h) | B ($/h) | Gap | Further points |
 |---|---:|---:|---:|---:|---|
 | case179_goc__sad | 179 | 762,532.54 | 788,698.54 | +3.43 % | |
-| case1888_rte | 1,888 | 1,402,530.92 | 1,462,613.85 | +4.28 % | C 1,462,907.59 |
-| case1888_rte__sad | 1,888 | 1,413,923.05 | 1,462,835.95 | +3.46 % | Aprime 1,413,918.11 (below A) |
+| case1888_rte | 1,888 | 1,402,530.92 | 1,462,613.85 | +4.28 % | C 1,462,907.59; D 1,462,912.96; E 1,463,096.62; F 1,464,750.52 |
+| case1888_rte__sad | 1,888 | 1,413,923.05 | 1,462,835.95 | +3.46 % | Aprime 1,413,918.11 (below A); C 1,463,210.18; D 1,463,222.44; E 1,463,375.71; F 1,465,055.59 |
 | case13659_pegase__api | 13,659 | 9,385,830.84 | | | Aprime 9,385,711.45 (below A); A1 9,385,861.25; A2 9,385,980.63 |
 | case20758_epigrids | 20,758 | 2,618,635.69 | 2,640,136.04 | +0.82 % |  |
 | case20758_epigrids__api | 20,758 | 3,126,508.30 | 3,160,903.72 | +1.10 % | |
@@ -88,7 +97,7 @@ run `second_order.jl`.
 
 ## What the checks establish
 
-All 27 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
+All 34 points pass checks 1-3: the data match, the largest constraint violation is at most 8.9e-10, and the point
 is stationary under the polish restart. Check 4 and the default restart differ by point (from `results/`):
 
 | Instance | Point | LICQ | Second-order necessary condition | Near-zero eigenvalues left after removing exact symmetries | Default restart |
@@ -98,9 +107,16 @@ is stationary under the polish restart. Check 4 and the default restart differ b
 | case1888_rte | A | holds | holds | 30 | stays |
 | case1888_rte | B | holds | holds | 27 | stays |
 | case1888_rte | C | holds | holds | 27 | moves to A |
+| case1888_rte | D | holds | holds | 27 | moves to A |
+| case1888_rte | E | holds | holds | 28 | moves to C |
+| case1888_rte | F | holds | holds | 28 | moves to A |
 | case1888_rte__sad | A | holds | holds | 30 | stays |
 | case1888_rte__sad | B | holds | holds | 27 | stays |
 | case1888_rte__sad | Aprime | holds | holds | 30 | moves to A |
+| case1888_rte__sad | C | holds | holds | 27 | moves to A |
+| case1888_rte__sad | D | holds | holds | 27 | moves to A |
+| case1888_rte__sad | E | holds | holds | 27 | moves to C |
+| case1888_rte__sad | F | holds | holds | 27 | moves to A |
 | case13659_pegase__api | A | fails | holds | 169 | moves to Aprime |
 | case13659_pegase__api | Aprime | fails | holds | 169 | moves to A |
 | case13659_pegase__api | A1 | fails | holds | 169 | moves to Aprime |
@@ -138,7 +154,7 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   with `tol` 1e-8 it ends `LOCALLY_SOLVED` at an objective 3e-10 higher. A of case20758_epigrids__api also ends
   `ALMOST_LOCALLY_SOLVED` under `polish.jl` and the polish restart. Both files hold the `tol` 1e-9 result, with that
   status recorded, and `second_order.jl` measures stationarity residuals of 4.0e-6 and 2.4e-6 there against
-  1.3e-7 or less at the other 25 points (the cost gradient is of order 6e3 to 1.3e4). The other 25 points end
+  1.3e-7 or less at the other 32 points (the cost gradient is of order 6e3 to 1.3e4). The other 32 points end
   `LOCALLY_SOLVED`.
 - **Not strict minima.** The reduced Hessian has eigenvalues that are zero to rounding at every point. Some are
   exact symmetries (reactive power, or equal-cost active power, moved between generators on one bus); outside
