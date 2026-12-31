@@ -51,6 +51,8 @@ gunzip_string(f) = String(transcode(GzipDecompressor, read(f)))
 point_file(inst, X, ext) = joinpath(ROOT, "points", inst, "$X.$ext.gz")
 "The point as a PowerModels network dict (from the MATPOWER file)."
 read_point_m(inst, X) = PM.parse_file(IOBuffer(gunzip_string(point_file(inst, X, "m"))); filetype = "m")
+"A published point by name, or a point in a .m or .m.gz file."
+read_point(inst, X) = isfile(X) ? PM.parse_file(IOBuffer(endswith(X, ".gz") ? gunzip_string(X) : read(X, String)); filetype = "m") : read_point_m(inst, X)
 "The point as published PowerModels result (solution, objective, duals)."
 read_point_json(inst, X) = JSON.parse(gunzip_string(point_file(inst, X, "json")))
 
