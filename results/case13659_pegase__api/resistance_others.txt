@@ -3,4 +3,14 @@ case13659_pegase__api, others: 78 branches with r < 0, of which 13 candidates; r
   from Aprime                                   LOCALLY_SOLVED         objective 9385833.5729
   from A1                                       LOCALLY_SOLVED         objective 9385983.3680
   from A2                                       LOCALLY_SOLVED         objective 9386102.7539
-case13659_pegase__api, others: 4 starts, 4 solved, 4 different end points (more than 1e-3 pu apart in some voltage)
+  from A3                                       LOCALLY_SOLVED         objective 9385841.3454
+  from A4                                       LOCALLY_SOLVED         objective 9385685.3966
+  from A5                                       LOCALLY_SOLVED         objective 9385703.7004
+  from A6                                       LOCALLY_SOLVED         objective 9385711.5330
+  from A7                                       LOCALLY_SOLVED         objective 9385814.4846
+  from A8                                       LOCALLY_SOLVED         objective 9385853.0425
+  from A9                                       LOCALLY_SOLVED         objective 9385864.6416
+  from A10                                      LOCALLY_SOLVED         objective 9385939.4414
+  from A11                                      LOCALLY_SOLVED         objective 9385955.5559
+  from A12                                      LOCALLY_SOLVED         objective 9386025.7505
+case13659_pegase__api, others: 14 starts, 14 solved, 14 different end points (more than 1e-3 pu apart in some voltage)

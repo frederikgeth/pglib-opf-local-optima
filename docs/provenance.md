@@ -15,6 +15,7 @@ those of 25 Dec 2026 have a one-sentence `source` field instead.
 | `parameters` | everything the method needs: random seed and generator, start number, perturbation, fixed quantities, solver options that differ from the default |
 | `changed` | for a point made by setting a switch: which limits or voltages were fixed, to what, and that they were released again |
 | `reproduced` | `true` if the recipe was run again and gave the same states and cost (within 1e-8 relative), with the date; `false` if it did not or was not tried |
+| `rebuild` | optional: a simpler recipe that needs only this repository and gives the same point, with its own `start`, `changed`, `parameters` and `reproduced` |
 | `states` | the limits in which it differs from A, as printed by `states.jl` |
 
 Example, for A2 of case13659_pegase__api, from what the README records about it (that point's file itself is not changed):
