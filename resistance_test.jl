@@ -16,19 +16,6 @@ include(joinpath(@__DIR__, "src", "common.jl"))
 const MODE = ARGS[2]; MODE in ("none", "candidates", "others", "all", "list") || error("MODE is none, candidates, others, all or list")
 const RESOLVE = ["tol" => 1e-8, "mu_init" => 1e-4, "bound_push" => 1e-8, "bound_frac" => 1e-8]
 
-"Branches with r < 0, and for each candidate the generator buses it feeds."
-function candidates(ref)
-    gen = Set(g["gen_bus"] for g in values(ref[:gen])); arcs = Dict(i => [(l, j) for (l, _, j) in a] for (i, a) in ref[:bus_arcs])
-    neg = sort([l for (l, b) in ref[:branch] if b["br_r"] < 0]); fed = Dict{Int,Vector{Int}}()
-    for l in neg, i in (ref[:branch][l]["f_bus"], ref[:branch][l]["t_bus"])
-        haskey(fed, l) && continue
-        o = [j for (k, j) in arcs[i] if k != l]
-        if isempty(o); i in gen && (fed[l] = [i])
-        elseif all(u -> u in gen && length(arcs[u]) == 1, o); fed[l] = sort(unique([o; i in gen ? [i] : Int[]])); end
-    end
-    neg, fed
-end
-
 "Reactive output behind each candidate branch, per point. A switch shows as two separate values."
 function list(inst, names)
     orig = PM.parse_file(pglib_file(inst)); _, fed = candidates(PM.build_ref(deepcopy(orig))[:it][:pm][:nw][0]); L = sort(collect(keys(fed)))

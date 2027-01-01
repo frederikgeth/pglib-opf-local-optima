@@ -1,0 +1,21 @@
+case9241_pegase: reactive output (Mvar) of the generators behind each candidate branch
+  branch 15302  r = -0.002742 pu, range   -71.8 to  173.5, generators at 6129
+  branch 15303  r = -0.002680 pu, range   -72.8 to  172.5, generators at 2956
+  branch 15304  r = -0.003040 pu, range   -72.8 to  172.4, generators at 6874
+  branch 15305  r = -0.003927 pu, range   -68.2 to  177.3, generators at 5398
+  branch 15306  r = -0.004010 pu, range   -68.2 to  177.3, generators at 6249
+  branch 15309  r = -0.000111 pu, range   -27.8 to   82.8, generators at 9167
+  branch 15312  r = -0.000118 pu, range   -50.0 to  134.4, generators at 4398
+  branch 15315  r = -0.003927 pu, range   -71.7 to  173.8, generators at 4994
+  branch 15346  r = -0.000388 pu, range   -28.7 to   82.0, generators at 3284
+  branch 15347  r = -0.000402 pu, range   -28.7 to   82.0, generators at 5059
+  point                                        15302   15303   15304   15305   15306   15309   15312   15315   15346   15347
+  A                                            173.5   172.5   172.4   177.3   177.3   -27.7   -50.0   173.8    82.0    82.0
+  A1                                           173.5   -72.7   172.4   177.3   177.3   -27.7   -50.0   173.8    82.0    82.0
+  A2                                           -71.8   172.5   172.4   177.3   177.3   -27.7   -50.0   173.8    82.0    82.0
+  A3                                           173.5   172.5   -72.8   177.3   177.3   -27.7   -50.0   173.8    82.0    82.0
+  A4                                           173.5   172.5   172.4   -68.2   177.3   -27.7   -50.0   173.8    82.0    82.0
+  A5                                           173.5   172.5   172.4   177.3   -68.2   -27.7   -50.0   173.8    82.0    82.0
+  A6                                           -71.8   -72.7   -72.8   177.3   177.3   -27.7   -50.0   173.8    82.0    82.0
+  A7                                           173.5   172.5   172.4   177.3   177.3   -27.7   -50.0   -71.7    82.0    82.0
+  A8                                           -71.8   -72.7   -72.8   177.3   -68.2   -27.7   -50.0   173.8    82.0    82.0

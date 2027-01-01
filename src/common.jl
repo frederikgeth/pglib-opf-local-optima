@@ -1,4 +1,4 @@
-# Shared code for verify.jl and second_order.jl.
+# Shared code for the scripts in the repository root.
 using PowerModels, JuMP, Ipopt, JSON, SHA, Downloads, CodecZlib, Printf
 const PM = PowerModels; PM.silence()
 
@@ -18,6 +18,7 @@ const INSTANCES = [
     "case8387_pegase"    => ["A", "A1", "A2", "A3", "A4"],
     "case8387_pegase__api" => ["A", "Aprime", "A1", "A2", "A3"],
     "case8387_pegase__sad" => ["A", "A1", "A2", "A3", "A4"],
+    "case9241_pegase"    => ["A", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"],
     "case9241_pegase__sad" => ["A", "A1", "A2", "A3"],
     "case20758_epigrids" => ["A", "B"],
     "case20758_epigrids__api" => ["A", "B"],
@@ -110,6 +111,19 @@ function drift(sol, pt, base)
     dp = maximum(abs(sol["gen"][k]["pg"] - pt["gen"][k]["pg"]) for k in keys(sol["gen"])) * base
     dv = maximum(abs(sol["bus"][i]["vm"] - pt["bus"][i]["vm"]) for i in keys(sol["bus"]))
     return dp, dv
+end
+
+"Branches with r < 0, and for each candidate the generator buses it feeds."
+function candidates(ref)
+    gen = Set(g["gen_bus"] for g in values(ref[:gen])); arcs = Dict(i => [(l, j) for (l, _, j) in a] for (i, a) in ref[:bus_arcs])
+    neg = sort([l for (l, b) in ref[:branch] if b["br_r"] < 0]); fed = Dict{Int,Vector{Int}}()
+    for l in neg, i in (ref[:branch][l]["f_bus"], ref[:branch][l]["t_bus"])
+        haskey(fed, l) && continue
+        o = [j for (k, j) in arcs[i] if k != l]
+        if isempty(o); i in gen && (fed[l] = [i])
+        elseif all(u -> u in gen && length(arcs[u]) == 1, o); fed[l] = sort(unique([o; i in gen ? [i] : Int[]])); end
+    end
+    neg, fed
 end
 
 instance_arg(a) = (a in first.(INSTANCES)) ? a : error("unknown instance $a; choose from $(join(first.(INSTANCES), ", "))")
