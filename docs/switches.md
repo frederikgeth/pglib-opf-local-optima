@@ -25,11 +25,12 @@ the costs. More points can also show more. The 14 published points of case13659_
 determine the costs, and the script says so (output: `results/case13659_pegase__api/states.txt`). With all 31 known solutions the picture is clear: eight
 two-way switches, one per branch with a negative resistance. [case13659_pegase__api.md](case13659_pegase__api.md) works that instance out.
 
-## One instance in full
+## Two instances in full
 
 On case9241_pegase there are seven such switches, and we set every combination directly. **All 128 are solutions**: each holds its switches after release and is stationary at
 Ipopt's polish options. The costs follow from the switch states to within 0.02 $/h, if switches whose branches share a bus are taken together. So there the count of 2^k points that
-Francois Pacaud proposed is exact. [case9241_pegase.md](case9241_pegase.md) has the details. `set_switches.jl` sets combinations. It is made for
+Francois Pacaud proposed is exact. [case9241_pegase.md](case9241_pegase.md) has the details. The same holds on [case9241_pegase__sad](case9241_pegase__sad.md): seven switches, 128 combinations, all
+solutions. There one switch is two generators on one bus that are always at opposite limits, so a switch is not always one branch. `set_switches.jl` sets combinations. It is made for
 single generators with values at their limits, as here. In one trial on case13659_pegase__api, whose plants have values inside their range, it reached the right point (A5) but
 hit its iteration limit on the way and did not recognise the point.
 
@@ -86,6 +87,7 @@ collapse when it is removed at the generators, and should not when it is removed
 |---|---:|---:|---:|---:|---:|
 | case13659_pegase__api, the 14 published points | 14 | 14 solutions | 14 (65 branches) | **1** (13 branches) | 1 (78) |
 | case9241_pegase, the nine published points | 9 | 9 | 9 (65) | **1** (10) | 1 (75) |
+| case9241_pegase__sad, the eight published points | 8 | 8 | 8 (65) | **1** (10) | 1 (75) |
 
 The outputs are `results/<instance>/resistance_*.txt`. The same test in our search code:
 
@@ -99,7 +101,7 @@ The outputs are `results/<instance>/resistance_*.txt`. The same test in our sear
 What this does not show:
 
 - The starts are known points. Ending together does not prove that the changed problem has one optimum.
-- The other five variants, and the instances from other sources (RTE, EPIGRIDS, GOC), were not tested.
+- The other four variants, and the instances from other sources (RTE, EPIGRIDS, GOC), were not tested.
 - On case13659_pegase__sad one difference of about 49 $/h remains when all negative resistances are zero. There two generators exchange active power (1,105 and 500 MW,
   or 500 and 1,059 MW). We do not know why an even split is not better.
 - We have not searched the literature for earlier descriptions of this effect.
