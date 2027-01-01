@@ -320,7 +320,7 @@ reports `second_order.jl` at Ipopt's barrier solution; for some instances,
     A9 stays.
   - On case9241_pegase, A stays, A7 goes to A1's objective, and the others to A's.
   - On case9241_pegase__sad, A stays, and the others go to A's.
-  - On case8387_pegase, A stays and the others go to A's. On case8387_pegase__api, A4, A5 and A6 go to Aprime's. On case8387_pegase__sad, A1 goes to A's and A5 and A6 stay.
+  - On case8387_pegase, A stays and the others go to A's. On Sleiman Mhanna's machine the restart from A ended at 2,771,402.32, the cost of A5. On case8387_pegase__api, A4, A5 and A6 go to Aprime's. On case8387_pegase__sad, A1 goes to A's and A5 and A6 stay.
   - On the instances added on 25 Dec 2026, most points other than A go to A's objective. A3 of case8387_pegase__api goes to
     5,242,826.90, 0.77 $/h below it, which is not published here.
 - **How the points were found is not part of this repository.** The scripts verify the points; they do not

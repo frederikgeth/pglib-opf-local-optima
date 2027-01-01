@@ -126,6 +126,9 @@ relaxation, and re-solved with Ipopt. Six came from starting at a known solution
 had predicted its cost, 5,242,804.57, before it was solved, and it came out at 5,242,804.58. The `provenance` field of each `.json.gz` file has the start, the parents, the random seed and the
 options. The last step of every recipe was run again and gave the same cost. The search code is not in this repository.
 
+**Sleiman Mhanna reported the cost of A5 on the base first.** In the review of the seven PEGASE instances (PR 7, 26 Dec 2026), Ipopt's default restart from A ended at 2,771,402.32 on their machine, a cost that
+no published point had. Only the cost was reported, so we cannot confirm that it is the same solution as A5. On our machine that restart stays at A.
+
 ## Not established
 
 - That any of these points is a strict or global minimum.
