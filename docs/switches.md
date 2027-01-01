@@ -7,9 +7,9 @@ switches add up. This page says how we establish that, how far it was tested, wh
 The idea is Francois Pacaud's. On 17 Dec 2026 they described four levels of case9241_pegase besides A, found that one costs exactly as much as two others
 together, and concluded that such points are combinations of independent two-way switches of reactive output, so that k switches can give 2^k points.
 
-## In the published points
+## In four published points
 
-`states.jl` lists which limits differ between points and groups them. On case13659_pegase__api (output: `results/case13659_pegase__api/states.txt`):
+`states.jl` lists which limits differ between points and groups them. For four points of case13659_pegase__api:
 
 | Point | Generators at 5089, 5090, 12132 | Generators at 12137, 12138, 12139 | Cost above Aprime ($/h) |
 |---|---|---|---:|
@@ -21,7 +21,9 @@ together, and concluded that such points are combinations of independent two-way
 119.386 + 149.792 = 269.178. The four points are two switches with two states each.
 
 A script that is given few points can only group what it sees. On case1888_rte, with six points, `states.jl` reports that the points do not determine
-the costs. More points can also show more: with the points from our search, the first switch above turns out to be three two-way switches.
+the costs. More points can also show more. The 14 published points of case13659_pegase__api differ in more limits than the four above, too many for 14 points to
+determine the costs, and the script says so (output: `results/case13659_pegase__api/states.txt`). With all 31 known solutions the picture is clear: eight
+two-way switches, one per branch with a negative resistance. [case13659_pegase__api.md](case13659_pegase__api.md) works that instance out.
 
 ## Does it predict?
 
@@ -74,9 +76,9 @@ collapse when it is removed at the generators, and should not when it is removed
 
 | Instance | Starting points | Nothing changed | r = 0 elsewhere (control) | r = 0 at the generators | r = 0 on all |
 |---|---:|---:|---:|---:|---:|
-| case13659_pegase__api, the four published points | 4 | 4 solutions | 4 (65 branches) | **1** (13 branches) | 1 (78) |
+| case13659_pegase__api, the 14 published points | 14 | 14 solutions | 14 (65 branches) | **1** (13 branches) | 1 (78) |
 
-The outputs are `results/case13659_pegase__api/resistance_*.txt`. The same test in our search code, on points not published here:
+The outputs are `results/case13659_pegase__api/resistance_*.txt`. The same test in our search code:
 
 | Instance | Starting points | Nothing changed | r = 0 elsewhere | r = 0 at the generators | r = 0 on all |
 |---|---:|---:|---:|---:|---:|
