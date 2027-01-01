@@ -1,0 +1,31 @@
+case8387_pegase__api: 8 points, 8 different solutions
+  6 switches with 2, 2, 2, 2, 2, 2 states; 64 combinations, 8 seen
+  merged: 5 pairs of limits always change together
+  switch 1: gen@313, gen@2934, gen@4543, gen@7590
+    state 1  LLUU                      2 solutions   reference
+    state 2  ..L.                      6 solutions   -31.68 $/h
+  switch 2: gen@2985, gen@4602
+    state 1  LU                        6 solutions   reference
+    state 2  UL                        2 solutions   +0.81 $/h
+  switch 3: gen@4902, branch 14022 (6526-5671)
+    state 1  U+                        2 solutions   reference
+    state 2  L-                        6 solutions   -8.02 $/h
+  switch 4: gen@2685
+    state 1  U                         7 solutions   reference
+    state 2  L                         1 solutions   +8.49 $/h
+  switch 5: gen@6236
+    state 1  U                         7 solutions   reference
+    state 2  L                         1 solutions   +9.37 $/h
+  switch 6: branch 14018 (7189-5561)
+    state 1  +                         7 solutions   reference
+    state 2  -                         1 solutions   +4.52 $/h
+  solution (first point with it)                       cost  above cheapest  states  model  left out
+  Aprime                                               5242795.2038     0.0000   2,1,2,1,1,1  0.000  -
+  A1                                                   5242796.0472     0.8434   2,2,2,1,1,1  0.031  0.123
+  A4                                                   5242799.7230     4.5192   2,1,2,1,1,2  0.000  -
+  A2                                                   5242803.1937     7.9899   2,1,1,1,1,1  0.031  0.123
+  A5                                                   5242803.6973     8.4935   2,1,2,2,1,1  0.000  -
+  A6                                                   5242804.5776     9.3739   2,1,2,1,2,1  0.000  -
+  A3                                                   5242827.6685    32.4647   1,2,2,1,1,1  0.031  0.123
+  A                                                    5242834.9381    39.7344   1,1,1,1,1,1  0.031  0.123
+  predicted from the others: 4 of 8 solutions, error median 0.123, largest 0.123 $/h

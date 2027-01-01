@@ -1,0 +1,33 @@
+case8387_pegase__sad: 7 points, 7 different solutions
+  7 switches with 2, 2, 2, 2, 2, 2, 2 states; 128 combinations, 7 seen
+  merged: 7 pairs of limits always change together
+  COSTS NOT DETERMINED: 8 parameters, the points support 7. The states below are facts, the grouping and the state costs are not.
+  switch 1: gen@200, gen@313, gen@2934, gen@4543, gen@4670, gen@5626, gen@6672, gen@8318
+    state 1  .LLU...U                  6 solutions   reference
+    state 2  U..LLUL.                  1 solutions   
+  switch 2: gen@1666
+    state 1  L                         5 solutions   reference
+    state 2  .                         2 solutions   
+  switch 3: gen@2685
+    state 1  U                         6 solutions   reference
+    state 2  L                         1 solutions   
+  switch 4: gen@4902
+    state 1  U                         6 solutions   reference
+    state 2  L                         1 solutions   
+  switch 5: gen@5561
+    state 1  U                         6 solutions   reference
+    state 2  L                         1 solutions   
+  switch 6: gen@5671
+    state 1  U                         6 solutions   reference
+    state 2  L                         1 solutions   
+  switch 7: gen@6236
+    state 1  U                         6 solutions   reference
+    state 2  L                         1 solutions   
+  solution (first point with it)                       cost  above cheapest  states  model  left out
+  A                                                    2803852.5446     0.0000   1,1,1,1,1,1,1  -  -
+  A1                                                   2803858.9449     6.4003   2,1,1,1,1,1,1  -  -
+  A2                                                   2803860.1878     7.6432   1,1,1,1,2,1,1  -  -
+  A5                                                   2803862.5247     9.9801   1,1,2,1,1,1,1  -  -
+  A6                                                   2803864.4145    11.8699   1,1,1,1,1,1,2  -  -
+  A3                                                   2803866.9389    14.3942   1,2,1,1,1,2,1  -  -
+  A4                                                   2803870.4370    17.8923   1,2,1,2,1,1,1  -  -

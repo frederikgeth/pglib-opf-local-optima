@@ -1,0 +1,9 @@
+case8387_pegase__api: PGLib-OPF v23.07 file verified by SHA-256; 8387 buses, 1865 generators, 14561 branches
+PowerModels 0.21.7, JuMP 1.32.1, Ipopt.jl 1.17.0, Julia 1.12.6
+== case8387_pegase__api, point A4
+  1. data: network in A4.m.gz vs PGLib file: max difference 1.8e-12 (at gen 448 cost); A4.json.gz vs A4.m.gz: max difference 1.4e-14
+  2. feasibility: objective at the point 5242799.7230 (published 5242799.7230); 257858 constraints; max violation 1.23e-11 (pu; pu² for thermal limits)
+     largest: 1.23e-11  0_q[(3210, 5929, 7755)] + 0_q[(3216, 5929, 7553)] + 0_q[(13072, 5929, 1776)] + 0_q[(3217, 5929, 4422)] + 0_q[(3215, 5929
+  3. restart, polish options : LOCALLY_SOLVED          25 s  objective 5242799.7230 (+1.8e-16 rel.)  max|Δpg| 2.5e-08 MW  max|Δvm| 4.1e-09  → stays
+  3. restart, default options: LOCALLY_SOLVED          48 s  objective 5242795.2046 (-8.6e-07 rel.)  max|Δpg| 0.14 MW  max|Δvm| 2.3e-02  → MOVES to the objective of point Aprime
+  summary case8387_pegase__api A4: data ok, max violation 1.2e-11, stationary under polish restart: yes, stays under default restart: no → checks 1-3 PASS
