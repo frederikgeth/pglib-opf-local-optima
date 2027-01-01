@@ -1,0 +1,233 @@
+crossover.jl, run with mult_tol 1e-10 only
+#### case9241_pegase__sad, point A: polish LOCALLY_SOLVED, objective 6.3184685698e6
+mult_tol 1.0e-10
+== 85568 variables, 128984 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 4.5e-12 (relative), feasibility 3.0e-11, complementarity Inf
+2. crossover
+  crossover round 1: 82722 active rows, 2206 active bounds, 2 Newton steps, residual 1.8e-05; +0 −4
+  crossover round 2: 82722 active rows, 2205 active bounds, 7 Newton steps, residual 9.0e-13; +0 −1
+  crossover round 3: 82722 active rows, 2205 active bounds, 6 Newton steps, residual 8.2e-13; +0 −0
+   KKT residuals: stationarity 8.2e-13, feasibility 2.6e-12, complementarity 6.0e-09; max |Δx| 1.1e-04
+   active rows: 82679 equalities, 43 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 2202 strongly and 3 weakly active
+     weakly active bound 0_vm[5546], w 2.1e-21
+     weakly active bound 0_vm[2600], w -2.6e-20
+     weakly active bound 0_vm[6168], w 3.2e-15
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 82722 of 82722 rows: LICQ holds
+   all active       rank 82722 of 82722 rows: LICQ holds
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 644: 0 negative, 4 near-flat (|λ| < 9.3e-05), 640 positive; λmin -6.505e-19, max|λ| 9.313e+01
+   all active       tangent dim 641: 0 negative, 4 near-flat (|λ| < 9.3e-05), 637 positive; λmin -6.099e-19, max|λ| 9.313e+01
+     λ = -6.505e-19  0_qg[1170] +0.500, 0_q[(10973, 7329, 7661)] +0.500, 0_q[(10973, 7661, 7329)] -0.500, 0_qg[1214] -0.500
+     λ = +1.884e-18  0_q[(15307, 4610, 9000)] -0.408, 0_q[(15308, 4610, 1546)] +0.408, 0_q[(15308, 1546, 4610)] -0.408, 0_qg[245] -0.408
+     λ = +2.590e-17  0_q[(15329, 8876, 8157)] +0.409, 0_q[(15330, 8876, 1365)] -0.409, 0_qg[1282] -0.408, 0_q[(15329, 8157, 8876)] -0.408
+     λ = +2.689e-17  0_qg[919] -0.503, 0_q[(15299, 5714, 7639)] -0.503, 0_q[(15299, 7639, 5714)] +0.497, 0_qg[1208] +0.497
+     λ = +1.547e-02  0_q[(5958, 7913, 960)] -0.408, 0_qg[1250] -0.408, 0_q[(5957, 5481, 960)] +0.408, 0_qg[887] +0.408
+     λ = +2.354e-02  0_qg[1377] -0.409, 0_q[(6186, 8872, 9222)] -0.409, 0_q[(6186, 9222, 8872)] +0.408, 0_qg[1359] +0.408
+=> no negative curvature; strict apart from 4 near-flat directions  (32 s)
+#### case9241_pegase__sad, point A1: polish LOCALLY_SOLVED, objective 6.3184729105e6
+mult_tol 1.0e-10
+== 85568 variables, 128984 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 2.1e-12 (relative), feasibility 4.7e-12, complementarity Inf
+2. crossover
+  crossover round 1: 82722 active rows, 2205 active bounds, 2 Newton steps, residual 1.8e-05; +0 −4
+  crossover round 2: 82722 active rows, 2204 active bounds, 8 Newton steps, residual 8.5e-13; +0 −1
+  crossover round 3: 82722 active rows, 2204 active bounds, 6 Newton steps, residual 7.4e-13; +0 −0
+   KKT residuals: stationarity 7.4e-13, feasibility 2.7e-12, complementarity 8.9e-09; max |Δx| 6.6e-05
+   active rows: 82679 equalities, 43 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 2201 strongly and 3 weakly active
+     weakly active bound 0_vm[5546], w 2.8e-11
+     weakly active bound 0_vm[2600], w 1.1e-08
+     weakly active bound 0_vm[6168], w -9.7e-10
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 82722 of 82722 rows: LICQ holds
+   all active       rank 82722 of 82722 rows: LICQ holds
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 645: 0 negative, 4 near-flat (|λ| < 9.3e-05), 641 positive; λmin 2.106e-13, max|λ| 9.313e+01
+   all active       tangent dim 642: 0 negative, 4 near-flat (|λ| < 9.3e-05), 638 positive; λmin 2.106e-13, max|λ| 9.313e+01
+     λ = +2.106e-13  0_qg[1170] +0.500, 0_q[(10973, 7329, 7661)] +0.500, 0_qg[1214] -0.500, 0_q[(10973, 7661, 7329)] -0.500
+     λ = +2.683e-13  0_q[(15299, 5714, 7639)] +0.503, 0_qg[919] +0.503, 0_qg[1208] -0.497, 0_q[(15299, 7639, 5714)] -0.497
+     λ = +3.721e-13  0_q[(15329, 8876, 8157)] -0.409, 0_q[(15330, 8876, 1365)] +0.409, 0_qg[1282] +0.408, 0_q[(15329, 8157, 8876)] +0.408
+     λ = +8.179e-13  0_q[(15308, 4610, 1546)] -0.409, 0_q[(15307, 4610, 9000)] +0.409, 0_qg[245] +0.408, 0_q[(15308, 1546, 4610)] +0.408
+     λ = +1.547e-02  0_qg[1250] -0.408, 0_q[(5958, 7913, 960)] -0.408, 0_q[(5957, 5481, 960)] +0.408, 0_qg[887] +0.408
+     λ = +2.354e-02  0_q[(6186, 8872, 9222)] +0.409, 0_qg[1377] +0.409, 0_q[(6186, 9222, 8872)] -0.408, 0_qg[1359] -0.408
+=> no negative curvature; strict apart from 4 near-flat directions  (34 s)
+#### case9241_pegase__sad, point A2: polish LOCALLY_SOLVED, objective 6.3184907098e6
+mult_tol 1.0e-10
+== 85568 variables, 128984 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 2.4e-12 (relative), feasibility 3.0e-11, complementarity Inf
+2. crossover
+  crossover round 1: 82722 active rows, 2205 active bounds, 2 Newton steps, residual 1.8e-05; +0 −4
+  crossover round 2: 82722 active rows, 2204 active bounds, 7 Newton steps, residual 8.8e-13; +0 −1
+  crossover round 3: 82722 active rows, 2204 active bounds, 6 Newton steps, residual 1.0e-12; +0 −0
+   KKT residuals: stationarity 1.0e-12, feasibility 2.7e-12, complementarity 8.0e-09; max |Δx| 1.1e-04
+   active rows: 82679 equalities, 43 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 2201 strongly and 3 weakly active
+     weakly active bound 0_vm[5546], w -8.1e-22
+     weakly active bound 0_vm[2600], w -4.7e-20
+     weakly active bound 0_vm[6168], w 2.9e-15
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 82722 of 82722 rows: LICQ holds
+   all active       rank 82722 of 82722 rows: LICQ holds
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 645: 0 negative, 4 near-flat (|λ| < 9.3e-05), 641 positive; λmin -1.125e-18, max|λ| 9.313e+01
+   all active       tangent dim 642: 0 negative, 4 near-flat (|λ| < 9.3e-05), 638 positive; λmin -9.893e-19, max|λ| 9.313e+01
+     λ = -1.125e-18  0_qg[1170] +0.500, 0_q[(10973, 7329, 7661)] +0.500, 0_q[(10973, 7661, 7329)] -0.500, 0_qg[1214] -0.500
+     λ = +9.433e-18  0_q[(15330, 8876, 1365)] +0.405, 0_q[(15329, 8876, 8157)] -0.405, 0_qg[1282] +0.405, 0_q[(15329, 8157, 8876)] +0.405
+     λ = +1.008e-17  0_q[(15308, 4610, 1546)] +0.405, 0_q[(15307, 4610, 9000)] -0.405, 0_q[(15308, 1546, 4610)] -0.405, 0_qg[245] -0.405
+     λ = +2.378e-17  0_q[(15299, 5714, 7639)] +0.503, 0_qg[919] +0.503, 0_q[(15299, 7639, 5714)] -0.497, 0_qg[1208] -0.497
+     λ = +1.547e-02  0_qg[1250] -0.408, 0_q[(5958, 7913, 960)] -0.408, 0_qg[887] +0.408, 0_q[(5957, 5481, 960)] +0.408
+     λ = +2.354e-02  0_qg[1377] +0.409, 0_q[(6186, 8872, 9222)] +0.409, 0_q[(6186, 9222, 8872)] -0.408, 0_qg[1359] -0.408
+=> no negative curvature; strict apart from 4 near-flat directions  (35 s)
+#### case9241_pegase__sad, point A3: polish LOCALLY_SOLVED, objective 6.3184916635e6
+mult_tol 1.0e-10
+== 85568 variables, 128984 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 3.8e-12 (relative), feasibility 2.6e-11, complementarity Inf
+2. crossover
+  crossover round 1: 82722 active rows, 2204 active bounds, 2 Newton steps, residual 1.8e-05; +0 −3
+  crossover round 2: 82722 active rows, 2203 active bounds, 9 Newton steps, residual 1.0e-12; +0 −1
+  crossover round 3: 82722 active rows, 2203 active bounds, 5 Newton steps, residual 8.9e-13; +0 −0
+   KKT residuals: stationarity 8.9e-13, feasibility 2.8e-12, complementarity 4.4e-09; max |Δx| 1.0e-04
+   active rows: 82679 equalities, 43 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 2200 strongly and 3 weakly active
+     weakly active bound 0_vm[5546], w -6.6e-21
+     weakly active bound 0_vm[2600], w -2.0e-19
+     weakly active bound 0_vm[6168], w -7.3e-14
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 82722 of 82722 rows: LICQ holds
+   all active       rank 82722 of 82722 rows: LICQ holds
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 646: 0 negative, 4 near-flat (|λ| < 9.3e-05), 642 positive; λmin -4.310e-17, max|λ| 9.313e+01
+   all active       tangent dim 643: 0 negative, 4 near-flat (|λ| < 9.3e-05), 639 positive; λmin -4.310e-17, max|λ| 9.313e+01
+     λ = -4.310e-17  0_q[(15308, 4610, 1546)] +0.409, 0_q[(15307, 4610, 9000)] -0.409, 0_q[(15308, 1546, 4610)] -0.408, 0_qg[245] -0.408
+     λ = -1.152e-18  0_qg[1170] +0.500, 0_q[(10973, 7329, 7661)] +0.500, 0_q[(10973, 7661, 7329)] -0.500, 0_qg[1214] -0.500
+     λ = +3.372e-17  0_q[(15330, 8876, 1365)] +0.405, 0_q[(15329, 8876, 8157)] -0.405, 0_qg[1282] +0.404, 0_q[(15329, 8157, 8876)] +0.404
+     λ = +3.377e-17  0_q[(15299, 5714, 7639)] +0.498, 0_qg[919] +0.498, 0_qg[1208] -0.492, 0_q[(15299, 7639, 5714)] -0.492
+     λ = +1.547e-02  0_q[(5958, 7913, 960)] +0.408, 0_qg[1250] +0.408, 0_qg[887] -0.408, 0_q[(5957, 5481, 960)] -0.408
+     λ = +2.354e-02  0_q[(6186, 8872, 9222)] -0.409, 0_qg[1377] -0.409, 0_q[(6186, 9222, 8872)] +0.408, 0_qg[1359] +0.408
+=> no negative curvature; strict apart from 4 near-flat directions  (36 s)
+#### case9241_pegase__sad, point A4: polish LOCALLY_SOLVED, objective 6.31847411e6
+mult_tol 1.0e-10
+== 85568 variables, 128984 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 4.5e-12 (relative), feasibility 3.0e-11, complementarity Inf
+2. crossover
+  crossover round 1: 82722 active rows, 2205 active bounds, 2 Newton steps, residual 1.8e-05; +0 −4
+  crossover round 2: 82722 active rows, 2204 active bounds, 7 Newton steps, residual 9.7e-13; +0 −1
+  crossover round 3: 82722 active rows, 2204 active bounds, 6 Newton steps, residual 9.8e-13; +0 −0
+   KKT residuals: stationarity 9.8e-13, feasibility 2.9e-12, complementarity 6.1e-09; max |Δx| 1.1e-04
+   active rows: 82679 equalities, 43 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 2201 strongly and 3 weakly active
+     weakly active bound 0_vm[5546], w -1.1e-21
+     weakly active bound 0_vm[2600], w -3.8e-20
+     weakly active bound 0_vm[6168], w 3.4e-14
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 82722 of 82722 rows: LICQ holds
+   all active       rank 82722 of 82722 rows: LICQ holds
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 645: 0 negative, 4 near-flat (|λ| < 9.3e-05), 641 positive; λmin -7.047e-19, max|λ| 9.313e+01
+   all active       tangent dim 642: 0 negative, 4 near-flat (|λ| < 9.3e-05), 638 positive; λmin -8.403e-19, max|λ| 9.313e+01
+     λ = -7.047e-19  0_q[(15307, 4610, 9000)] -0.409, 0_q[(15308, 4610, 1546)] +0.409, 0_qg[245] -0.408, 0_q[(15308, 1546, 4610)] -0.408
+     λ = -8.132e-20  0_qg[1170] -0.500, 0_q[(10973, 7329, 7661)] -0.500, 0_qg[1214] +0.500, 0_q[(10973, 7661, 7329)] +0.500
+     λ = +1.199e-17  0_q[(15299, 5714, 7639)] -0.503, 0_qg[919] -0.503, 0_qg[1208] +0.497, 0_q[(15299, 7639, 5714)] +0.497
+     λ = +1.481e-17  0_q[(15329, 8876, 8157)] -0.409, 0_q[(15330, 8876, 1365)] +0.409, 0_qg[1282] +0.408, 0_q[(15329, 8157, 8876)] +0.408
+     λ = +1.547e-02  0_qg[1250] -0.408, 0_q[(5958, 7913, 960)] -0.408, 0_qg[887] +0.408, 0_q[(5957, 5481, 960)] +0.408
+     λ = +2.354e-02  0_qg[1377] +0.409, 0_q[(6186, 8872, 9222)] +0.409, 0_q[(6186, 9222, 8872)] -0.408, 0_qg[1359] -0.408
+=> no negative curvature; strict apart from 4 near-flat directions  (31 s)
+#### case9241_pegase__sad, point A5: polish LOCALLY_SOLVED, objective 6.3184783858e6
+mult_tol 1.0e-10
+== 85568 variables, 128984 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 1.8e-12 (relative), feasibility 4.7e-12, complementarity Inf
+2. crossover
+  crossover round 1: 82722 active rows, 2205 active bounds, 2 Newton steps, residual 1.8e-05; +0 −4
+  crossover round 2: 82722 active rows, 2204 active bounds, 8 Newton steps, residual 7.2e-13; +0 −1
+  crossover round 3: 82722 active rows, 2204 active bounds, 5 Newton steps, residual 1.2e-12; +0 −0
+   KKT residuals: stationarity 1.2e-12, feasibility 3.0e-12, complementarity 5.5e-09; max |Δx| 6.7e-05
+   active rows: 82679 equalities, 43 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 2201 strongly and 3 weakly active
+     weakly active bound 0_vm[5546], w -6.0e-21
+     weakly active bound 0_vm[2600], w -2.2e-19
+     weakly active bound 0_vm[6168], w -3.4e-14
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 82722 of 82722 rows: LICQ holds
+   all active       rank 82722 of 82722 rows: LICQ holds
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 645: 0 negative, 4 near-flat (|λ| < 9.3e-05), 641 positive; λmin -3.952e-17, max|λ| 9.313e+01
+   all active       tangent dim 642: 0 negative, 4 near-flat (|λ| < 9.3e-05), 638 positive; λmin -3.952e-17, max|λ| 9.313e+01
+     λ = -3.952e-17  0_q[(15308, 4610, 1546)] +0.409, 0_q[(15307, 4610, 9000)] -0.409, 0_qg[245] -0.408, 0_q[(15308, 1546, 4610)] -0.408
+     λ = -1.138e-18  0_q[(15330, 8876, 1365)] -0.409, 0_q[(15329, 8876, 8157)] +0.409, 0_qg[1282] -0.408, 0_q[(15329, 8157, 8876)] -0.408
+     λ = +2.711e-20  0_qg[1170] -0.500, 0_q[(10973, 7329, 7661)] -0.500, 0_qg[1214] +0.500, 0_q[(10973, 7661, 7329)] +0.500
+     λ = +8.403e-17  0_qg[919] +0.503, 0_q[(15299, 5714, 7639)] +0.503, 0_q[(15299, 7639, 5714)] -0.497, 0_qg[1208] -0.497
+     λ = +1.547e-02  0_qg[1250] -0.408, 0_q[(5958, 7913, 960)] -0.408, 0_qg[887] +0.408, 0_q[(5957, 5481, 960)] +0.408
+     λ = +2.354e-02  0_q[(6186, 8872, 9222)] +0.409, 0_qg[1377] +0.409, 0_q[(6186, 9222, 8872)] -0.408, 0_qg[1359] -0.408
+=> no negative curvature; strict apart from 4 near-flat directions  (33 s)
+#### case9241_pegase__sad, point A6: polish LOCALLY_SOLVED, objective 6.3184864599e6
+mult_tol 1.0e-10
+== 85568 variables, 128984 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 3.7e-12 (relative), feasibility 3.1e-11, complementarity Inf
+2. crossover
+  crossover round 1: 82722 active rows, 2205 active bounds, 2 Newton steps, residual 1.8e-05; +0 −4
+  crossover round 2: 82722 active rows, 2204 active bounds, 9 Newton steps, residual 9.2e-13; +0 −1
+  crossover round 3: 82722 active rows, 2204 active bounds, 5 Newton steps, residual 9.5e-13; +0 −0
+   KKT residuals: stationarity 9.5e-13, feasibility 2.5e-12, complementarity 7.4e-09; max |Δx| 1.1e-04
+   active rows: 82679 equalities, 43 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 2201 strongly and 3 weakly active
+     weakly active bound 0_vm[5546], w -1.6e-21
+     weakly active bound 0_vm[2600], w -2.9e-11
+     weakly active bound 0_vm[6168], w -3.1e-14
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 82722 of 82722 rows: LICQ holds
+   all active       rank 82722 of 82722 rows: LICQ holds
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 645: 0 negative, 4 near-flat (|λ| < 9.3e-05), 641 positive; λmin -1.962e-17, max|λ| 9.313e+01
+   all active       tangent dim 642: 0 negative, 4 near-flat (|λ| < 9.3e-05), 638 positive; λmin -1.975e-17, max|λ| 9.313e+01
+     λ = -1.962e-17  0_q[(15329, 8876, 8157)] +0.409, 0_q[(15330, 8876, 1365)] -0.409, 0_qg[1282] -0.408, 0_q[(15329, 8157, 8876)] -0.408
+     λ = -1.006e-17  0_qg[245] +0.409, 0_q[(15308, 1546, 4610)] +0.409, 0_qg[1402] -0.408, 0_q[(15307, 9000, 4610)] -0.408
+     λ = -1.233e-18  0_qg[1170] +0.500, 0_q[(10973, 7329, 7661)] +0.500, 0_q[(10973, 7661, 7329)] -0.500, 0_qg[1214] -0.500
+     λ = +4.982e-17  0_q[(15299, 5714, 7639)] -0.503, 0_qg[919] -0.503, 0_q[(15299, 7639, 5714)] +0.497, 0_qg[1208] +0.497
+     λ = +1.547e-02  0_qg[1250] -0.408, 0_q[(5958, 7913, 960)] -0.408, 0_q[(5957, 5481, 960)] +0.408, 0_qg[887] +0.408
+     λ = +2.354e-02  0_qg[1377] +0.409, 0_q[(6186, 8872, 9222)] +0.409, 0_q[(6186, 9222, 8872)] -0.408, 0_q[(6185, 8721, 9222)] -0.408
+=> no negative curvature; strict apart from 4 near-flat directions  (33 s)
+#### case9241_pegase__sad, point A7: polish LOCALLY_SOLVED, objective 6.3184869853e6
+mult_tol 1.0e-10
+== 85568 variables, 128984 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 3.6e-12 (relative), feasibility 3.0e-11, complementarity Inf
+2. crossover
+  crossover round 1: 82722 active rows, 2205 active bounds, 2 Newton steps, residual 1.8e-05; +0 −4
+  crossover round 2: 82722 active rows, 2204 active bounds, 7 Newton steps, residual 9.1e-13; +0 −1
+  crossover round 3: 82722 active rows, 2204 active bounds, 6 Newton steps, residual 7.5e-13; +0 −0
+   KKT residuals: stationarity 7.5e-13, feasibility 2.7e-12, complementarity 7.7e-09; max |Δx| 1.1e-04
+   active rows: 82679 equalities, 43 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 2201 strongly and 3 weakly active
+     weakly active bound 0_vm[5546], w -6.3e-18
+     weakly active bound 0_vm[2600], w -1.2e-10
+     weakly active bound 0_vm[6168], w 3.3e-12
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 82722 of 82722 rows: LICQ holds
+   all active       rank 82722 of 82722 rows: LICQ holds
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 645: 0 negative, 4 near-flat (|λ| < 9.3e-05), 641 positive; λmin -1.234e-15, max|λ| 9.313e+01
+   all active       tangent dim 642: 0 negative, 4 near-flat (|λ| < 9.3e-05), 638 positive; λmin -1.234e-15, max|λ| 9.313e+01
+     λ = -1.234e-15  0_qg[245] +0.409, 0_q[(15308, 1546, 4610)] +0.409, 0_qg[1402] -0.408, 0_q[(15307, 9000, 4610)] -0.408
+     λ = -7.475e-16  0_qg[919] -0.503, 0_q[(15299, 5714, 7639)] -0.503, 0_q[(15299, 7639, 5714)] +0.497, 0_qg[1208] +0.497
+     λ = -4.284e-16  0_q[(15329, 8876, 8157)] +0.409, 0_q[(15330, 8876, 1365)] -0.409, 0_qg[1282] -0.408, 0_q[(15329, 8157, 8876)] -0.408
+     λ = -6.017e-17  0_qg[1170] +0.500, 0_q[(10973, 7329, 7661)] +0.500, 0_qg[1214] -0.500, 0_q[(10973, 7661, 7329)] -0.500
+     λ = +1.547e-02  0_qg[1250] -0.408, 0_q[(5958, 7913, 960)] -0.408, 0_qg[887] +0.408, 0_q[(5957, 5481, 960)] +0.408
+     λ = +2.354e-02  0_qg[1377] +0.409, 0_q[(6186, 8872, 9222)] +0.409, 0_q[(6186, 9222, 8872)] -0.408, 0_qg[1359] -0.408
+=> no negative curvature; strict apart from 4 near-flat directions  (30 s)
+summary case9241_pegase__sad A: LICQ holds, 0 negative, 4 flat (mult_tol 1.0e-10): no negative curvature; strict apart from 4 near-flat directions
+summary case9241_pegase__sad A1: LICQ holds, 0 negative, 4 flat (mult_tol 1.0e-10): no negative curvature; strict apart from 4 near-flat directions
+summary case9241_pegase__sad A2: LICQ holds, 0 negative, 4 flat (mult_tol 1.0e-10): no negative curvature; strict apart from 4 near-flat directions
+summary case9241_pegase__sad A3: LICQ holds, 0 negative, 4 flat (mult_tol 1.0e-10): no negative curvature; strict apart from 4 near-flat directions
+summary case9241_pegase__sad A4: LICQ holds, 0 negative, 4 flat (mult_tol 1.0e-10): no negative curvature; strict apart from 4 near-flat directions
+summary case9241_pegase__sad A5: LICQ holds, 0 negative, 4 flat (mult_tol 1.0e-10): no negative curvature; strict apart from 4 near-flat directions
+summary case9241_pegase__sad A6: LICQ holds, 0 negative, 4 flat (mult_tol 1.0e-10): no negative curvature; strict apart from 4 near-flat directions
+summary case9241_pegase__sad A7: LICQ holds, 0 negative, 4 flat (mult_tol 1.0e-10): no negative curvature; strict apart from 4 near-flat directions

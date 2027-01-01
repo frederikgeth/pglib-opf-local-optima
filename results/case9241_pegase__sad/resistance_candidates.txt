@@ -1,0 +1,20 @@
+case9241_pegase__sad, candidates: 75 branches with r < 0, of which 10 candidates; r set to 0 on 10
+  branch 15302 (7922-6129), r = -0.002742 pu, feeds generators at 6129
+  branch 15303 (7922-2956), r = -0.00268 pu, feeds generators at 2956
+  branch 15304 (7922-6874), r = -0.00304 pu, feeds generators at 6874
+  branch 15305 (7197-5398), r = -0.003927 pu, feeds generators at 5398
+  branch 15306 (7197-6249), r = -0.00401 pu, feeds generators at 6249
+  branch 15309 (7359-9167), r = -0.000111 pu, feeds generators at 9167
+  branch 15312 (7359-4398), r = -0.000118 pu, feeds generators at 4398
+  branch 15315 (4836-4994), r = -0.003927 pu, feeds generators at 4994
+  branch 15346 (4147-3284), r = -0.000388 pu, feeds generators at 3284
+  branch 15347 (2332-5059), r = -0.000402 pu, feeds generators at 5059
+  from A                                        LOCALLY_SOLVED         objective 6319127.8113
+  from A1                                       LOCALLY_SOLVED         objective 6319127.8113
+  from A2                                       LOCALLY_SOLVED         objective 6319127.8113
+  from A3                                       LOCALLY_SOLVED         objective 6319127.8113
+  from A4                                       LOCALLY_SOLVED         objective 6319127.8113
+  from A5                                       LOCALLY_SOLVED         objective 6319127.8113
+  from A6                                       LOCALLY_SOLVED         objective 6319127.8113
+  from A7                                       LOCALLY_SOLVED         objective 6319127.8113
+case9241_pegase__sad, candidates: 8 starts, 8 solved, 1 different end points (more than 1e-3 pu apart in some voltage)
