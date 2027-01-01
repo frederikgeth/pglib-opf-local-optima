@@ -1,0 +1,23 @@
+case13659_pegase__sad, candidates: 78 branches with r < 0, of which 13 candidates; r set to 0 on 13
+  branch 13799 (2042-10452), r = -0.02733 pu, feeds generators at 10452
+  branch 13800 (2042-5116), r = -0.01665 pu, feeds generators at 5116
+  branch 13803 (2042-10891), r = -0.02145 pu, feeds generators at 10891
+  branch 15363 (11639-8959), r = -0.002742 pu, feeds generators at 480, 481, 482, 483
+  branch 15364 (11639-13350), r = -0.00268 pu, feeds generators at 12137, 12138, 12139, 12140
+  branch 15365 (11639-10040), r = -0.00304 pu, feeds generators at 12133, 12134, 12135, 12136
+  branch 15366 (10548-7864), r = -0.003927 pu, feeds generators at 5089, 5090, 12131, 12132
+  branch 15367 (10548-21), r = -0.00401 pu, feeds generators at 5085, 5086, 5091, 5092
+  branch 15370 (10793-2588), r = -0.000111 pu, feeds generators at 4454, 4456, 4457
+  branch 15373 (10793-6461), r = -0.000118 pu, feeds generators at 4451, 4453, 4461, 7183, 7200
+  branch 15376 (7092-7308), r = -0.003927 pu, feeds generators at 4053, 4054, 4056, 11345
+  branch 15407 (9642-4794), r = -0.000388 pu, feeds generators at 2514, 2515, 2516
+  branch 15408 (3331-7406), r = -0.000402 pu, feeds generators at 2190, 2513, 9137
+  from A                                        LOCALLY_SOLVED         objective 9042964.1512
+  from A1                                       LOCALLY_SOLVED         objective 9042964.1512
+  from A2                                       LOCALLY_SOLVED         objective 9042964.1512
+  from A3                                       LOCALLY_SOLVED         objective 9043012.9892
+  from A4                                       LOCALLY_SOLVED         objective 9042964.1512
+  from A5                                       LOCALLY_SOLVED         objective 9043012.9892
+  from A6                                       LOCALLY_SOLVED         objective 9042964.1512
+  from A7                                       LOCALLY_SOLVED         objective 9042964.1512
+case13659_pegase__sad, candidates: 8 starts, 8 solved, 2 different end points (more than 1e-3 pu apart in some voltage)

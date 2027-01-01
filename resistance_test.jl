@@ -1,6 +1,6 @@
 # Do negative branch resistances hold the switches of an instance? Set r = 0 on some branches and re-solve from every point.
 #
-#   julia --project=. resistance_test.jl INSTANCE MODE [POINT ...]      MODE = none | candidates | others | all | list
+#   julia --project=. resistance_test.jl INSTANCE MODE [--tight] [POINT ...]      MODE = none | candidates | others | all | list
 #   A POINT can also be a .m or .m.gz file in the format of points/. Without points: all published ones.
 #
 # With r < 0, more current means more active power out of the branch, so a generator that feeds the network through one such branch gains from
@@ -10,11 +10,13 @@
 #   others      r = 0 on all other branches with r < 0 (control)
 #   all         r = 0 on every branch with r < 0
 #   list        no solve: total reactive output (Mvar) of the generators behind each candidate, at each point
+# --tight re-solves with the polish options (barrier parameter 1e-6 instead of 1e-4). Use it for switches with a small barrier, which the looser solve leaves by itself.
 # If the points end in one solution with `candidates` and stay different with the controls, those resistances hold the switches.
 # The starts are known points: ending together does not show that the changed problem has one optimum.
 include(joinpath(@__DIR__, "src", "common.jl"))
+const TIGHT = "--tight" in ARGS; filter!(!=("--tight"), ARGS)
 const MODE = ARGS[2]; MODE in ("none", "candidates", "others", "all", "list") || error("MODE is none, candidates, others, all or list")
-const RESOLVE = ["tol" => 1e-8, "mu_init" => 1e-4, "bound_push" => 1e-8, "bound_frac" => 1e-8]
+const RESOLVE = TIGHT ? POLISH : ["tol" => 1e-8, "mu_init" => 1e-4, "bound_push" => 1e-8, "bound_frac" => 1e-8]
 
 "Reactive output behind each candidate branch, per point. A switch shows as two separate values."
 function list(inst, names)

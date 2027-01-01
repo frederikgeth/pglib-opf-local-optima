@@ -1,0 +1,31 @@
+case13659_pegase: 6 points, 6 different solutions
+  5 switches with 2, 2, 2, 2, 2 states; 32 combinations, 6 seen
+  merged: 13 pairs of limits always change together
+
+  switch 1: gen@5085, gen@5086, gen@5091, gen@5092, gen@6194
+    state 1  ....U                     4 solutions   reference
+    state 2  LLLL.                     2 solutions   +7.00 $/h
+
+  switch 2: gen@4053, gen@4054, gen@4056, gen@11345
+    state 1  ....                      5 solutions   reference
+    state 2  LLLL                      1 solutions   +7.58 $/h
+
+  switch 3: gen@5089, gen@5090, gen@12131, gen@12132
+    state 1  LLLL                      4 solutions   reference
+    state 2  UUU.                      2 solutions   +17.58 $/h
+
+  switch 4: gen@12133, gen@12134, gen@12135, gen@12136
+    state 1  LLLL                      5 solutions   reference
+    state 2  ....                      1 solutions   +3.74 $/h
+
+  switch 5: gen@6910
+    state 1  .                         5 solutions   reference
+    state 2  L                         1 solutions   +14.68 $/h
+
+  solution (first point with it)                       cost  above cheapest  states  model  left out
+  A                                                    8948049.0559     0.0000   1,1,1,1,1  0.000  -
+  A3                                                   8948052.7952     3.7393   1,1,1,2,1  0.000  -
+  A5                                                   8948056.0544     6.9985   2,1,1,1,1  0.000  -
+  A4                                                   8948056.6376     7.5817   1,2,1,1,1  0.000  -
+  A1                                                   8948073.6322    24.5763   2,1,2,1,1  0.000  -
+  A2                                                   8948081.3182    32.2623   1,1,2,1,2  0.000  -

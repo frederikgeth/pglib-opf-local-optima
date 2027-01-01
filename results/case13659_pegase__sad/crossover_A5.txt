@@ -1,0 +1,35 @@
+
+#### case13659_pegase__sad, point A5: polish LOCALLY_SOLVED, objective 9.0422478682e6
+mult_tol 1.0e-8
+== 117370 variables, 168746 constraints (min)
+1. point from JuMP (LOCALLY_SOLVED)
+   KKT residuals: stationarity 1.9e-12 (relative), feasibility 4.2e-10, complementarity Inf
+2. crossover
+  crossover round 1: 109364 active rows, 6213 active bounds, 1 Newton steps, residual 1.9e-04; +0 −4
+  crossover round 2: 109364 active rows, 6211 active bounds, 3 Newton steps, residual 2.6e-06; +0 −2
+  crossover round 3: 109364 active rows, 6210 active bounds, 4 Newton steps, residual 6.4e-13; +0 −1
+  crossover round 4: 109364 active rows, 6210 active bounds, 4 Newton steps, residual 8.5e-13; +0 −0
+   KKT residuals: stationarity 8.5e-13, feasibility 2.6e-12, complementarity 3.8e-09; max |Δx| 1.6e-05
+   active rows: 109187 equalities, 177 strongly and 0 weakly active inequalities
+   active bounds: 0 fixed, 6210 strongly and 0 weakly active
+3. LICQ (active bounds eliminated, rows scaled)
+   strongly active  rank 109361 of 109364 rows: LICQ FAILS
+     dependent: row 118738: 0_q[(19175, 4535, 6181)] - (((4.798505188670745 0_vm[4535]²) - 4.67713
+     dependent: row 121566: 0_q[(19172, 433, 6181)] - (((4.798505188670745 0_vm[433]²) - 4.6771381
+     dependent: row 129642: 0_q[(19174, 12709, 6181)] - (((4.798505188670745 0_vm[12709]²) - 4.677
+   all active       rank 109361 of 109364 rows: LICQ FAILS
+     dependent: row 118738: 0_q[(19175, 4535, 6181)] - (((4.798505188670745 0_vm[4535]²) - 4.67713
+     dependent: row 121566: 0_q[(19172, 433, 6181)] - (((4.798505188670745 0_vm[433]²) - 4.6771381
+     dependent: row 129642: 0_q[(19174, 12709, 6181)] - (((4.798505188670745 0_vm[12709]²) - 4.677
+4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)
+   strongly active  tangent dim 1799: 0 negative, 153 near-flat (|λ| < 6.0e-05), 1646 positive; λmin -3.900e-15, max|λ| 6.023e+01
+   all active       tangent dim 1799: 0 negative, 153 near-flat (|λ| < 6.0e-05), 1646 positive; λmin -3.394e-15, max|λ| 6.023e+01
+     λ = -3.900e-15  0_q[(20387, 1056, 9110)] -0.467, 0_q[(20387, 9110, 1056)] +0.457, 0_qg[2664] +0.457, 0_q[(20386, 1056, 10994)] +0.250
+     λ = -3.402e-15  0_q[(19847, 13458, 8933)] +0.486, 0_q[(19847, 8933, 13458)] -0.459, 0_qg[2614] -0.459, 0_vm[8933] -0.323
+     λ = -3.195e-15  0_vm[10650] -0.399, 0_vm[7243] +0.399, 0_q[(20358, 8738, 7243)] -0.339, 0_q[(20360, 8738, 10650)] +0.339
+     λ = -2.824e-15  0_q[(20181, 1942, 9995)] +0.502, 0_qg[2935] -0.488, 0_q[(20181, 9995, 1942)] -0.488, 0_q[(20183, 1942, 7329)] -0.232
+     λ = -1.979e-15  0_q[(20393, 11432, 2816)] -0.501, 0_qg[756] +0.482, 0_q[(20393, 2816, 11432)] +0.482, 0_vm[2816] +0.291
+     λ = -1.739e-15  0_q[(20189, 6270, 3686)] +0.429, 0_qg[1015] -0.423, 0_q[(20189, 3686, 6270)] -0.423, 0_q[(20187, 6270, 10057)] -0.290
+=> no negative curvature; strict apart from 153 near-flat directions (LICQ fails: the multiplier is not unique, this one is MadNLP's/the input's)  (42 s)
+
+summary case13659_pegase__sad A5: LICQ fails by 3, 0 negative, 153 flat (mult_tol 1.0e-8): no negative curvature; strict apart from 153 near-flat directions (LICQ fails: the multiplier is not unique, this one is MadNLP's/the input's)
