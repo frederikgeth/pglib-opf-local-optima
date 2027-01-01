@@ -121,7 +121,7 @@ The checks:
 3. **Restart.** Ipopt is warm-started from the point twice: with polish options (`tol` 1e-9, `mu_init` 1e-6,
    `bound_push` and `bound_frac` 1e-8) and with default options, both with `bound_relax_factor` 0. Ipopt "stays" if it returns the same objective
    to 1e-8 relative. A change between 1e-8 and 1e-7 is reported as drift, because two levels can be that close; compare the states
-   with `states.jl` then. The smallest gap between two published points of an instance is 1.5e-7 (A2 and A3 of case9241_pegase__sad).
+   with `states.jl` then. The smallest gap between two published points of an instance is 8.0e-8 (A4 and A5 of case9241_pegase).
    The limit was 1e-7 when the files in `results/` were written. Every polish restart there is within 1e-11, so no pass changes. Under the new
    limit, the default restart of case30000_goc B (5.8e-8) reads "drifts"; those of case30000_goc C and case30000_goc__sad B still go
    to D and C, to within 1e-7.
