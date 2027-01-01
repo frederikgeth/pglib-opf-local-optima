@@ -1,0 +1,21 @@
+case13659_pegase: reactive output (Mvar) of the generators behind each candidate branch
+  branch 13799  r = -0.027330 pu, range   -20.0 to   20.0, generators at 10452
+  branch 13800  r = -0.016650 pu, range   -20.0 to   30.0, generators at 5116
+  branch 13803  r = -0.021450 pu, range   -20.0 to   30.0, generators at 10891
+  branch 15363  r = -0.002742 pu, range   -80.0 to  240.0, generators at 480, 481, 482, 483
+  branch 15364  r = -0.002680 pu, range   -80.0 to  240.0, generators at 12137, 12138, 12139, 12140
+  branch 15365  r = -0.003040 pu, range   -80.0 to  240.0, generators at 12133, 12134, 12135, 12136
+  branch 15366  r = -0.003927 pu, range   -80.0 to  240.0, generators at 5089, 5090, 12131, 12132
+  branch 15367  r = -0.004010 pu, range   -80.0 to  240.0, generators at 5085, 5086, 5091, 5092
+  branch 15370  r = -0.000111 pu, range   -30.0 to  120.0, generators at 4454, 4456, 4457
+  branch 15373  r = -0.000118 pu, range   -50.0 to  200.0, generators at 4451, 4453, 4461, 7183, 7200
+  branch 15376  r = -0.003927 pu, range   -80.0 to  240.0, generators at 4053, 4054, 4056, 11345
+  branch 15407  r = -0.000388 pu, range   -30.0 to  120.0, generators at 2514, 2515, 2516
+  branch 15408  r = -0.000402 pu, range   -30.0 to  120.0, generators at 2190, 2513, 9137
+  point                                        13799   13800   13803   15363   15364   15365   15366   15367   15370   15373   15376   15407   15408
+  A                                            -20.0   -20.0   -20.0   -80.0   -80.0   -80.0   -80.0   201.7    23.7    53.5   106.8    46.6    46.7
+  A1                                           -20.0   -20.0   -20.0   -80.0   -80.0   -80.0   233.3   -80.0    23.6    53.5   106.7    46.6    46.7
+  A2                                           -20.0   -20.0   -20.0   -80.0   -80.0   -80.0   230.3   152.5    23.7    53.5   106.7    46.6    46.7
+  A3                                           -20.0   -20.0   -20.0   -80.0   -80.0    22.9   -80.0   201.7    23.7    53.5   106.8    46.6    46.7
+  A4                                           -20.0   -20.0   -20.0   -80.0   -80.0   -80.0   -80.0   201.0    24.8    54.9   -80.0    47.5    47.6
+  A5                                           -20.0   -20.0   -20.0   -80.0   -80.0   -80.0   -80.0   -80.0    23.7    53.5   106.7    46.6    46.7

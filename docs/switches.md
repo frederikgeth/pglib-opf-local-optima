@@ -37,6 +37,9 @@ fails. There some values lie inside the reactive range, and the costs follow fro
 single generators with values at their limits, as here. In one trial on case13659_pegase__api, whose plants have values inside their range, it reached the right point (A5) but
 hit its iteration limit on the way and did not recognise the point.
 
+On [case13659_pegase and case13659_pegase__sad](case13659_pegase.md) every combination holds as well, 16 and 32, but not every switch has two states: two branches that share a bus have four states together. Our search had found
+12 solutions on each, and every combination of the states it knew was among them. Setting each branch directly then gave three more states. So a complete list of combinations does not show that the list of states is complete.
+
 ## Does it predict?
 
 We searched nine instances (the base, `__api` and `__sad` variants of case8387_pegase, case9241_pegase and case13659_pegase) and fitted one
@@ -94,6 +97,10 @@ collapse when it is removed at the generators, and should not when it is removed
 | case8387_pegase__api, the cheapest solution and its seven neighbours | 8 | 8 | 8 (65) | **1** (10) | 1 (75) |
 | case9241_pegase, the nine published points | 9 | 9 | 9 (65) | **1** (10) | 1 (75) |
 | case9241_pegase__sad, the eight published points | 8 | 8 | 8 (65) | **1** (10) | 1 (75) |
+| case13659_pegase, the six published points | 6 | 5 * | 5 * (65) | **1** (13) | 1 (78) |
+| case13659_pegase__sad, the eight published points | 8 | 7 * | 7 * (65) | **2** (13) | 2 (78) |
+
+\* One switch has a barrier of only 0.06 $/h, and the re-solve leaves it by itself. With `--tight` it stays, and is lost only with r = 0 at the generators (`resistance_tight_*.txt`).
 
 The outputs are `results/<instance>/resistance_*.txt`. The same test in our search code:
 
@@ -107,7 +114,7 @@ The outputs are `results/<instance>/resistance_*.txt`. The same test in our sear
 What this does not show:
 
 - The starts are known points. Ending together does not prove that the changed problem has one optimum.
-- The other variants, case9241_pegase__api and case13659_pegase, and the instances from other sources (RTE, EPIGRIDS, GOC), were not tested.
-- On case13659_pegase__sad one difference of about 49 $/h remains when all negative resistances are zero. There two generators exchange active power (1,105 and 500 MW,
-  or 500 and 1,059 MW). We do not know why an even split is not better.
+- The other variant, case9241_pegase__api, and the instances from other sources (RTE, EPIGRIDS, GOC), were not tested.
+- On case13659_pegase__sad two solutions remain, 49 $/h apart, when all negative resistances are zero. There two generators exchange active power (1,105 and 500 MW,
+  or 500 and 1,059 MW). So negative resistance is not the only cause. [case13659_pegase.md](case13659_pegase.md#a-switch-without-negative-resistance) gives the likely one, a surplus of reactive power.
 - We have not searched the literature for earlier descriptions of this effect.

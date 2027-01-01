@@ -1,0 +1,10 @@
+case13659_pegase__sad, others: 78 branches with r < 0, of which 13 candidates; r set to 0 on 65
+  from A                                        LOCALLY_SOLVED         objective 9042366.2143
+  from A1                                       LOCALLY_SOLVED         objective 9042389.1307
+  from A2                                       LOCALLY_SOLVED         objective 9042392.1051
+  from A3                                       LOCALLY_SOLVED         objective 9042438.2668
+  from A4                                       LOCALLY_SOLVED         objective 9042366.2143
+  from A5                                       LOCALLY_SOLVED         objective 9042415.3901
+  from A6                                       LOCALLY_SOLVED         objective 9042372.5139
+  from A7                                       LOCALLY_SOLVED         objective 9042382.6746
+case13659_pegase__sad, others: 8 starts, 8 solved, 7 different end points (more than 1e-3 pu apart in some voltage)

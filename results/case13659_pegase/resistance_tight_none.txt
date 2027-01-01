@@ -1,0 +1,5 @@
+case13659_pegase, none: 78 branches with r < 0, of which 13 candidates; r set to 0 on 0
+  from A                                        LOCALLY_SOLVED         objective 8948049.0559
+  from A3                                       LOCALLY_SOLVED         objective 8948052.7952
+  from b_LLHHM1.m.gz                            LOCALLY_SOLVED         objective 8948050.7128
+case13659_pegase, none: 3 starts, 3 solved, 3 different end points (more than 1e-3 pu apart in some voltage)
