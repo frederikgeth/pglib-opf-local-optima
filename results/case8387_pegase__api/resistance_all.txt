@@ -1,0 +1,10 @@
+case8387_pegase__api, all: 75 branches with r < 0, of which 10 candidates; r set to 0 on 75
+  from __api_0110001.m.gz                       LOCALLY_SOLVED         objective 5243656.8803
+  from __api_1110001.m.gz                       LOCALLY_SOLVED         objective 5243656.8803
+  from __api_0010001.m.gz                       LOCALLY_SOLVED         objective 5243656.8803
+  from __api_0100001.m.gz                       LOCALLY_SOLVED         objective 5243656.8803
+  from __api_0111001.m.gz                       LOCALLY_SOLVED         objective 5243656.8803
+  from __api_0110101.m.gz                       LOCALLY_SOLVED         objective 5243656.8803
+  from __api_0110011.m.gz                       LOCALLY_SOLVED         objective 5243656.8803
+  from __api_0110000.m.gz                       LOCALLY_SOLVED         objective 5243656.8803
+case8387_pegase__api, all: 8 starts, 8 solved, 1 different end points (more than 1e-3 pu apart in some voltage)

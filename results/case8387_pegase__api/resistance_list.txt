@@ -1,0 +1,20 @@
+case8387_pegase__api: reactive output (Mvar) of the generators behind each candidate branch
+  branch 14018  r = -0.002742 pu, range  -253.0 to  253.0, generators at 5561
+  branch 14019  r = -0.002680 pu, range  -112.0 to  172.5, generators at 2685
+  branch 14020  r = -0.003040 pu, range  -115.0 to  172.4, generators at 6236
+  branch 14021  r = -0.003927 pu, range  -205.0 to  205.0, generators at 4902
+  branch 14022  r = -0.004010 pu, range  -417.0 to  417.0, generators at 5671
+  branch 14025  r = -0.000111 pu, range  -149.0 to  149.0, generators at 8318
+  branch 14028  r = -0.000118 pu, range  -239.0 to  239.0, generators at 4005
+  branch 14031  r = -0.003927 pu, range  -258.0 to  258.0, generators at 4543
+  branch 14062  r = -0.000388 pu, range  -129.0 to  129.0, generators at 2985
+  branch 14063  r = -0.000402 pu, range   -96.0 to   96.0, generators at 4602
+  point                                        14018   14019   14020   14021   14022   14025   14028   14031   14062   14063
+  A                                           -111.5   172.5   172.4   205.0    16.0  -149.0     8.4   258.0  -129.0    96.0
+  Aprime                                      -111.5   172.5   172.4  -205.0    18.5  -149.0     8.4  -258.0  -129.0    96.0
+  A1                                          -111.5   172.5   172.4  -205.0    18.5  -149.0     8.4  -258.0   129.0   -96.0
+  A2                                          -111.5   172.5   172.4   205.0    16.0  -149.0     8.4  -258.0  -129.0    96.0
+  A3                                          -111.5   172.5   172.4  -205.0    18.5  -149.0     8.4   258.0   129.0   -96.0
+  A4                                           149.1   172.5   172.4  -205.0    18.5  -149.0     8.4  -258.0  -129.0    96.0
+  A5                                          -111.4  -112.0   172.4  -205.0    18.5  -149.0     8.4  -258.0  -129.0    96.0
+  A6                                          -111.4   172.5  -115.0  -205.0    18.5  -149.0     8.4  -258.0  -129.0    96.0
