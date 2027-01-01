@@ -1,6 +1,6 @@
 # pglib-opf-local-optima
 
-Further AC-OPF solutions in 14 unmodified PGLib-OPF v23.07 cases, with solution files you can check yourself.
+Further AC-OPF solutions in 15 unmodified PGLib-OPF v23.07 cases, with solution files you can check yourself.
 
 The points and checks 1 to 4 are described in F. Geth, F. Pacaud and S. Mhanna, "Multiple local optima in eight
 unmodified PGLib-OPF benchmark cases", [arXiv:2612.39036](https://arxiv.org/abs/2612.39036); see [Citation](#citation).
@@ -57,7 +57,7 @@ Also added on 25 Dec 2026, as `.json.gz` and `.m.gz` files only: 27 points on PE
 - Most were found by cost-perturbed starts with POUNCE v0.24.1, on a polar or a scaled current-voltage model; the others by
   restarting Ipopt from another level or from the other variant's points. The `source` field of each `.json.gz` file says which.
   A1 of case9241_pegase__sad was reached from a point of case9241_pegase at 6,243,096.21, a level Francois Pacaud had found
-  before; that instance is not included here.
+  before. That instance was added on 1 Jan 2027, and the level is its A1.
 
 Added on 1 Jan 2027, as `.json.gz` and `.m.gz` files only: nine more points on case13659_pegase__api, **A4** to **A12**, numbered by cost.
 - **A4** is 9,385,563.31, the cheapest point known: 267.53 $/h below A and 148.14 $/h below Aprime. It reads 9.3856e+06 at PGLib's five digits,
@@ -67,9 +67,16 @@ Added on 1 Jan 2027, as `.json.gz` and `.m.gz` files only: nine more points on c
 - [docs/case13659_pegase__api.md](docs/case13659_pegase__api.md) has the switches, all 31 solutions, the barriers, how each point was found, and
   how to rebuild it with Ipopt alone.
 
+Also added on 1 Jan 2027: case9241_pegase, with **A** and **A1** to **A8**, as `.json.gz` and `.m.gz` files only.
+- Francois Pacaud found four of these levels first (A1, A5, A6, A8) and proposed that they are combinations of independent two-way switches.
+- There are seven switches, and **all 128 combinations are solutions**. A is the cheapest of them. One switch changes the cost by only 0.01 to 0.03 $/h.
+- `set_switches.jl` builds any combination from a known point with Ipopt alone, in a few minutes. The nine points here are A, one for each of the six larger switches, and the
+  two other levels Francois Pacaud found.
+- [docs/case9241_pegase.md](docs/case9241_pegase.md) has the switches, the barriers, and how each point was found.
+
 Every point is feasible and stationary (a KKT point) for PowerModels.jl's `ACPPowerModel` OPF on the unmodified
 library file, to Ipopt's tolerance and with no bound relaxation (`bound_relax_factor` 0). The second-order necessary condition for a local minimum holds to rounding
-at 68 of the 70 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
+at 77 of the 79 points and is inconclusive at two; see [What the checks establish](#what-the-checks-establish).
 No point is an isolated minimum: each lies on a set of equal-cost solutions.
 
 | Instance | Buses | A ($/h) | B ($/h) | Gap | Further points |
@@ -80,6 +87,7 @@ No point is an isolated minimum: each lies on a set of equal-cost solutions.
 | case8387_pegase | 8,387 | 2,771,392.34 | | | A1 2,771,398.36; A2 2,771,399.98; A3 2,771,406.79; A4 2,771,410.29 |
 | case8387_pegase__api | 8,387 | 5,242,834.94 | | | Aprime 5,242,795.20 (below A); A1 5,242,796.05; A2 5,242,803.19; A3 5,242,827.67 |
 | case8387_pegase__sad | 8,387 | 2,803,852.54 | | | A1 2,803,858.94; A2 2,803,860.19; A3 2,803,866.94; A4 2,803,870.44 |
+| case9241_pegase | 9,241 | 6,243,091.99 | | | A1 6,243,096.21; A2 6,243,097.36; A3 6,243,101.46; A4 6,243,106.88; A5 6,243,107.38; A6 6,243,114.58; A7 6,243,116.45; A8 6,243,129.98 |
 | case9241_pegase__sad | 9,241 | 6,318,468.57 | | | A1 6,318,472.91; A2 6,318,490.71; A3 6,318,491.66 |
 | case13659_pegase | 13,659 | 8,948,049.06 | | | A1 8,948,073.63; A2 8,948,081.32 |
 | case13659_pegase__api | 13,659 | 9,385,830.84 | | | Aprime 9,385,711.45 (below A); A1 9,385,861.25; A2 9,385,980.63; A3 9,385,719.23; below A: A4 9,385,563.31; A5 9,385,581.61; A6 9,385,589.44; A7 9,385,692.37; A8 9,385,730.95; A9 9,385,742.55; A10 9,385,817.33; above A: A11 9,385,833.44; A12 9,385,903.63 |
@@ -151,7 +159,7 @@ Both also accept a `.m.gz` file, to compare a new point with the published ones.
 
 ## What the checks establish
 
-All 70 points pass checks 1-3: the data match, the largest constraint violation is at most 3.2e-9, and the point
+All 79 points pass checks 1-3: the data match, the largest constraint violation is at most 3.2e-9, and the point
 is stationary under the polish restart. Check 4 and the default restart differ by point (from `results/`):
 
 | Instance | Point | LICQ | Second-order necessary condition | Near-zero eigenvalues left after removing exact symmetries | Default restart |
@@ -186,6 +194,15 @@ is stationary under the polish restart. Check 4 and the default restart differ b
 | case8387_pegase__sad | A2 | fails | holds | 6 | stays |
 | case8387_pegase__sad | A3 | fails | holds | 6 | stays |
 | case8387_pegase__sad | A4 | fails | holds | 6 | stays |
+| case9241_pegase | A | fails | holds | 9 | stays |
+| case9241_pegase | A1 | fails | holds | 9 | moves to A |
+| case9241_pegase | A2 | fails | holds | 9 | moves to A |
+| case9241_pegase | A3 | fails | holds | 9 | moves to A |
+| case9241_pegase | A4 | fails | holds | 9 | moves to A |
+| case9241_pegase | A5 | fails | holds | 9 | moves to A |
+| case9241_pegase | A6 | fails | holds | 9 | moves to A |
+| case9241_pegase | A7 | fails | holds | 9 | moves to A1 |
+| case9241_pegase | A8 | fails | holds | 9 | moves to A |
 | case9241_pegase__sad | A | fails | holds | 5 | stays |
 | case9241_pegase__sad | A1 | fails | holds | 5 | moves to A |
 | case9241_pegase__sad | A2 | fails | holds | 5 | moves to A |
@@ -245,7 +262,8 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   with `tol` 1e-8 it ends `LOCALLY_SOLVED` at an objective 3e-10 higher. A of case20758_epigrids__api also ends
   `ALMOST_LOCALLY_SOLVED` under `polish.jl` and the polish restart. Both files hold the `tol` 1e-9 result, with that
   status recorded, and `second_order.jl` measures stationarity residuals of 4.0e-6 and 2.4e-6 there against
-  1.3e-7 or less at the other 68 points (the cost gradient is of order 6e3 to 1.4e4). The other 68 points end
+  1.3e-7 or less at 76 of the other 77 points (the cost gradient is of order 6e3 to 1.4e4). The exception is A1 of case9241_pegase with 1.4e-6: its file
+  is `LOCALLY_SOLVED`, but the polish restart from it ends `ALMOST_LOCALLY_SOLVED`, 1.9e-9 (relative) higher. After crossover its residual is 8.0e-13. The other 77 points end
   `LOCALLY_SOLVED`.
 - **Not strict minima.** The reduced Hessian has eigenvalues that are zero to rounding at every point. Some are
   exact symmetries (reactive power, or equal-cost active power, moved between generators on one bus); outside
@@ -279,6 +297,7 @@ reports `second_order.jl` at Ipopt's barrier solution; for four instances,
   was different.
   - On case13659_pegase__api, A, A1, A4, A5, A6, A7, A8 and A10 go to Aprime's objective, and Aprime, A2, A3, A11 and A12 to A's.
     A9 stays.
+  - On case9241_pegase, A stays, A7 goes to A1's objective, and the others to A's.
   - On the instances added on 25 Dec 2026, most points other than A go to A's objective. A3 of case8387_pegase__api goes to
     5,242,826.90, 0.77 $/h below it, which is not published here.
 - **How the points were found is not part of this repository.** The scripts verify the points; they do not
@@ -294,7 +313,7 @@ This section was added after version 1 of the arXiv note, which reports checks 1
 `second_order.jl` works at Ipopt's barrier solution and guesses the active set from a tolerance. `src/certify_kkt.jl`
 adds a crossover: it solves the KKT equations of a guessed active set by Newton, adds violated constraints and drops
 those with a wrong-sign multiplier until the set settles, then tests LICQ and counts the eigenvalues of the reduced
-Hessian from matrix inertia. We ran it on case1888_rte, case13659_pegase__api and both case20758_epigrids variants, from the
+Hessian from matrix inertia. We ran it on case1888_rte, case9241_pegase, case13659_pegase__api and both case20758_epigrids variants, from the
 polished Ipopt solution at each point (`certify(model; from_jump = true)`):
 
 | Instance | Point | Stationarity (relative) | Feasibility | LICQ | Negative | Flat | Of which same-bus swaps |
@@ -302,6 +321,15 @@ polished Ipopt solution at each point (`certify(model; from_jump = true)`):
 | case1888_rte | A | 1.2e-12 | 4.3e-12 | holds | 0 | 34 | 4 † |
 | case1888_rte | B | 2.1e-12 | 1.0e-11 | holds | 0 | 31 | 4 † |
 | case1888_rte | C | 3.5e-12 | 4.5e-12 | holds | 0 | 31 | 4 † |
+| case9241_pegase | A | 8.0e-13 | 2.7e-12 | holds | 0 | 9 | 0 † |
+| case9241_pegase | A1 | 8.0e-13 | 2.9e-12 | holds | 0 | 9 | 0 † |
+| case9241_pegase | A2 | 6.9e-13 | 2.7e-12 | holds | 0 | 9 | 0 † |
+| case9241_pegase | A3 | 8.1e-13 | 2.2e-12 | holds | 0 | 9 | 0 † |
+| case9241_pegase | A4 | 8.7e-13 | 3.2e-12 | holds | 0 | 9 | 0 † |
+| case9241_pegase | A5 | 8.0e-13 | 2.3e-11 | holds | 0 | 9 | 0 † |
+| case9241_pegase | A6 | 8.0e-13 | 3.1e-12 | holds | 0 | 9 | 0 † |
+| case9241_pegase | A7 | 8.0e-13 | 2.6e-11 | holds | 0 | 9 | 0 † |
+| case9241_pegase | A8 | 9.1e-13 | 2.6e-12 | holds | 0 | 9 | 0 † |
 | case13659_pegase__api | A | 9.3e-13 | 2.6e-12 | holds | 0 | 169 | 0 † |
 | case13659_pegase__api | Aprime | 5.3e-13 | 2.4e-12 | holds | 0 | 169 | 0 † |
 | case13659_pegase__api | A1 | 9.9e-13 | 3.1e-12 | holds | 0 | 169 | 0 † |
@@ -335,6 +363,8 @@ polished Ipopt solution at each point (`certify(model; from_jump = true)`):
   inactive bound; no 1e-3 step does). We tested every flat direction on case1888_rte and random
   combinations on case13659_pegase__api (A, Aprime, A1 and A2). This indicates non-strict local minima on a set of equal-cost KKT
   points. The slightly negative eigenvalues in `results/` for case1888_rte A and B (down to -2e-6) vanish after crossover.
+- **case9241_pegase: flat, and not examined further.** Nine flat directions remain at every point. They were not stepped along. The result needs `mult_tol` 1e-10: with
+  1e-8 about 160 constraints count as weakly active and the test cannot decide.
 - **Strict complementarity** holds on case1888_rte and case13659_pegase__api. On case20758_epigrids (A, B) and its `__api`
   variant (A, B), generators 329 to 334, all on bus 58659, sit at zero output with a zero multiplier. The curvature is
   positive along these directions.
@@ -349,7 +379,7 @@ polished Ipopt solution at each point (`certify(model; from_jump = true)`):
   directions; the table uses the crossover's own active set.
 
 The packages `src/certify_kkt.jl` needs are pinned in `Project.toml`, at the versions used for these runs. `julia --project=. crossover.jl <instance> [point ...]`
-repeats them, trying `mult_tol` 1e-10 where 1e-8 does not settle. Apart from `crossover.txt` and `crossover_A3-A12.txt` in `results/case13659_pegase__api/`, the outputs, and the scripts for
+repeats them, trying `mult_tol` 1e-10 where 1e-8 does not settle. Apart from the `crossover*.txt` files in `results/case9241_pegase/` and `results/case13659_pegase__api/`, the outputs, and the scripts for
 the swap counts and the steps along flat directions, are not in the repository. Like the other checks, this is floating-point evidence, not a proof.
 
 ## Files
@@ -359,13 +389,14 @@ the swap counts and the steps along flat directions, are not in the repository. 
 | `points/<instance>/<X>.json.gz` | PowerModels result for point X: solution (bus `vm`, `va` and the power-balance duals `lam_kcl_r`, `lam_kcl_i`; generator `pg`, `qg`; branch flows `pf`, `qf`, `pt`, `qt`), objective, solver status, versions |
 | `points/<instance>/<X>.m.gz` | The same point as a MATPOWER case written by PowerModels, with the solution in the bus and gen tables (MW, MVAr, degrees), for non-Julia users |
 | `points/<instance>/pglib_opf_<instance>_<X>.m.gz` | Points added on 20 Dec 2026 only: the PGLib file, line for line, with the point written in: bus VM, VA; gen PG, QG, and VG = the solved VM of the generator's bus; branch flows PF, QF, PT, QT as columns 14-17; the objective as `mpc.f`. A header states how the point was found and what the checks found. After `gunzip` it runs as is in MATLAB/MATPOWER (the function name matches the file name) |
-| `data/SHA256SUMS` | SHA-256 of the 14 PGLib-OPF v23.07 files |
+| `data/SHA256SUMS` | SHA-256 of the 15 PGLib-OPF v23.07 files |
 | `verify.jl` | Checks 1-3 |
 | `second_order.jl` | Check 4 |
 | `crossover.jl` | Crossover certificate (`src/certify_kkt.jl`) for the points of an instance, or for a point file |
 | `states.jl` | Which limits differ between points, the switches they form, and the cost of each state |
 | `resistance_test.jl` | Re-solves from every point with negative branch resistances set to zero |
-| `docs/case13659_pegase__api.md` | The switches of that instance, all solutions found, and how |
+| `set_switches.jl` | Builds a chosen combination of switches from a known point |
+| `docs/case13659_pegase__api.md`, `docs/case9241_pegase.md` | The switches of that instance, all solutions found, and how |
 | `docs/switches.md`, `docs/provenance.md` | Evidence for the switches; how to record how a point was found |
 | `polish.jl` | Rewrites a point file from an Ipopt re-solve started at the point it holds (polish options, no bound relaxation) |
 | `src/certify_kkt.jl` | Crossover to the exact active set, then LICQ and second-order test, for any JuMP model |

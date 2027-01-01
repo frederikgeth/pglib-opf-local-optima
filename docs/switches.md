@@ -25,6 +25,14 @@ the costs. More points can also show more. The 14 published points of case13659_
 determine the costs, and the script says so (output: `results/case13659_pegase__api/states.txt`). With all 31 known solutions the picture is clear: eight
 two-way switches, one per branch with a negative resistance. [case13659_pegase__api.md](case13659_pegase__api.md) works that instance out.
 
+## One instance in full
+
+On case9241_pegase there are seven such switches, and we set every combination directly. **All 128 are solutions**: each holds its switches after release and is stationary at
+Ipopt's polish options. The costs follow from the switch states to within 0.02 $/h, if switches whose branches share a bus are taken together. So there the count of 2^k points that
+Francois Pacaud proposed is exact. [case9241_pegase.md](case9241_pegase.md) has the details. `set_switches.jl` sets combinations. It is made for
+single generators with values at their limits, as here. In one trial on case13659_pegase__api, whose plants have values inside their range, it reached the right point (A5) but
+hit its iteration limit on the way and did not recognise the point.
+
 ## Does it predict?
 
 We searched nine instances (the base, `__api` and `__sad` variants of case8387_pegase, case9241_pegase and case13659_pegase) and fitted one
@@ -77,8 +85,9 @@ collapse when it is removed at the generators, and should not when it is removed
 | Instance | Starting points | Nothing changed | r = 0 elsewhere (control) | r = 0 at the generators | r = 0 on all |
 |---|---:|---:|---:|---:|---:|
 | case13659_pegase__api, the 14 published points | 14 | 14 solutions | 14 (65 branches) | **1** (13 branches) | 1 (78) |
+| case9241_pegase, the nine published points | 9 | 9 | 9 (65) | **1** (10) | 1 (75) |
 
-The outputs are `results/case13659_pegase__api/resistance_*.txt`. The same test in our search code:
+The outputs are `results/<instance>/resistance_*.txt`. The same test in our search code:
 
 | Instance | Starting points | Nothing changed | r = 0 elsewhere | r = 0 at the generators | r = 0 on all |
 |---|---:|---:|---:|---:|---:|

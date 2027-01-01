@@ -1,0 +1,43 @@
+case9241_pegase: 9 points, 9 different solutions
+  7 switches with 2, 2, 2, 2, 2, 2, 2 states; 128 combinations, 9 seen
+  merged: gen@3227 and gen@4994 always change together
+  COSTS NOT DETERMINED: 8 parameters, the points support 7. The states below are facts, the grouping and the state costs are not.
+
+  switch 1: gen@3227, gen@4994
+    state 1  LU                        8 solutions   reference
+    state 2  .L                        1 solutions   
+
+  switch 2: gen@1822
+    state 1  L                         6 solutions   reference
+    state 2  .                         3 solutions   
+
+  switch 3: gen@2956
+    state 1  U                         6 solutions   reference
+    state 2  L                         3 solutions   
+
+  switch 4: gen@5398
+    state 1  U                         8 solutions   reference
+    state 2  L                         1 solutions   
+
+  switch 5: gen@6129
+    state 1  U                         6 solutions   reference
+    state 2  L                         3 solutions   
+
+  switch 6: gen@6249
+    state 1  U                         7 solutions   reference
+    state 2  L                         2 solutions   
+
+  switch 7: gen@6874
+    state 1  U                         6 solutions   reference
+    state 2  L                         3 solutions   
+
+  solution (first point with it)                       cost  above cheapest  states  model  left out
+  A                                                    6243091.9922     0.0000   1,1,1,1,1,1,1  -  -
+  A1                                                   6243096.2104     4.2182   1,1,2,1,1,1,1  -  -
+  A2                                                   6243097.3619     5.3697   1,1,1,1,2,1,1  -  -
+  A3                                                   6243101.4601     9.4679   1,1,1,1,1,1,2  -  -
+  A4                                                   6243106.8793    14.8871   1,2,1,2,1,1,1  -  -
+  A5                                                   6243107.3767    15.3845   1,2,1,1,1,2,1  -  -
+  A6                                                   6243114.5843    22.5921   1,1,2,1,2,1,2  -  -
+  A7                                                   6243116.4527    24.4605   2,1,1,1,1,1,1  -  -
+  A8                                                   6243129.9822    37.9900   1,2,2,1,2,2,2  -  -
