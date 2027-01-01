@@ -12,6 +12,9 @@
 #      multipliers, until the point is a KKT point to rounding. Constraints at zero slack with a zero multiplier
 #      are weakly active.
 #   3. LICQ. Rank of the active Jacobian (active bounds eliminated, rows scaled) by sparse QR.
+#      Rows that are independent by less than curv_rank_tol (1e-7) are reported and left out of step 4: rounding
+#      decides whether the factorization counts them, which gave counts of -1. Leaving a row out can only enlarge
+#      the space that is searched for negative curvature.
 #   4. SOSC. With J of full row rank r on the free variables, the number of eigenvalues of the reduced Hessian
 #      below s equals neg(K(s)) − r, K(s) = [H − sI  Jᵀ; J  0]. Two MUMPS factorizations, at s = ∓τ, count
 #      the negative, near-flat and positive directions without a null-space basis. Shift-invert Arpack on K
@@ -304,6 +307,9 @@ function sosc(Hl, J, R, F; flat_tol = 1e-6, nev = 6, names = nothing, rng = Mers
     Sm = factorize(kkt_lower(HFl, JRF; shift = -τ)); Sp = factorize(kkt_lower(HFl, JRF; shift = τ))
     (MC.is_factorized(Sm) && MC.is_factorized(Sp)) || error("K(±τ) is singular: an eigenvalue sits at ±τ exactly")
     below_m = below(Sm); below_p = below(Sp)
+    # The count is meaningless if the factorization does not see r independent rows (see step 3).
+    below_m >= 0 && below(factorize(kkt_lower(sparse(1.0I, nF, nF), JRF))) == 0 ||
+        error("eigenvalue count unreliable (below −τ: $below_m): the active rows are too close to dependent; raise curv_rank_tol")
     # Eigenpairs nearest a shift s by shift-invert: u ↦ (Zᵀ(H − sI)Z)⁻¹ on null(J), eigenvalue θ ↦ λ = s + 1/θ.
     # Without negative curvature s = −τ: the directions nearest zero, the first of which gives λmin. With it,
     # s is doubled until no eigenvalue lies below it: the most negative directions. (Plain Lanczos for λmin
@@ -327,7 +333,7 @@ end
 
 # ------------------------------------------------------------------------------------------- driver
 function certify(model::JuMP.Model; x = nothing, y = nothing, zl = nothing, zu = nothing, from_jump = false,
-                 madnlp_options = (;), feas_tol = 1e-10, mult_tol = 1e-8, rank_tol = 1e-10, flat_tol = 1e-6, nev = 6)
+                 madnlp_options = (;), feas_tol = 1e-10, mult_tol = 1e-8, rank_tol = 1e-10, curv_rank_tol = 1e-7, flat_tol = 1e-6, nev = 6)
     t0 = time()
     nlp = MathOptNLPModel(model); σ = nlp.meta.minimize ? 1.0 : -1.0
     rows = nlp_rows(model, nlp)
@@ -368,8 +374,11 @@ function certify(model::JuMP.Model; x = nothing, y = nothing, zl = nothing, zu =
 
     println("4. second-order conditions (eigenvalues of the reduced Hessian, Euclidean metric on the free variables)")
     Hl = hessian_lower(nlp, cx.x, cx.y, σ)
-    S1 = sosc(Hl, J, L1.indep, free_strong; flat_tol, nev, names = vname)
-    S2 = sosc(Hl, J, L2.indep, free_all; flat_tol, nev = 0)
+    C1 = licq(J, strong_row, free_strong; rank_tol = curv_rank_tol); C2 = licq(J, all_row, free_all; rank_tol = curv_rank_tol)
+    (C1.rank < L1.rank || C2.rank < L2.rank) &&
+        @printf("   left out as nearly dependent (independent by less than %.0e): %d strongly active rows, %d of all active\n", curv_rank_tol, L1.rank - C1.rank, L2.rank - C2.rank)
+    S1 = sosc(Hl, J, C1.indep, free_strong; flat_tol, nev, names = vname)
+    S2 = sosc(Hl, J, C2.indep, free_all; flat_tol, nev = 0)
     for (lab, S) in (("strongly active", S1), ("all active", S2))
         @printf("   %-16s tangent dim %d: %d negative, %d near-flat (|λ| < %.1e), %d positive; λmin %.3e, max|λ| %.3e\n",
                 lab, S.dim, S.neg, S.flat, S.τ, S.pos, S.λmin, S.λabs)
@@ -385,5 +394,5 @@ function certify(model::JuMP.Model; x = nothing, y = nothing, zl = nothing, zu =
     ok || (verdict = "UNRELIABLE, the crossover did not converge: " * verdict)
     @printf("=> %s  (%.0f s)\n", verdict, time() - t0)
     return (nlp = nlp, x = cx.x, y = cx.y, w = cx.w, crossover = cx, active = cl, licq = (strong = L1, all = L2),
-            sosc = (strong = S1, all = S2), verdict = verdict)
+            nearly_dependent = (strong = L1.rank - C1.rank, all = L2.rank - C2.rank), sosc = (strong = S1, all = S2), verdict = verdict)
 end

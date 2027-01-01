@@ -10,15 +10,17 @@
 #      constraint as PowerModels writes it (pu; pu² for the thermal limits p² + q² <= rate²).
 #   3. Restart: Ipopt warm-started from the point (primal values), once with polish options (tol 1e-9,
 #      mu_init 1e-6, bound_push 1e-8, bound_frac 1e-8) and once with default options. Ipopt "stays" if the
-#      returned objective is within 1e-7 (relative) of the point's; otherwise the output names the published
-#      point it lands on, if any. Staying under polish options shows that the point is stationary (a KKT
-#      point) to Ipopt's tolerance. It does not show that it is a minimum: that is check 4 (second_order.jl).
+#      returned objective is within 1e-8 (relative) of the point's. Between 1e-8 and 1e-7 the output says "drifts":
+#      levels of one instance can be that close, so compare the states (states.jl) before calling it the same point.
+#      Otherwise the output names the published point it lands on, if any (the closest within 1e-7).
+#      Staying under polish options shows that the point is stationary (a KKT point) to Ipopt's tolerance. It
+#      does not show that it is a minimum: that is check 4 (second_order.jl).
 #      The default-options restart is reported for information; it re-centres the iterate (mu_init 0.1) and
 #      can land on a neighbouring optimum.
 # Exit status 1 if any point fails check 1, check 2 (violation above 1e-5) or the restart under polish options.
 include(joinpath(@__DIR__, "src", "common.jl"))
 
-const FEAS_TOL = 1e-5; const STAY_TOL = 1e-7
+const FEAS_TOL = 1e-5; const STAY_TOL = 1e-8; const DRIFT_TOL = 1e-7
 
 function point_values(pm, pt, fl)
     vals = Dict{VariableRef,Float64}()
@@ -66,8 +68,10 @@ function check(inst, X, orig, published)
         if haskey(r, "solution") && haskey(r["solution"], "gen")
             dp, dv = drift(r["solution"], pt, base); rel = (r["objective"] - obj) / obj
             stays[lab] = abs(rel) <= STAY_TOL
-            near = [Y for (Y, o) in published if Y != X && abs(r["objective"] - o) <= STAY_TOL * abs(o)]
-            verdict = stays[lab] ? "stays" : isempty(near) ? "MOVES (to no published point)" : "MOVES to the objective of point $(join(sort(near), ", "))"
+            gap(Y) = abs(r["objective"] / published[Y] - 1)
+            near = sort([Y for Y in keys(published) if Y != X && gap(Y) <= DRIFT_TOL]; by = gap)
+            verdict = stays[lab] ? "stays" : abs(rel) <= DRIFT_TOL && (isempty(near) || gap(near[1]) > abs(rel)) ? "drifts (within 1e-7, not 1e-8)" :
+                      isempty(near) ? "MOVES (to no published point)" : "MOVES to the objective of point $(near[1])" * (gap(near[1]) > STAY_TOL ? " (within 1e-7, not 1e-8)" : "")
             @printf("  3. restart, %-15s: %-21s %4d s  objective %.4f (%+.1e rel.)  max|Δpg| %.2g MW  max|Δvm| %.1e  → %s\n",
                     lab, r["termination_status"], round(Int, r["solve_time"]), r["objective"], rel, dp, dv, verdict)
         else

@@ -104,8 +104,11 @@ The checks:
    The objective there and the largest violation are printed.
 3. **Restart.** Ipopt is warm-started from the point twice: with polish options (`tol` 1e-9, `mu_init` 1e-6,
    `bound_push` and `bound_frac` 1e-8) and with default options, both with `bound_relax_factor` 0. Ipopt "stays" if it returns the same objective
-   to 1e-7 relative, which is below the smallest gap between two published points of an instance (1.5e-7, between A2 and A3 of
-   case9241_pegase__sad).
+   to 1e-8 relative. A change between 1e-8 and 1e-7 is reported as drift, because two levels can be that close; compare the states
+   with `states.jl` then. The smallest gap between two published points of an instance is 1.5e-7 (A2 and A3 of case9241_pegase__sad).
+   The limit was 1e-7 when the files in `results/` were written. Every polish restart there is within 1e-11, so no pass changes. Under the new
+   limit, the default restart of case30000_goc B (5.8e-8) reads "drifts"; those of case30000_goc C and case30000_goc__sad B still go
+   to D and C, to within 1e-7.
    Staying under polish options shows the point is stationary. It does not show the point is a minimum,
    because Ipopt started at a saddle point with a small barrier parameter would stay too. The default-options
    restart is reported for information and does not affect pass or fail. Its outcome can depend on the machine
@@ -123,6 +126,20 @@ Everything is computed in floating point; nothing is interval-certified, and no 
 The two 30,000-bus instances need several minutes per solve, and `second_order.jl` needs several GB of
 memory on them. Continuous integration re-runs `verify.jl` on the instances up to 1,888 buses; it does not
 run `second_order.jl`.
+
+## Levels are combinations of switches
+
+On the large PEGASE instances the levels are combinations of a few local groups of limits, whose costs add up. The four points of
+case13659_pegase__api are two such switches: 119.39 $/h, 149.79 $/h, and both. Most are held by branches with a negative series resistance: with those
+set to zero at 13 places, all four points lead to one solution. [docs/switches.md](docs/switches.md) has the evidence, including a test on 77
+combinations predicted beforehand, and its limits.
+
+```bash
+julia --project=. states.jl case13659_pegase__api                        # which limits differ between the points, and what each costs
+julia --project=. resistance_test.jl case13659_pegase__api candidates    # re-solve with r = 0 on the branches that feed generators
+```
+
+Both also accept a `.m.gz` file, to compare a new point with the published ones.
 
 ## What the checks establish
 
@@ -295,13 +312,17 @@ polished Ipopt solution at each point (`certify(model; from_jump = true)`):
   positive along these directions.
 - **LICQ on case20758_epigrids__api** fails by four rows: branches 7354/7355 at both ends, 17176/17177 and 17181/17182 at one
   end each. The multipliers are therefore not unique; the eigenvalue counts use the ones the crossover returned.
+- **Nearly dependent rows.** Active rows that are independent of the others by less than 1e-7 are left out before eigenvalues are counted, and the
+  output says how many. Rounding decided whether the factorization counted them, which could give a count of -1 (seen on
+  case8387_pegase__sad). Leaving a row out only enlarges the space that is searched for negative curvature. The counts in the table above do not change.
 - **Tolerance.** A of case20758_epigrids__api needs `mult_tol = 1e-10`. The default 1e-8 is relative to the largest
   multiplier (8e5 there), so bounds with wrong-sign multipliers are kept and the crossover does not converge. For the same
   reason the default labels five reactive limits at B of case20758_epigrids as weakly active and prints 715 near-flat
   directions; the table uses the crossover's own active set.
 
-The packages `src/certify_kkt.jl` needs are pinned in `Project.toml`, at the versions used for these runs. The outputs of these runs, and the scripts for the swap counts and the
-steps along flat directions, are not in the repository. Like the other checks, this is floating-point evidence, not a proof.
+The packages `src/certify_kkt.jl` needs are pinned in `Project.toml`, at the versions used for these runs. `julia --project=. crossover.jl <instance> [point ...]`
+repeats them, trying `mult_tol` 1e-10 where 1e-8 does not settle. Apart from `results/case13659_pegase__api/crossover.txt`, the outputs, and the scripts for
+the swap counts and the steps along flat directions, are not in the repository. Like the other checks, this is floating-point evidence, not a proof.
 
 ## Files
 
@@ -313,6 +334,10 @@ steps along flat directions, are not in the repository. Like the other checks, t
 | `data/SHA256SUMS` | SHA-256 of the 14 PGLib-OPF v23.07 files |
 | `verify.jl` | Checks 1-3 |
 | `second_order.jl` | Check 4 |
+| `crossover.jl` | Crossover certificate (`src/certify_kkt.jl`) for the points of an instance, or for a point file |
+| `states.jl` | Which limits differ between points, the switches they form, and the cost of each state |
+| `resistance_test.jl` | Re-solves from every point with negative branch resistances set to zero |
+| `docs/switches.md`, `docs/provenance.md` | Evidence for the switches; how to record how a point was found |
 | `polish.jl` | Rewrites a point file from an Ipopt re-solve started at the point it holds (polish options, no bound relaxation) |
 | `src/certify_kkt.jl` | Crossover to the exact active set, then LICQ and second-order test, for any JuMP model |
 | `src/common.jl` | Shared code: PGLib download and hash check, point reading, data comparison |
@@ -336,7 +361,9 @@ the parsed values are therefore at PowerModels' `t_bus`.
 
 Found another local optimum of one of these instances, or of any other unmodified PGLib-OPF case? Or a point
 cheaper than A? Open a pull request that adds `points/<instance>/<X>.json.gz` and `.m.gz` in the same format,
-and the output of `verify.jl` and `second_order.jl` for it.
+and the output of `verify.jl` and `second_order.jl` for it. Say how it was found, as described in
+[docs/provenance.md](docs/provenance.md), and run `states.jl` with the new file to see in which limits it differs from the published points:
+an objective within 1e-7 of a published one can still be another solution.
 
 ## Citation
 

@@ -1,0 +1,94 @@
+# Levels are combinations of switches
+
+On the large PEGASE instances the known local optima are not independent of each other. They are combinations of a few local *switches*: groups
+of reactive limits (and sometimes a branch limit) that hold in one of a few ways, largely independently of the rest of the network. The costs of the
+switches add up. This page says how we establish that, how far it was tested, what holds the switches, and what is not known.
+
+The idea is Francois Pacaud's. On 17 Dec 2026 they described four levels of case9241_pegase besides A, found that one costs exactly as much as two others
+together, and concluded that such points are combinations of independent two-way switches of reactive output, so that k switches can give 2^k points.
+
+## In the published points
+
+`states.jl` lists which limits differ between points and groups them. On case13659_pegase__api (output: `results/case13659_pegase__api/states.txt`):
+
+| Point | Generators at 5089, 5090, 12132 | Generators at 12137, 12138, 12139 | Cost above Aprime ($/h) |
+|---|---|---|---:|
+| Aprime | lower limit | lower limit | 0 |
+| A | lower limit | off the limit | 119.386 |
+| A1 | off the limit | lower limit | 149.792 |
+| A2 | off the limit | off the limit | 269.178 |
+
+119.386 + 149.792 = 269.178. The four points are two switches with two states each.
+
+A script that is given few points can only group what it sees. On case1888_rte, with six points, `states.jl` reports that the points do not determine
+the costs. More points can also show more: with the points from our search, the first switch above turns out to be three two-way switches.
+
+## Does it predict?
+
+We searched nine instances (the base, `__api` and `__sad` variants of case8387_pegase, case9241_pegase and case13659_pegase) and fitted one
+cost per switch state. From the fit we drew 77 combinations that no point had, at random, and fixed their predicted costs, the tolerance and the
+scoring rule before solving any of them.
+
+| Instance | Reached the predicted states | Cost within tolerance | Median error ($/h) | Largest error | Tolerance |
+|---|---:|---:|---:|---:|---:|
+| case8387_pegase | 10 of 10 | 10 | 0.04 | 0.12 | 0.12 |
+| case8387_pegase__api | 10 of 10 | 10 | 0.02 | 0.09 | 0.52 |
+| case8387_pegase__sad | 10 of 10 | 10 | 0.03 | 0.08 | 0.10 |
+| case9241_pegase | 10 of 10 | 10 | 0.15 | 0.26 | 0.52 |
+| case9241_pegase__api | 9 of 10 | 6 | 0.21 | 0.58 | 0.37 |
+| case9241_pegase__sad | 10 of 10 | 10 | 0.10 | 0.18 | 0.53 |
+| case13659_pegase | 4 of 4 | 4 | 0.03 | 0.05 | 0.06 |
+| case13659_pegase__api | 4 of 10 | 4 | 0.12 | 0.40 | 0.75 |
+| case13659_pegase__sad | 0 of 3 | 0 | | | 0.04 |
+| **All** | **67 of 77** | **64** | **0.06** | **0.58** | |
+
+All rows are in `results/switches/prediction.tsv`. The ten that did not reach their states, as far as we understand them *after* seeing the score:
+
+- case13659_pegase__sad (3): the procedure could not set one of the switches, not even in combinations known to exist. Started from a point that already
+  has that state, all three formed, with errors up to 0.04 $/h.
+- case13659_pegase__api (6): we had counted one drifting voltage as a switch. The six agree in every other switch.
+- case9241_pegase__api (1): not explained.
+
+The test used an earlier description, in which a state was a voltage pattern found with a fixed threshold. That caused the second item, and `states.jl` now
+uses limits instead. With limits, a fit that was frozen beforehand predicted 78 further solutions with a largest error of 0.07 $/h. Another 18
+solutions had a state that the fit had not seen. **The lists of states are therefore not known to be complete.**
+
+These combinations were re-solved with Ipopt from the point found, but were not put through checks 1 to 4. The points themselves are not in this
+repository yet; a selection will be proposed instance by instance.
+
+## Consequences
+
+- **Cost does not identify a solution.** 36 of the 67 combinations reached lie within 1e-7 (relative) of a level we already had, with other switches set.
+  Compare states, not only objectives. This is why "stays" in check 3 is now 1e-8, with everything up to 1e-7 marked as drift.
+- **The number of levels says little.** A few switches give many combinations. New information is a new switch or a new state.
+
+## What holds the switches
+
+PEGASE instances contain branches with a small *negative* series resistance (78 on case13659_pegase__api, from -1e-4 to -3e-2 pu). Such values are
+typical of the star equivalent of a three-winding transformer; we have not traced where these come from. In such a branch the active loss r·|I|² is negative:
+more current gives more active power. A generator, or a plant, that is connected through one such branch alone gains from reactive flow in either
+direction, so both of its reactive limits can be a local optimum.
+
+`resistance_test.jl` sets r = 0 on chosen branches and re-solves from every point, with PowerModels and Ipopt. If the negative resistance holds the switches, the points should
+collapse when it is removed at the generators, and should not when it is removed elsewhere:
+
+| Instance | Starting points | Nothing changed | r = 0 elsewhere (control) | r = 0 at the generators | r = 0 on all |
+|---|---:|---:|---:|---:|---:|
+| case13659_pegase__api, the four published points | 4 | 4 solutions | 4 (65 branches) | **1** (13 branches) | 1 (78) |
+
+The outputs are `results/case13659_pegase__api/resistance_*.txt`. The same test in our search code, on points not published here:
+
+| Instance | Starting points | Nothing changed | r = 0 elsewhere | r = 0 at the generators | r = 0 on all |
+|---|---:|---:|---:|---:|---:|
+| case8387_pegase | 8 | 8 solutions | 8 (65) | **1** (10) | not run |
+| case9241_pegase | 8 | 8 | 8 (65) | **1** (10) | not run |
+| case13659_pegase__api | 6 | 6 | not run | **1** (13) | 1 (78) |
+| case13659_pegase__sad | 6 | 5 | not run | **2** (13) | 2 (78) |
+
+What this does not show:
+
+- The starts are known points. Ending together does not prove that the changed problem has one optimum.
+- The other five variants, and the instances from other sources (RTE, EPIGRIDS, GOC), were not tested.
+- On case13659_pegase__sad one difference of about 49 $/h remains when all negative resistances are zero. There two generators exchange active power (1,105 and 500 MW,
+  or 500 and 1,059 MW). We do not know why an even split is not better.
+- We have not searched the literature for earlier descriptions of this effect.
