@@ -19,3 +19,4 @@ jobs:
       - uses: julia-actions/cache@v2
       - run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
       - run: julia --project=. verify.jl ${{ matrix.instance }}
+      - run: julia --project=. states.jl ${{ matrix.instance }}

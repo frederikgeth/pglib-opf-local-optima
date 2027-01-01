@@ -1,0 +1,21 @@
+case13659_pegase__api: 4 points, 4 different solutions
+  2 switches with 2, 2 states; 4 combinations, 4 seen
+  merged: gen@5089 and gen@5090 always change together
+  merged: gen@5089 and gen@12132 always change together
+  merged: gen@12137 and gen@12138 always change together
+  merged: gen@12137 and gen@12139 always change together
+
+  switch 1: gen@5089, gen@5090, gen@12132
+    state 1  LLL                       2 solutions   reference
+    state 2  ...                       2 solutions   +149.79 $/h
+
+  switch 2: gen@12137, gen@12138, gen@12139
+    state 1  ...                       2 solutions   reference
+    state 2  LLL                       2 solutions   -119.39 $/h
+
+  solution (first point with it)                       cost  above cheapest  states  model  left out
+  Aprime                                               9385711.4530     0.0000   1,2  0.000  0.001
+  A                                                    9385830.8392   119.3862   1,1  0.000  0.001
+  A1                                                   9385861.2451   149.7921   2,2  0.000  0.001
+  A2                                                   9385980.6308   269.1777   2,1  0.000  0.001
+  predicted from the others: 4 of 4 solutions, error median 0.001, largest 0.001 $/h
