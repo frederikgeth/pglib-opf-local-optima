@@ -14,7 +14,7 @@ gzip_write(f, s) = write(f, transcode(GzipCompressor, Vector{UInt8}(s)))
 function polish(inst, X, orig)
     pt = read_point_m(inst, X); js = read_point_json(inst, X)
     d, _ = with_start(orig, pt)
-    r = PM.solve_ac_opf(d, ipopt(POLISH...); setting = Dict("output" => Dict("duals" => true)))
+    r = PM.solve_ac_opf(d, ipopt(polish_options(inst)...); setting = Dict("output" => Dict("duals" => true)))
     sol = r["solution"]; st = string(r["termination_status"])
     rel = (r["objective"] - js["objective"]) / abs(js["objective"])
     dp, dv = drift(sol, js["solution"], orig["baseMVA"])
@@ -28,7 +28,8 @@ function polish(inst, X, orig)
     js["solution"]["gen"] = keep("gen", ("pg", "qg", "pg_cost"))
     js["solution"]["branch"] = keep("branch", ("pf", "qf", "pt", "qt"))
     js["objective"] = r["objective"]; js["termination_status"] = st
-    js["solver"] = "Ipopt warm start, tol 1e-9, mu_init 1e-6, bound_push 1e-8, bound_frac 1e-8, bound_relax_factor 0"
+    js["solver"] = inst in HARD ? "Ipopt warm start, tol 1e-8, mu_init 1e-6, bound_push 1e-8, bound_frac 1e-8, mumps_pivtol 1e-2, mumps_pivtolmax 0.5, bound_relax_factor 0" :
+                   "Ipopt warm start, tol 1e-9, mu_init 1e-6, bound_push 1e-8, bound_frac 1e-8, bound_relax_factor 0"
     js["versions"] = Dict("PowerModels" => string(pkgversion(PowerModels)), "JuMP" => string(pkgversion(JuMP)),
                           "Ipopt.jl" => string(pkgversion(Ipopt)), "julia" => string(VERSION))
     for (i, b) in pt["bus"]; haskey(sol["bus"], i) || continue; b["vm"] = sol["bus"][i]["vm"]; b["va"] = sol["bus"][i]["va"]; end

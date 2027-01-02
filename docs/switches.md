@@ -25,7 +25,7 @@ the costs. More points can also show more. The 14 published points of case13659_
 determine the costs, and the script says so (output: `results/case13659_pegase__api/states.txt`). With all 31 known solutions the picture is clear: eight
 two-way switches, one per branch with a negative resistance. [case13659_pegase__api.md](case13659_pegase__api.md) works that instance out.
 
-## Five instances in full
+## Eight instances in full
 
 On case9241_pegase there are seven such switches, and we set every combination directly. **All 128 are solutions**: each holds its switches after release and is stationary at
 Ipopt's polish options. The costs follow from the switch states to within 0.02 $/h, if switches whose branches share a bus are taken together. So there the count of 2^k points that
@@ -39,6 +39,9 @@ hit its iteration limit on the way and did not recognise the point.
 
 On [case13659_pegase and case13659_pegase__sad](case13659_pegase.md) every combination holds as well, 16 and 32, but not every switch has two states: two branches that share a bus have four states together. Our search had found
 12 solutions on each, and every combination of the states it knew was among them. Setting each branch directly then gave three more states. So a complete list of combinations does not show that the list of states is complete.
+
+On [case9241_pegase__api](case9241_pegase__api.md) seven two-way switches and a group of three generators with three states give 384 combinations, all solutions. Aprime, the cheapest, is 46.92 $/h below the level that PGLib reports. Here too the search had missed a state:
+it needs two generators on one bus to move together.
 
 ## Does it predict?
 
@@ -64,7 +67,7 @@ All rows are in `results/switches/prediction.tsv`. The ten that did not reach th
 - case13659_pegase__sad (3): the procedure could not set one of the switches, not even in combinations known to exist. Started from a point that already
   has that state, all three formed, with errors up to 0.04 $/h.
 - case13659_pegase__api (6): we had counted one drifting voltage as a switch. The six agree in every other switch.
-- case9241_pegase__api (1): not explained.
+- case9241_pegase__api (1): the combination exists. Set directly later, it costs 7,068,857.23, 0.27 $/h below the prediction. Why the procedure did not reach it is not explained.
 
 The test used an earlier description, in which a state was a voltage pattern found with a fixed threshold. That caused the second item, and `states.jl` now
 uses limits instead. With limits, a fit that was frozen beforehand predicted 78 further solutions with a largest error of 0.07 $/h. Another 18
@@ -97,6 +100,7 @@ collapse when it is removed at the generators, and should not when it is removed
 | case8387_pegase__api, the cheapest solution and its seven neighbours | 8 | 8 | 8 (65) | **1** (10) | 1 (75) |
 | case9241_pegase, the nine published points | 9 | 9 | 9 (65) | **1** (10) | 1 (75) |
 | case9241_pegase__sad, the eight published points | 8 | 8 | 8 (65) | **1** (10) | 1 (75) |
+| case9241_pegase__api, the ten published points | 10 | 10 | 10 (65) | **1** (10) | 1 (75) |
 | case13659_pegase, the six published points | 6 | 5 * | 5 * (65) | **1** (13) | 1 (78) |
 | case13659_pegase__sad, the eight published points | 8 | 7 * | 7 * (65) | **2** (13) | 2 (78) |
 
@@ -114,7 +118,7 @@ The outputs are `results/<instance>/resistance_*.txt`. The same test in our sear
 What this does not show:
 
 - The starts are known points. Ending together does not prove that the changed problem has one optimum.
-- The other variant, case9241_pegase__api, and the instances from other sources (RTE, EPIGRIDS, GOC), were not tested.
+- The instances from other sources (RTE, EPIGRIDS, GOC) were not tested.
 - On case13659_pegase__sad two solutions remain, 49 $/h apart, when all negative resistances are zero. There two generators exchange active power (1,105 and 500 MW,
   or 500 and 1,059 MW). So negative resistance is not the only cause. [case13659_pegase.md](case13659_pegase.md#a-switch-without-negative-resistance) gives the likely one, a surplus of reactive power.
 - We have not searched the literature for earlier descriptions of this effect.

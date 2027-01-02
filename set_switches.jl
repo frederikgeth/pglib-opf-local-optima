@@ -57,10 +57,10 @@ function main(inst, X, sets, out)
     @printf("%s from %s, %s\n", inst, basename(X), join(sets, " ")); local new; ok = false; kept = nothing
     for (mu, d, lab) in ((1e-2, net, ""), (1e-6, net, ""), (1e-6, netp, ", active power too"))
         d === netp ? (kept === nothing && break) : kept !== nothing && continue   # the last try only if active power changed, and then at once
-        r1 = run(d, start, "tol" => 1e-8, "mu_init" => mu, "bound_push" => 1e-8, "bound_frac" => 1e-8, "max_iter" => 500)
+        r1 = run(d, start, "tol" => 1e-8, "mu_init" => mu, "bound_push" => 1e-8, "bound_frac" => 1e-8, "max_iter" => 500, (inst in HARD ? PIVOT : [])...)
         @printf("  confined, mu_init %.0e%s  %-22s objective %.4f\n", mu, lab, r1["termination_status"], r1["objective"])
         haskey(r1["solution"], "gen") || continue
-        r2 = run(orig, move(r1["solution"]), POLISH..., "max_iter" => 1000); st = r2["termination_status"]; haskey(r2["solution"], "gen") || continue
+        r2 = run(orig, move(r1["solution"]), polish_options(inst)..., "max_iter" => 1000); st = r2["termination_status"]; haskey(r2["solution"], "gen") || continue
         new = move(r2["solution"]); ok = st in (LOCALLY_SOLVED, ALMOST_LOCALLY_SOLVED)
         @printf("  released                 %-22s objective %.4f\n", st, r2["objective"])
         for l in sort(collect(keys(want)))

@@ -185,15 +185,16 @@ kept only if it lowers the residual; otherwise both shifts grow ×100 (Levenberg
 or dependent direction would move by residual/δ. The shifts do not change the solution of the equations.
 δₚ starts at reg·‖H‖∞ and δ_d at reg: rows keep their own units.
 """
-function newton!(nlp, σ, x, y, A, F, b; tol, maxit, reg)
+function newton!(nlp, σ, x, y, A, F, b; tol, maxit, reg, colshift = false)
     nF = length(F)
     res, g, c = eqp_residual(nlp, σ, x, y, A, F, b)
     k = 0
     while k < maxit && res > tol
         Hl = hessian_lower(nlp, x, y, σ)[F, F]; JA = jacobian(nlp, x)[A, F]
         hs = max(1, norm(Hl, Inf)); δ = reg
+        hv = colshift ? max.(1, vec(maximum(abs, Hl + Hl'; dims = 1))) : fill(hs, nF)
         while true
-            S = factorize(kkt_lower(Hl, JA; shift = -δ * hs, dual_reg = δ))
+            S = factorize(kkt_lower(Hl + spdiagm(δ .* hv), JA; dual_reg = δ))
             d = [-g[F]; b .- c[A]]
             if MC.is_factorized(S)
                 MC.solve_linear_system!(S, d)
@@ -215,17 +216,25 @@ end
 Newton on the KKT equations of a fixed active set, then add violated constraints and drop active ones whose
 multiplier has the wrong sign, until nothing changes. A constraint that is dropped and later added again is
 degenerate (weakly active, its multiplier flips sign at rounding level): it is then kept active for good.
+Options for networks with branches of very low impedance, off by default. `scaled`: put the ratio slack/|mu| of the first guess in the units of the
+constraint. Without it a voltage 1e-5 pu from its limit can be guessed active where that is 0.03 pu of flow, and the equations then contradict each
+other. `maxdrop`: freeze a constraint only when it comes back after being dropped that many times. `colshift`: scale the primal shift per variable.
 Returns the point, its multipliers, the status vectors and whether the active set settled.
 """
 function crossover(nlp, σ, x, y, w; feas_tol = 1e-10, mult_tol = 1e-8, newton_tol = 1e-12, reg = 1e-10,
-                   maxround = 30, maxnewton = 15, verbose = true)
+                   maxround = 30, maxnewton = 15, verbose = true, ratio = 1e-2, scaled = false, maxdrop = 1, colshift = false)
     m = nlp.meta; nc = get_ncon(nlp)
     x = copy(x)
-    srow = Int8.(guess_status.(cons(nlp, x), m.lcon, m.ucon, y === nothing ? fill(nothing, nc) : y))
-    svar = Int8.(guess_status.(x, m.lvar, m.uvar, w === nothing ? fill(nothing, length(x)) : w))
+    # The ratio slack/|mu| has units. In units of a constraint whose gradient has entries of size s, a variable's slack counts s-fold
+    # and its multiplier 1/s-fold; for a row it is the other way round.
+    J0 = jacobian(nlp, x); sc = ones(length(x)); sr = zeros(nc); rv = rowvals(J0); nz = nonzeros(J0)
+    for j in eachindex(x), k in nzrange(J0, j); sc[j] = max(sc[j], abs(nz[k])); sr[rv[k]] = max(sr[rv[k]], abs(nz[k])); end
+    qr_, qc = scaled ? (ratio .* max.(sr, 1) .^ 2, ratio ./ sc .^ 2) : (fill(ratio, nc), fill(ratio, length(x)))
+    c0 = cons(nlp, x); srow = Int8[guess_status(c0[i], m.lcon[i], m.ucon[i], y === nothing ? nothing : y[i]; ratio = qr_[i]) for i in 1:nc]
+    svar = Int8[guess_status(x[j], m.lvar[j], m.uvar[j], w === nothing ? nothing : w[j]; ratio = qc[j]) for j in eachindex(x)]
     y = y === nothing ? zeros(nc) : copy(y)
     ftol(b) = feas_tol * (1 + abs(b))
-    drow, dvar = falses(nc), falses(length(x))          # dropped once
+    drow, dvar = zeros(Int, nc), zeros(Int, length(x))   # times dropped
     frow, fvar = falses(nc), falses(length(x))          # frozen active
     res = Inf; round = 0; w = zeros(length(x))
     for outer round in 1:maxround
@@ -233,7 +242,7 @@ function crossover(nlp, σ, x, y, w; feas_tol = 1e-10, mult_tol = 1e-8, newton_t
         for j in findall(!=(0), svar); x[j] = target(svar[j], m.lvar[j], m.uvar[j]); end
         y[srow .== 0] .= 0
         b = target.(srow[A], m.lcon[A], m.ucon[A])
-        res, it = newton!(nlp, σ, x, y, A, F, b; tol = newton_tol, maxit = maxnewton, reg)
+        res, it = newton!(nlp, σ, x, y, A, F, b; tol = newton_tol, maxit = maxnewton, reg, colshift)
         w = zeros(length(x)); act = svar .!= 0
         w[act] .= .-lagrangian_grad(nlp, x, y, σ)[act]
         # Add violated constraints and bounds; drop active ones with a wrong-sign multiplier.
@@ -243,9 +252,9 @@ function crossover(nlp, σ, x, y, w; feas_tol = 1e-10, mult_tol = 1e-8, newton_t
                                                     (svar, x, m.lvar, m.uvar, w, dvar, fvar)), i in eachindex(s)
             if s[i] == 0 && (v[i] < lo[i] - ftol(lo[i]) || v[i] > up[i] + ftol(up[i]))
                 s[i] = v[i] < lo[i] ? -1 : 1; nadd += 1
-                frozen[i] = dropped[i]
+                frozen[i] = dropped[i] >= maxdrop
             elseif !frozen[i] && ((s[i] == 1 && mu[i] < -ms) || (s[i] == -1 && mu[i] > ms))
-                s[i] = 0; ndrop += 1; dropped[i] = true
+                s[i] = 0; ndrop += 1; dropped[i] += 1
             end
         end
         verbose && @printf("  crossover round %d: %d active rows, %d active bounds, %d Newton steps, residual %.1e; +%d −%d\n",
@@ -333,7 +342,7 @@ end
 
 # ------------------------------------------------------------------------------------------- driver
 function certify(model::JuMP.Model; x = nothing, y = nothing, zl = nothing, zu = nothing, from_jump = false,
-                 madnlp_options = (;), feas_tol = 1e-10, mult_tol = 1e-8, rank_tol = 1e-10, curv_rank_tol = 1e-7, flat_tol = 1e-6, nev = 6)
+                 madnlp_options = (;), feas_tol = 1e-10, mult_tol = 1e-8, rank_tol = 1e-10, curv_rank_tol = 1e-7, flat_tol = 1e-6, nev = 6, crossover_options = (;))
     t0 = time()
     nlp = MathOptNLPModel(model); σ = nlp.meta.minimize ? 1.0 : -1.0
     rows = nlp_rows(model, nlp)
@@ -349,7 +358,7 @@ function certify(model::JuMP.Model; x = nothing, y = nothing, zl = nothing, zu =
     end
 
     println("2. crossover")
-    cx = crossover(nlp, σ, x, y, w; feas_tol, mult_tol)
+    cx = crossover(nlp, σ, x, y, w; feas_tol, mult_tol, crossover_options...)
     cl = classify(nlp, cx; feas_tol, mult_tol)
     r = kkt_residuals(nlp, σ, cx.x, cx.y, cx.w)
     @printf("   KKT residuals: stationarity %.1e, feasibility %.1e, complementarity %.1e; max |Δx| %.1e\n", r..., norm(cx.x - x, Inf))

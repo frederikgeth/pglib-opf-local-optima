@@ -19,6 +19,7 @@ const INSTANCES = [
     "case8387_pegase__api" => ["A", "Aprime", "A1", "A2", "A3", "A4", "A5", "A6"],
     "case8387_pegase__sad" => ["A", "A1", "A2", "A3", "A4", "A5", "A6"],
     "case9241_pegase"    => ["A", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"],
+    "case9241_pegase__api" => ["A", "Aprime", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"],
     "case9241_pegase__sad" => ["A", "A1", "A2", "A3", "A4", "A5", "A6", "A7"],
     "case20758_epigrids" => ["A", "B"],
     "case20758_epigrids__api" => ["A", "B"],
@@ -103,6 +104,10 @@ function with_start(orig, pt)
 end
 
 const POLISH = ["tol" => 1e-9, "mu_init" => 1e-6, "bound_push" => 1e-8, "bound_frac" => 1e-8]
+"Instances on which Ipopt's linear solver is not accurate enough by default. With stricter pivoting it converges to `tol` 1e-8, and stalls at about 4e-9."
+const HARD = ["case9241_pegase__api"]
+const PIVOT = ["mumps_pivtol" => 1e-2, "mumps_pivtolmax" => 0.5]
+polish_options(inst) = inst in HARD ? [POLISH[2:end]; "tol" => 1e-8; PIVOT] : POLISH
 ipopt(opts...) = optimizer_with_attributes(Ipopt.Optimizer, "print_level" => 0, "sb" => "yes", "max_iter" => 3000,
                                                "bound_relax_factor" => 0.0, opts...)
 

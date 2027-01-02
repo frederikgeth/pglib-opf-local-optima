@@ -40,7 +40,7 @@ orig = PM.parse_file(pglib_file(INST)); pt = read_point_m(INST, X); js = read_po
 d, _ = with_start(orig, pt)
 pm = PM.instantiate_model(d, ACPPowerModel, PM.build_opf; setting = Dict("output" => Dict("duals" => true)))
 m = pm.model
-set_optimizer(m, ipopt(POLISH...))
+set_optimizer(m, ipopt(polish_options(INST)...))
 t = @elapsed optimize!(m)
 @printf("%s, point %s: %d buses, %d generators, %d branches\n", INST, X, length(PM.ref(pm, :bus)), length(PM.ref(pm, :gen)), length(PM.ref(pm, :branch)))
 @printf("  polish: %s, objective %.4f (published %.4f, %+.1e rel.), %d iterations, %.0f s\n", termination_status(m), objective_value(m),

@@ -1,0 +1,48 @@
+case9241_pegase__api: 10 points, 10 different solutions
+  8 switches with 2, 2, 2, 2, 2, 2, 2, 2 states; 256 combinations, 10 seen
+  merged: 5 pairs of limits always change together
+
+  switch 1: gen@4398, gen@7359, gen@9167
+    state 1  L.U                       9 solutions   reference
+    state 2  .LL                       1 solutions   -3.96 $/h
+
+  switch 2: gen@4564, gen@6129, branch 9305 (2187-4040)
+    state 1  .L.                       9 solutions   reference
+    state 2  UU+                       1 solutions   +992.39 $/h
+
+  switch 3: gen@3284, gen@5059
+    state 1  U.                        9 solutions   reference
+    state 2  .U                        1 solutions   -3.52 $/h
+
+  switch 4: gen@2956
+    state 1  U                         9 solutions   reference
+    state 2  L                         1 solutions   +7.73 $/h
+
+  switch 5: gen@4994
+    state 1  U                         9 solutions   reference
+    state 2  L                         1 solutions   +5.41 $/h
+
+  switch 6: gen@5398
+    state 1  L                         2 solutions   reference
+    state 2  U                         8 solutions   -10.17 $/h
+
+  switch 7: gen@6249
+    state 1  U                         2 solutions   reference
+    state 2  L                         8 solutions   -36.75 $/h
+
+  switch 8: gen@6874
+    state 1  U                         9 solutions   reference
+    state 2  L                         1 solutions   +5.25 $/h
+
+  solution (first point with it)                       cost  above cheapest  states  model  left out
+  Aprime                                               7067813.7296     0.0000   1,1,1,1,1,2,2,1  3.961  15.843
+  A1                                                   7067813.7323     0.0027   2,1,1,1,1,2,2,1  0.000  -
+  A2                                                   7067814.1688     0.4392   1,1,2,1,1,2,2,1  0.000  -
+  A3                                                   7067822.9397     9.2101   1,1,1,1,1,2,2,2  0.000  -
+  A4                                                   7067823.1001     9.3705   1,1,1,1,2,2,2,1  0.000  -
+  A5                                                   7067825.4201    11.6905   1,1,1,2,1,2,2,1  0.000  -
+  A6                                                   7067831.8227    18.0931   1,1,1,1,1,1,2,1  3.961  15.843
+  A7                                                   7067858.4012    44.6716   1,1,1,1,1,2,1,1  3.961  15.843
+  A                                                    7067860.6518    46.9222   1,1,1,1,1,1,1,1  3.961  15.843
+  A8                                                   7068810.0824   996.3528   1,2,1,1,1,2,2,1  0.000  -
+  predicted from the others: 4 of 10 solutions, error median 15.843, largest 15.843 $/h
