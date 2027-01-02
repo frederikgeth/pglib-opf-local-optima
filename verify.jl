@@ -15,6 +15,7 @@
 #      Otherwise the output names the published point it lands on, if any (the closest within 1e-7).
 #      Staying under polish options shows that the point is stationary (a KKT point) to Ipopt's tolerance. It
 #      does not show that it is a minimum: that is check 4 (second_order.jl).
+#      On case9241_pegase__api the polish options are tol 1e-8 with stricter pivoting (src/common.jl).
 #      The default-options restart is reported for information; it re-centres the iterate (mu_init 0.1) and
 #      can land on a neighbouring optimum.
 # Exit status 1 if any point fails check 1, check 2 (violation above 1e-5) or the restart under polish options.
@@ -63,14 +64,15 @@ function check(inst, X, orig, published)
     worst > FEAS_TOL && (ok = false; println("     FAIL"))
 
     stays = Dict{String,Bool}()
-    for (lab, opts) in (("polish options", POLISH), ("default options", Pair{String,Any}[]))
+    for (lab, opts) in (("polish options", polish_options(inst)), ("default options", Pair{String,Any}[]))
         r = PM.solve_ac_opf(d, ipopt(opts...))
         if haskey(r, "solution") && haskey(r["solution"], "gen")
             dp, dv = drift(r["solution"], pt, base); rel = (r["objective"] - obj) / obj
             stays[lab] = abs(rel) <= STAY_TOL
             gap(Y) = abs(r["objective"] / published[Y] - 1)
             near = sort([Y for Y in keys(published) if Y != X && gap(Y) <= DRIFT_TOL]; by = gap)
-            verdict = stays[lab] ? "stays" : abs(rel) <= DRIFT_TOL && (isempty(near) || gap(near[1]) > abs(rel)) ? "drifts (within 1e-7, not 1e-8)" :
+            solved = r["termination_status"] in (LOCALLY_SOLVED, ALMOST_LOCALLY_SOLVED); stays[lab] &= solved
+            verdict = !solved ? "NO SOLUTION (the solver failed; the objective is that of its last iterate)" : stays[lab] ? "stays" : abs(rel) <= DRIFT_TOL && (isempty(near) || gap(near[1]) > abs(rel)) ? "drifts (within 1e-7, not 1e-8)" :
                       isempty(near) ? "MOVES (to no published point)" : "MOVES to the objective of point $(near[1])" * (gap(near[1]) > STAY_TOL ? " (within 1e-7, not 1e-8)" : "")
             @printf("  3. restart, %-15s: %-21s %4d s  objective %.4f (%+.1e rel.)  max|Δpg| %.2g MW  max|Δvm| %.1e  → %s\n",
                     lab, r["termination_status"], round(Int, r["solve_time"]), r["objective"], rel, dp, dv, verdict)

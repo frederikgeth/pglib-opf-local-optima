@@ -16,7 +16,7 @@
 include(joinpath(@__DIR__, "src", "common.jl"))
 const TIGHT = "--tight" in ARGS; filter!(!=("--tight"), ARGS)
 const MODE = ARGS[2]; MODE in ("none", "candidates", "others", "all", "list") || error("MODE is none, candidates, others, all or list")
-const RESOLVE = TIGHT ? POLISH : ["tol" => 1e-8, "mu_init" => 1e-4, "bound_push" => 1e-8, "bound_frac" => 1e-8]
+const RESOLVE = TIGHT ? polish_options(ARGS[1]) : ["tol" => 1e-8, "mu_init" => 1e-4, "bound_push" => 1e-8, "bound_frac" => 1e-8, (ARGS[1] in HARD ? PIVOT : [])...]
 
 "Reactive output behind each candidate branch, per point. A switch shows as two separate values."
 function list(inst, names)
