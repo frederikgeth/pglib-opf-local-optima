@@ -181,6 +181,8 @@ julia --project=. resistance_test.jl case13659_pegase__api candidates    # re-so
 
 Both also accept a `.m.gz` file, to compare a new point with the published ones.
 
+[docs/search.md](docs/search.md) says which of the PGLib files we searched, where nothing new was found, and how much such a search can miss.
+
 ## What the checks establish
 
 All 107 points pass checks 1-3: the data match, the largest constraint violation is at most 3.2e-9, and the point
@@ -516,6 +518,7 @@ the swap counts and the steps along flat directions, are not in the repository. 
 | `resistance_test.jl` | Re-solves from every point with negative branch resistances set to zero |
 | `set_switches.jl` | Builds a chosen combination of switches from a known point |
 | `docs/case13659_pegase.md`, `docs/case13659_pegase__api.md`, `docs/case8387_pegase.md`, `docs/case9241_pegase.md`, `docs/case9241_pegase__api.md`, `docs/case9241_pegase__sad.md` | The switches of that instance, all solutions found, and how |
+| `docs/search.md`, `results/search/` | What was searched and not found, with the number of starts for each PGLib file; the list of branches with negative resistance |
 | `docs/switches.md`, `docs/provenance.md` | Evidence for the switches; how to record how a point was found |
 | `polish.jl` | Rewrites a point file from an Ipopt re-solve started at the point it holds (polish options, no bound relaxation) |
 | `src/certify_kkt.jl` | Crossover to the exact active set, then LICQ and second-order test, for any JuMP model |
